@@ -1,8 +1,16 @@
 ---
-import { type Event, type Talk, photoOf, stageShots, talkHref } from '../data/site';
+import { type Event, type Talk, photoOf, stageShots, talkHref, eventBase } from '../data/site';
 interface Props { e: Event; talks: Talk[]; max?: number }
 const { e, talks, max = 99 } = Astro.props;
 const stage = stageShots(e);
+/** First sentence of the summary, plain text, kept short enough for one line. */
+const takeaway = (t: Talk) => {
+  const plain = String(t.data.summary ?? '').replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
+  const first = plain.split(/(?<=[.!?])\s+(?=[A-Z"“])/)[0] ?? plain;
+  if (first.length <= 150) return first;
+  return first.slice(0, 150).replace(/\s+\S*$/, '') + '…';
+};
+const nameOf = (t: Talk) => t.data.speakers.split('(')[0].trim();
 const people = [...talks.filter((t) => t.data.highlight), ...talks.filter((t) => !t.data.highlight)]
   .map((t) => ({ t, src: photoOf(e, t) })).filter((x) => x.src).slice(0, max);
 // put the wide stage shots at fixed spots in the run of portraits
@@ -15,11 +23,75 @@ people.forEach((p, i) => {
 });
 while (si < stage.length) tiles.push({ kind: 'stage', ...stage[si++] });
 ---
-<div class="wall" aria-label={`Photos from ${e.name}`}>
-  {tiles.map((x, i) => x.kind === 'stage'
-    ? <figure class="wide"><img src={x.src} alt={x.alt} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" /></figure>
-    : <a class="person" href={talkHref(e, x.t)} title={`${x.t.data.speakers}: ${x.t.data.title}`}>
-        <img src={x.src} alt={`${x.t.data.speakers.split('(')[0].trim()} speaking`} loading={i < 10 ? 'eager' : 'lazy'} decoding="async" />
-        <span>{x.t.data.speakers.split('(')[0].trim()}</span>
-      </a>)}
+<div class="wallbox" data-wall>
+  <div class="wall" aria-label={`Photos from ${e.name}`}>
+    {tiles.map((x, i) => x.kind === 'stage'
+      ? <figure class="wide"><img src={x.src} alt={x.alt} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" /></figure>
+      : <a class="person" href={talkHref(e, x.t)} data-name={nameOf(x.t)} data-title={x.t.data.title} data-take={takeaway(x.t)}>
+          <img src={x.src} alt={`${nameOf(x.t)} speaking`} loading={i < 10 ? 'eager' : 'lazy'} decoding="async" />
+          <span>{nameOf(x.t)}</span>
+        </a>)}
+  </div>
+  <div class="band wallcapband"><a class="wrap wallcap" data-cap href={eventBase(e)}>
+    <strong data-cap-name>Who was on stage</strong>
+    <span data-cap-take>Point at a photo to see what they said.</span>
+  </a></div>
 </div>
+<script>
+  let timer: number | undefined;
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function initWalls() {
+    clearInterval(timer);
+    document.querySelectorAll<HTMLElement>('[data-wall]').forEach((box) => {
+      const wall = box.querySelector<HTMLElement>('.wall')!;
+      const cap = box.querySelector<HTMLAnchorElement>('[data-cap]')!;
+      const capName = cap.querySelector<HTMLElement>('[data-cap-name]')!;
+      const capTake = cap.querySelector<HTMLElement>('[data-cap-take]')!;
+      const all = [...wall.querySelectorAll<HTMLAnchorElement>('a.person')];
+      let lit: HTMLAnchorElement | undefined;
+      const show = (a: HTMLAnchorElement) => {
+        lit?.classList.remove('lit'); lit = a; a.classList.add('lit');
+        capName.textContent = `${a.dataset.name}: ${a.dataset.title}`;
+        capTake.textContent = a.dataset.take ?? '';
+        cap.href = a.href;
+      };
+      let paused = false;
+      all.forEach((a) => {
+        a.addEventListener('pointerenter', () => { paused = true; show(a); });
+        a.addEventListener('focus', () => { paused = true; show(a); });
+        a.addEventListener('pointerleave', () => { paused = false; });
+        a.addEventListener('blur', () => { paused = false; });
+      });
+      if (reduce()) return;
+      // tiles that fit in the wall are on show; the rest wait their turn
+      const H = wall.clientHeight;
+      const onShow = () => all.filter((a) => a.offsetTop + a.offsetHeight <= H + 2);
+      const waiting = () => all.filter((a) => a.offsetTop >= H);
+      const swap = (a: HTMLAnchorElement, b: HTMLAnchorElement) => {
+        // move b's talk into tile a (and a's into b, so nobody is lost)
+        const ia = a.querySelector('img')!, ib = b.querySelector('img')!;
+        const next = { href: b.href, src: ib.getAttribute('src')!, alt: ib.alt, name: b.dataset.name!, title: b.dataset.title!, take: b.dataset.take! };
+        const prev = { href: a.href, src: ia.getAttribute('src')!, alt: ia.alt, name: a.dataset.name!, title: a.dataset.title!, take: a.dataset.take! };
+        const put = (el: HTMLAnchorElement, d: typeof next) => {
+          el.href = d.href; el.dataset.name = d.name; el.dataset.title = d.title; el.dataset.take = d.take;
+          const im = el.querySelector('img')!; im.src = d.src; im.alt = d.alt; el.querySelector('span')!.textContent = d.name;
+        };
+        const pre = new Image(); pre.src = next.src;
+        pre.decode().catch(() => {}).then(() => {
+          a.classList.add('fading');
+          setTimeout(() => { put(a, next); put(b, prev); a.classList.remove('fading'); show(a); }, 600);
+        });
+      };
+      timer = window.setInterval(() => {
+        if (paused || document.hidden) return;
+        const vis = onShow(), wait = waiting();
+        if (!vis.length || !wait.length) return;
+        const a = vis[Math.floor(Math.random() * vis.length)];
+        const b = wait[Math.floor(Math.random() * wait.length)];
+        swap(a, b);
+      }, 4000);
+    });
+  }
+  document.addEventListener('astro:page-load', initWalls);
+  document.addEventListener('astro:before-swap', () => clearInterval(timer));
+</script>
