@@ -11,7 +11,7 @@ topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/hugo-oconnor/"
 slides: "/2026/sydney/slides/hugo-oconnor-how-to-count-to-one-hundred/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Hugo O'Connor", "linkedin": "https://www.linkedin.com/in/hugo-o-connor-43512a3a/"}]
 ---

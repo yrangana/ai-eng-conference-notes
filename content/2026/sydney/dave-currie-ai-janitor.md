@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/dave-currie/"
 slides: "/2026/sydney/slides/dave-currie-ai-janitor/"
-slideCount: 3
+slideCount: 5
 partlyFromCaptions: true
 links: [{"name": "Dave Currie", "linkedin": "https://www.linkedin.com/in/david-currie-52398617/"}]
 ---

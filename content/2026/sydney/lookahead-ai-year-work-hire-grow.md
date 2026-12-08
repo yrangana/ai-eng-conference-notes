@@ -11,7 +11,7 @@ topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/fiona-chan/"
 slides: "/2026/sydney/slides/lookahead-ai-year-work-hire-grow/"
-slideCount: 2
+slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Fiona Chan", "linkedin": "https://www.linkedin.com/in/fionakychan/"}, {"name": "Steve Gilles", "linkedin": "https://www.linkedin.com/in/stevegilles/"}]
 ---

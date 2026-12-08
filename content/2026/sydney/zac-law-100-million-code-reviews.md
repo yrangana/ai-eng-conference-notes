@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/zac-law/"
 slides: "/2026/sydney/slides/zac-law-100-million-code-reviews/"
-slideCount: 2
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Zac Law", "linkedin": ""}]
 ---

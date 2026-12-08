@@ -11,7 +11,7 @@ topics: ["sovereignty"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/manik-surtani/"
 slides: "/2026/sydney/slides/manik-surtani-who-keeps-it-open/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Manik Surtani", "linkedin": "https://www.linkedin.com/in/maniksurtani/"}]
 ---

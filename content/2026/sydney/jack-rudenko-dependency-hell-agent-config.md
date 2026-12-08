@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jack-rudenko/"
 slides: "/2026/sydney/slides/jack-rudenko-dependency-hell-agent-config/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: false
 links: [{"name": "Jack Rudenko", "linkedin": ""}]
 ---

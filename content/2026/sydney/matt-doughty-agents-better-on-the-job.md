@@ -11,7 +11,7 @@ topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/matt-doughty/"
 slides: "/2026/sydney/slides/matt-doughty-agents-better-on-the-job/"
-slideCount: 2
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Matt Doughty", "linkedin": "https://www.linkedin.com/in/matthewdoughty/"}]
 ---

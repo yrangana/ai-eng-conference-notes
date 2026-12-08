@@ -11,7 +11,7 @@ topics: ["routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/harry-nguyen/"
 slides: "/2026/sydney/slides/harry-nguyen-100k-concurrent-agents/"
-slideCount: 2
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Harry Nguyen", "linkedin": "https://www.linkedin.com/in/quangdangnguyen/"}]
 ---

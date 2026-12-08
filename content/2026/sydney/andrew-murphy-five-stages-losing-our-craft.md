@@ -11,7 +11,7 @@ topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/andrew-murphy/"
 slides: "/2026/sydney/slides/andrew-murphy-five-stages-losing-our-craft/"
-slideCount: 4
+slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Andrew Murphy", "linkedin": "https://www.linkedin.com/in/andrewamurphy/"}]
 ---

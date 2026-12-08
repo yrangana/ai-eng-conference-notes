@@ -11,7 +11,7 @@ topics: ["code", "routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/igor-costa/"
 slides: "/2026/sydney/slides/igor-costa-dark-software-factory/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Igor Costa", "linkedin": ""}]
 ---

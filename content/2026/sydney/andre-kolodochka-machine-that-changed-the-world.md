@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/andre-kolodochka/"
 slides: "/2026/sydney/slides/andre-kolodochka-machine-that-changed-the-world/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Andre Kolodochka", "linkedin": "https://www.linkedin.com/in/andrek/"}]
 ---

@@ -11,7 +11,7 @@ topics: ["structure", "evals"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/sharat-madanapalli/"
 slides: "/2026/sydney/slides/sharat-madanapalli-rag-for-audits/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: false
 links: [{"name": "Dr Sharat Madanapalli", "linkedin": "https://linkedin.com/in/sharat910"}]
 ---

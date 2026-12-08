@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/john-law/"
 slides: "/2026/sydney/slides/john-law-replaced-ai-framework-two-weeks/"
-slideCount: 4
+slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "John Law", "linkedin": ""}]
 ---

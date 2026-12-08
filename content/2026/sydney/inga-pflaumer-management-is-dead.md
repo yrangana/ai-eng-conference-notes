@@ -11,7 +11,7 @@ topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/inga-pflaumer/"
 slides: "/2026/sydney/slides/inga-pflaumer-management-is-dead/"
-slideCount: 3
+slideCount: 5
 partlyFromCaptions: true
 links: [{"name": "Inga Pflaumer", "linkedin": "https://www.linkedin.com/in/inga-pflaumer-811a3543/"}]
 ---

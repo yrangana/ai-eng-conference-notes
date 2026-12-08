@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/harlan-wilton/"
 slides: "/2026/sydney/slides/harlan-wilton-should-you-build-software-factory/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Harlan Wilton", "linkedin": ""}]
 ---

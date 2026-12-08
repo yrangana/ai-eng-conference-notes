@@ -11,7 +11,7 @@ topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/james-peter/"
 slides: "/2026/sydney/slides/james-peter-agents-went-rogue-at-2/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "James Peter", "linkedin": "https://www.linkedin.com/in/jamespeter/"}]
 ---

@@ -11,7 +11,7 @@ topics: ["sovereignty"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/leo-borges/"
 slides: "/2026/sydney/slides/leo-borges-sovereignty-is-an-inference-problem/"
-slideCount: 4
+slideCount: 3
 partlyFromCaptions: false
 links: [{"name": "Leo Borges", "linkedin": "https://www.linkedin.com/in/theleoborges/"}]
 ---

@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/dario-hamidi/"
 slides: "/2026/sydney/slides/dario-hamidi-formal-methods-that-work/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Dario Hamidi", "linkedin": "https://www.linkedin.com/in/dariohamidi"}]
 ---

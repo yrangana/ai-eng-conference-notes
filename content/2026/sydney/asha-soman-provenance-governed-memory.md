@@ -11,7 +11,7 @@ topics: ["structure", "evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/asha-soman/"
 slides: "/2026/sydney/slides/asha-soman-provenance-governed-memory/"
-slideCount: 3
+slideCount: 5
 partlyFromCaptions: true
 links: [{"name": "Asha Soman", "linkedin": "https://www.linkedin.com/in/aasha-soman/"}]
 ---

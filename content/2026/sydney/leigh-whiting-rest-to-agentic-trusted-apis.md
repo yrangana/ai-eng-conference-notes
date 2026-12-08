@@ -11,7 +11,7 @@ topics: ["safety", "people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/leigh-whiting/"
 slides: "/2026/sydney/slides/leigh-whiting-rest-to-agentic-trusted-apis/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Leigh Whiting", "linkedin": "https://www.linkedin.com/in/leigh-whiting-47177ba7/"}]
 ---

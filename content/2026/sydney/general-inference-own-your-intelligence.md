@@ -11,7 +11,7 @@ topics: ["sovereignty"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/james-dumay/"
 slides: "/2026/sydney/slides/general-inference-own-your-intelligence/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "James Dumay", "linkedin": "https://au.linkedin.com/in/jameswdumay"}, {"name": "Daniel Winter-Wijntjes", "linkedin": "https://www.linkedin.com/in/daniel-winter-wijntjes-945630ba/"}]
 ---

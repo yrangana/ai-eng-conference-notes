@@ -11,7 +11,7 @@ topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/karla-burnett/"
 slides: "/2026/sydney/slides/karla-burnett-deliberate-holes-only/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Karla Burnett", "linkedin": "https://www.linkedin.com/in/karla-burnett-02997762/"}]
 ---

@@ -11,7 +11,7 @@ topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jeffrey-aven/"
 slides: "/2026/sydney/slides/jeffrey-aven-query-before-mutation/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Jeffrey Aven", "linkedin": "https://www.linkedin.com/in/jeffreyaven/"}]
 ---

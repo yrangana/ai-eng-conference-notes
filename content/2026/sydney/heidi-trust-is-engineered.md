@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/vivek-katial/"
 slides: "/2026/sydney/slides/heidi-trust-is-engineered/"
-slideCount: 2
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Vivek Katial", "linkedin": "https://www.linkedin.com/in/vivekkatial"}, {"name": "Belen Garcia Fava", "linkedin": "https://www.linkedin.com/in/belugarciafava"}]
 ---

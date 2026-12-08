@@ -11,7 +11,7 @@ topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/yulia-kuchina/"
 slides: "/2026/sydney/slides/yulia-kuchina-change-llm-system-without-guessing/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Yulia Kuchina", "linkedin": "https://www.linkedin.com/in/yulia-kuchina/"}]
 ---

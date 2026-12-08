@@ -11,7 +11,7 @@ topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/daizen-ikehara/"
 slides: "/2026/sydney/slides/daizen-ikehara-fine-grained-authorization-agents/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Daizen Ikehara", "linkedin": "https://www.linkedin.com/in/daizenikehara/"}]
 ---

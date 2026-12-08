@@ -11,7 +11,7 @@ topics: ["sovereignty"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/mark-pesce/"
 slides: "/2026/sydney/slides/mark-pesce-office-brain-night-shift/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Mark Pesce", "linkedin": "https://www.linkedin.com/in/markpesce/"}]
 ---

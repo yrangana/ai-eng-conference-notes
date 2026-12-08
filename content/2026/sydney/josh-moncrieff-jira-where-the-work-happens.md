@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/josh-moncrieff/"
 slides: "/2026/sydney/slides/josh-moncrieff-jira-where-the-work-happens/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Josh Moncrieff", "linkedin": "https://www.linkedin.com/in/joshuamoncrieff"}]
 ---

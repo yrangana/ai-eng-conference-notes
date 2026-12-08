@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/connor-olaya/"
 slides: "/2026/sydney/slides/connor-olaya-pilots-crash-a-thousand-times/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Connor Olaya", "linkedin": ""}]
 ---

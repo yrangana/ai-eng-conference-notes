@@ -11,7 +11,7 @@ topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jon-shen/"
 slides: "/2026/sydney/slides/jon-shen-red-teaming-ai-agents/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Jon Shen", "linkedin": "https://www.linkedin.com/in/jon-shen/"}]
 ---

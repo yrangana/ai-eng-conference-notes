@@ -11,7 +11,7 @@ topics: ["routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/felipe-ryan/"
 slides: "/2026/sydney/slides/felipe-ryan-applied-decision-models/"
-slideCount: 3
+slideCount: 2
 partlyFromCaptions: true
 links: [{"name": "Felipe Ryan", "linkedin": "https://linkedin.com/in/feliperyan"}]
 ---

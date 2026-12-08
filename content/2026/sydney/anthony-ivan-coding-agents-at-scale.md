@@ -11,7 +11,7 @@ topics: ["routing", "safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/anthony-ivan/"
 slides: "/2026/sydney/slides/anthony-ivan-coding-agents-at-scale/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: false
 links: [{"name": "🔎 Anthony Ivan", "linkedin": "https://www.linkedin.com/in/anthonyivansunardi/"}]
 ---

@@ -11,7 +11,7 @@ topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/adesh-gairola-2/"
 slides: "/2026/sydney/slides/adesh-gairola-autonomous-protection/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Adesh Gairola", "linkedin": "https://www.linkedin.com/in/adeshgairola/"}]
 ---

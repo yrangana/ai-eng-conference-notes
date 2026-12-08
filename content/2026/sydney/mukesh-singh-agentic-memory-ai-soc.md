@@ -11,7 +11,7 @@ topics: ["structure", "evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/mukesh-singh/"
 slides: "/2026/sydney/slides/mukesh-singh-agentic-memory-ai-soc/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Mukesh Singh", "linkedin": "https://www.linkedin.com/in/singh-mukesh2028/"}]
 ---

@@ -11,7 +11,7 @@ topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/ryan-ahern/"
 slides: "/2026/sydney/slides/ryan-ahern-exa-optimising-search-for-agents/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Ryan Ahern", "linkedin": ""}]
 ---

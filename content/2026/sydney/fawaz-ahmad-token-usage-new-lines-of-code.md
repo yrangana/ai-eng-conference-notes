@@ -11,7 +11,7 @@ topics: ["people", "code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/fawaz-ahmad/"
 slides: "/2026/sydney/slides/fawaz-ahmad-token-usage-new-lines-of-code/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: false
 links: [{"name": "Fawaz Ahmad", "linkedin": "https://au.linkedin.com/in/thefwz"}]
 ---

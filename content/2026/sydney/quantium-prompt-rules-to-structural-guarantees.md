@@ -11,7 +11,7 @@ topics: ["evals", "code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jiggy-kakkad/"
 slides: "/2026/sydney/slides/quantium-prompt-rules-to-structural-guarantees/"
-slideCount: 1
+slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Jiggy Kakkad", "linkedin": "https://www.linkedin.com/in/jiggy/"}, {"name": "Tinus Willemse", "linkedin": "https://www.linkedin.com/in/marthinuswillemse/"}]
 ---

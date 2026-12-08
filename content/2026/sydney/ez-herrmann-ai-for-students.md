@@ -11,7 +11,7 @@ topics: ["structure", "people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/ez-herrmann/"
 slides: "/2026/sydney/slides/ez-herrmann-ai-for-students/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Ez Herrmann", "linkedin": "https://www.linkedin.com/in/ezherrmann"}]
 ---

@@ -11,7 +11,7 @@ topics: ["evals"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/dean-soste/"
 slides: "/2026/sydney/slides/dean-soste-tools-before-autonomy/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Dean Soste", "linkedin": "https://au.linkedin.com/in/dean-soste"}]
 ---

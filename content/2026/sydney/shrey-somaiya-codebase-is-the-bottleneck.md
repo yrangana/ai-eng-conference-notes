@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/shrey-somaiya/"
 slides: "/2026/sydney/slides/shrey-somaiya-codebase-is-the-bottleneck/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Shrey Somaiya", "linkedin": ""}]
 ---

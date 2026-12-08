@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/mark-johnson/"
 slides: "/2026/sydney/slides/mark-johnson-software-factories-v-model/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: false
 links: [{"name": "Mark Johnson", "linkedin": "https://linkedin.com/in/thelearningceo"}]
 ---

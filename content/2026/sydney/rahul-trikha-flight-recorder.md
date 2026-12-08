@@ -11,7 +11,7 @@ topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/rahul-trikha/"
 slides: "/2026/sydney/slides/rahul-trikha-flight-recorder/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Rahul Trikha", "linkedin": "https://www.linkedin.com/in/rahult/"}]
 ---

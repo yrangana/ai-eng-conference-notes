@@ -11,7 +11,7 @@ topics: ["sovereignty"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/lukas-wesemann/"
 slides: "/2026/sydney/slides/lukas-wesemann-local-ai-end-of-cloud-default/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: false
 links: [{"name": "Lukas Wesemann", "linkedin": "https://www.linkedin.com/in/lukaswesemann/"}]
 ---

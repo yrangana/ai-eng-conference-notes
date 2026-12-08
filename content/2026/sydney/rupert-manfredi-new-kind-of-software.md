@@ -11,7 +11,7 @@ topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/rupert-manfredi/"
 slides: "/2026/sydney/slides/rupert-manfredi-new-kind-of-software/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Rupert Manfredi", "linkedin": "https://linkedin.com/in/rupertmanfredi"}]
 ---

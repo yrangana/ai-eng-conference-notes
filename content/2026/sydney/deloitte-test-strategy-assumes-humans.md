@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/lee-simpson/"
 slides: "/2026/sydney/slides/deloitte-test-strategy-assumes-humans/"
-slideCount: 4
+slideCount: 5
 partlyFromCaptions: true
 links: [{"name": "Lee Simpson", "linkedin": "https://www.linkedin.com/in/lee-simpson/"}, {"name": "Ethan McDonnell", "linkedin": "https://www.linkedin.com/in/-ethan-mcdonnell-"}]
 ---

@@ -11,7 +11,7 @@ topics: ["evals", "safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/simon-harloff/"
 slides: "/2026/sydney/slides/simon-harloff-building-security-agent/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Simon Harloff", "linkedin": "https://www.linkedin.com/in/simonharloff/"}]
 ---

@@ -11,7 +11,7 @@ topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/vlad-gavrilov/"
 slides: "/2026/sydney/slides/vlad-gavrilov-clinician-edits-as-memory/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Vlad Gavrilov", "linkedin": "https://www.linkedin.com/in/vladislav-gavrilov-7aa9aab5/"}]
 ---

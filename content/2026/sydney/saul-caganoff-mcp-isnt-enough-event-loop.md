@@ -11,7 +11,7 @@ topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/saul-caganoff/"
 slides: "/2026/sydney/slides/saul-caganoff-mcp-isnt-enough-event-loop/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Saul Caganoff", "linkedin": "https://www.linkedin.com/in/scaganoff/"}]
 ---

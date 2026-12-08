@@ -170,6 +170,20 @@ const ask = [
   });
   document.addEventListener('keydown', (ev) => {
     if (ev.target instanceof HTMLInputElement || ev.metaKey || ev.ctrlKey || ev.altKey || document.querySelector('dialog[open]')) return;
+    // a slide or thumbnail is selected: arrows step through this talk's slides
+    const inSlides = (document.activeElement as HTMLElement | null)?.closest('#sl, .thumbs');
+    if (inSlides && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) {
+      ev.preventDefault();
+      const ths = [...document.querySelectorAll<HTMLButtonElement>('.thumbs .th')];
+      const sl = document.getElementById('sl')!;
+      const n = sl.children.length;
+      const cur = Math.round(sl.scrollLeft / sl.clientWidth);
+      const k = Math.max(0, Math.min(n - 1, cur + (ev.key === 'ArrowRight' ? 1 : -1)));
+      sl.scrollTo({ left: sl.clientWidth * k });
+      ths.forEach((t, j) => t.toggleAttribute('aria-current', j === k));
+      (ths[k] ?? (sl.children[k] as HTMLElement))?.focus({ preventScroll: true });
+      return;
+    }
     const k = ev.key === 'ArrowLeft' ? 'prev' : ev.key === 'ArrowRight' ? 'next' : '';
     const a = k && document.querySelector<HTMLAnchorElement>(`.pn [data-key="${k}"]`);
     if (a) a.click();

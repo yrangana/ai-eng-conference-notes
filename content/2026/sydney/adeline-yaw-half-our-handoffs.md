@@ -11,7 +11,7 @@ topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/adeline-yaw/"
 slides: "/2026/sydney/slides/adeline-yaw-half-our-handoffs/"
-slideCount: 2
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Adeline Yaw", "linkedin": "https://www.linkedin.com/in/adelineyaw/"}]
 ---

@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/guilherme-epifanio/"
 slides: "/2026/sydney/slides/easygo-ai-assisted-brand-uplift/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Guilherme Epifanio", "linkedin": "https://www.linkedin.com/in/guiepifanio/"}, {"name": "Sam Annand", "linkedin": "https://www.linkedin.com/in/samannand/"}]
 ---

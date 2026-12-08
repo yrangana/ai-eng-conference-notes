@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/burin-choomnuan/"
 slides: "/2026/sydney/slides/burin-choomnuan-209-ports-six-days/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Burin Choomnuan", "linkedin": "https://linkedin.com/in/burinc"}]
 ---

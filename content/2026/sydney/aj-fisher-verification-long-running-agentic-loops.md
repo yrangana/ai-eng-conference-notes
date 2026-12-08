@@ -11,7 +11,7 @@ topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/aj-fisher/"
 slides: "/2026/sydney/slides/aj-fisher-verification-long-running-agentic-loops/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "AJ Fisher", "linkedin": "https://www.linkedin.com/in/andrewfisher/"}]
 ---

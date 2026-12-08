@@ -11,7 +11,7 @@ topics: ["code", "safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/ananya-roy/"
 slides: "/2026/sydney/slides/ananya-roy-one-harness-every-coding-agent/"
-slideCount: 3
+slideCount: 5
 partlyFromCaptions: false
 links: [{"name": "Ananya Roy", "linkedin": "https://www.linkedin.com/in/ananya-roy-87705133/"}]
 ---

@@ -11,7 +11,7 @@ topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/yasith-fernando/"
 slides: "/2026/sydney/slides/yasith-fernando-define-good-together-evals/"
-slideCount: 2
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Yasith Fernando", "linkedin": "https://www.linkedin.com/in/yasith/"}]
 ---

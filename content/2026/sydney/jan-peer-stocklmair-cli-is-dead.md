@@ -11,7 +11,7 @@ topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jan-peer-stocklmair/"
 slides: "/2026/sydney/slides/jan-peer-stocklmair-cli-is-dead/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: false
 links: [{"name": "Jan Peer Stöcklmair", "linkedin": "https://linkedin.com/in/jpeer"}]
 ---

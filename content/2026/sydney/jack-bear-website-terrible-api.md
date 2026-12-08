@@ -11,7 +11,7 @@ topics: ["safety", "structure"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jack-bear/"
 slides: "/2026/sydney/slides/jack-bear-website-terrible-api/"
-slideCount: 2
+slideCount: 6
 partlyFromCaptions: false
 links: [{"name": "Jack Bear", "linkedin": "https://www.linkedin.com/in/jack-bear-726578226/"}]
 ---

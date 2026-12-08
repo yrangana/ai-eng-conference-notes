@@ -11,7 +11,7 @@ topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/martin-kemka/"
 slides: "/2026/sydney/slides/martin-kemka-robot-kintsugi/"
-slideCount: 2
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Martin Kemka", "linkedin": "https://linkedin.com/in/mkemka"}]
 ---

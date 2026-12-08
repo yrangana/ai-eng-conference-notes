@@ -11,7 +11,7 @@ topics: ["structure"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/gareth-williams/"
 slides: "/2026/sydney/slides/gareth-williams-ontologies/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: false
 links: [{"name": "Gareth Williams", "linkedin": "https://www.linkedin.com/in/gareth-williams-solutions-consultant/"}]
 ---

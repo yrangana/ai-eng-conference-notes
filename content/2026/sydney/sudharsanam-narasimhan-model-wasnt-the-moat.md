@@ -11,7 +11,7 @@ topics: ["people", "evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/sudharsanam-narasimhan/"
 slides: "/2026/sydney/slides/sudharsanam-narasimhan-model-wasnt-the-moat/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Sudharsanam Narasimhan", "linkedin": "https://www.linkedin.com/in/sudharsanam-narasimhan-bba08631/"}]
 ---

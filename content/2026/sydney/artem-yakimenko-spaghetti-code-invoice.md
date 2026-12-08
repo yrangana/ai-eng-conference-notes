@@ -11,7 +11,7 @@ topics: ["routing", "code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/artem-yakimenko/"
 slides: "/2026/sydney/slides/artem-yakimenko-spaghetti-code-invoice/"
-slideCount: 4
+slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Artem Yakimenko", "linkedin": "https://www.linkedin.com/in/temikus"}]
 ---

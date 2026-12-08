@@ -11,7 +11,7 @@ topics: ["evals", "routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/shawn-wang/"
 slides: "/2026/sydney/slides/shawn-wang-ai-systems-engineering/"
-slideCount: 4
+slideCount: 3
 partlyFromCaptions: false
 links: [{"name": "Shawn Wang", "linkedin": "https://www.linkedin.com/in/shawnswyxwang"}]
 ---

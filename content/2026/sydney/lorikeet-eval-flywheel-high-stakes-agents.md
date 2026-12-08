@@ -11,7 +11,7 @@ topics: ["evals"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/donna-zhou/"
 slides: "/2026/sydney/slides/lorikeet-eval-flywheel-high-stakes-agents/"
-slideCount: 3
+slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Donna Zhou", "linkedin": "https://linkedin.com/in/donnazhou"}, {"name": "Rok Stular", "linkedin": "https://www.linkedin.com/in/rok-stular/"}]
 ---

@@ -11,7 +11,7 @@ topics: ["routing"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/ben-yi/"
 slides: "/2026/sydney/slides/ben-yi-learning-to-route/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Ben Yi", "linkedin": "https://www.linkedin.com/in/benyi/"}]
 ---

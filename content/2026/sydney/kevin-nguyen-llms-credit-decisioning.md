@@ -11,7 +11,7 @@ topics: ["structure", "people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/kevin-nguyen/"
 slides: "/2026/sydney/slides/kevin-nguyen-llms-credit-decisioning/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Kevin Nguyen", "linkedin": "https://www.linkedin.com/in/kndwindev/"}]
 ---

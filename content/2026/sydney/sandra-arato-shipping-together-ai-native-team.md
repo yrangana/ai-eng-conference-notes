@@ -11,7 +11,7 @@ topics: ["people", "evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/sandra-arato/"
 slides: "/2026/sydney/slides/sandra-arato-shipping-together-ai-native-team/"
-slideCount: 4
+slideCount: 6
 partlyFromCaptions: false
 links: [{"name": "Sandra Arato", "linkedin": "https://www.linkedin.com/in/sandra-arato/"}]
 ---

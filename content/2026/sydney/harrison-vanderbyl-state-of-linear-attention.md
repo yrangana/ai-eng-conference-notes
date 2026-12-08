@@ -11,7 +11,7 @@ topics: ["routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/harrison-vanderbyl/"
 slides: "/2026/sydney/slides/harrison-vanderbyl-state-of-linear-attention/"
-slideCount: 2
+slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Harrison Vanderbyl", "linkedin": "https://www.linkedin.com/in/harrison-vanderbyl-83a367167/"}]
 ---

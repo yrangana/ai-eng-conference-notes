@@ -11,7 +11,7 @@ topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/sean-spires/"
 slides: "/2026/sydney/slides/sean-spires-ship-ai-agents-faster/"
-slideCount: 3
+slideCount: 6
 partlyFromCaptions: true
 links: [{"name": "Sean Spires", "linkedin": ""}]
 ---

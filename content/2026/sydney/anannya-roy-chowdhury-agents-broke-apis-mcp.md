@@ -11,7 +11,7 @@ topics: ["safety", "structure"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/anannya-roy-chowdhury/"
 slides: "/2026/sydney/slides/anannya-roy-chowdhury-agents-broke-apis-mcp/"
-slideCount: 4
+slideCount: 5
 partlyFromCaptions: false
 links: [{"name": "Anannya Roy Chowdhury", "linkedin": "https://www.linkedin.com/in/royanannya/"}]
 ---
