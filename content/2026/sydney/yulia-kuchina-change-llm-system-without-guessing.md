@@ -44,7 +44,7 @@ Changing a prompt or model is easy; knowing whether you made the system better i
 7. **Limits and what she'd do earlier:**
    - Every check can pass (valid JSON, $40,000 found in the source, citation resolved) and the amount can still be legally irrelevant. "An eval only measures what we teach it to measure"; a green CI is no substitute for legal judgment. Sometimes the categories themselves are poorly designed.
    - Do earlier: (1) collect examples from day one ("only six useful documents" is a terrible regression-testing day); (2) make prompt and model provenance boring infrastructure; (3) measure early but don't let evals block releases until you know which failures they reliably catch. Bring domain experts in early to find what you aren't checking.
-   - Close (from captions): the goal isn't an infallible model but enough evidence that "when you change something, you can tell what changed and what you haven't checked yet."
+   - Closing: the goal isn't an infallible model but enough evidence that "when you change something, you can tell what changed and what you haven't checked yet."
 
 
 ## Mentioned in the talk

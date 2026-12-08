@@ -24,13 +24,13 @@ Dependencies are how knowledge gets passed on. Now "AI writes them, and AI reads
 ## Key takeaways
 1. **Why it matters:** dependencies are powerful. Cursor (sold for "$60B") is a thin layer over VS Code → Electron → Chromium → WebKit → KHTML → Qt → C++ → C → assembly. They are also fragile: 11 lines of left-pad broke builds across the industry in 2016, and the "everything" npm package (2024) made it impossible to unpublish anything on npm.
 2. **"One developer is faster. The team is not":**
-   - A 2026 study of 22,000 developers (he said it was by "Faras", probably Faros) found **+34% tasks per developer** (spoken as "30%").
+   - A 2026 study of 22,000 developers by Faros AI found **+34% tasks per developer** (he said about 30%).
    - He said bugs and time-to-release got *worse*.
    - His explanation: everyone uses different tools and approaches, so "they are not a team anymore".
 3. **Level 01, packages:** nothing new. Lock and pin, and update as a separate procedure.
 4. **Level 02, skills are housekeeping:** "More skills, worse agent." A library of **202 skills** dropped pass rate by **up to 21%** compared with a few helpful skills.
    - Measure each skill's effect and clean up.
-   - He cited Boris Cherny's YC interview (transcribed as "Boris Shrey Somaiya"): on each new model release the Claude Code team strips the harness instructions and re-adds them line by line. **Opus 5.5 let them remove about 80%** of them. Redo this on every model release.
+   - He cited Boris Cherny's YC interview: on each new model release the Claude Code team strips the harness instructions and re-adds them line by line. **Opus 5.5 let them remove about 80%** of them. Redo this on every model release.
 5. **Level 03, choose the model, effort and harness as one combination, measured together:**
    - **Model:** not always the smartest one. A small voice model retrained on his accent beat Whisper Flow and OpenWhisper. He showed the US$100 "vibe key" clicker (not affiliated).
    - **Effort:** more isn't always better. The slide read "Opus 5 / 70% at low, 7% at top effort", and "March / high to medium, nobody noticed".

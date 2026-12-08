@@ -30,7 +30,7 @@ Coding agents are like a new capable engineer every day, with none of the shared
    - Add the smallest reliable check for it, and define what the agent may do versus what comes back to you.
    - Run it in parallel with your existing process and study the false positives.
    - Update human and agent responsibilities together, because unclear ownership is a new failure mode.
-   - He also plugged an Anthropic product launched about a week earlier that automates review and approval (transcribed as "ClaudeChip"), and said it still doesn't replace engineering the context and authority.
+   - He also plugged an Anthropic product launched about a week earlier that automates review and approval, and said it still doesn't replace engineering the context and authority.
    - For stack-level review he is building an open-source tool, **Wayline** (github.com/ajfisher/wayline), which surfaces what changed, what's consequential, which claims have evidence, and where the risk is. It's very early stage.
 
 

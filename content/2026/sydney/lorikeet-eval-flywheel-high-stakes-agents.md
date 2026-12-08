@@ -46,7 +46,7 @@ Evals are a **real** flywheel, not a self-improving AI loop. The first turns are
    - **Same harness, three models:** the model they built for scored **1.8**; a weaker model at about 0.25× cost scored **1.4**; a **stronger model at about 12× cost also scored 1.4**.
    - Reasoning: **low reasoning was best**, none and high were OK, and **extra-high was by far the worst**.
    - "Agent quality is about **80% harness, 20% model**." Expect harness work every time you change models.
-9. **What went wrong despite all this (recovered from captions):**
+9. **What went wrong despite all this:**
    - A full harness redesign, including a model swap, looked great offline: **about 1/10 the cost, better quality, no harmful outcomes, about 2.4× faster**.
    - In production it lasted **11 hours** before the New York team rolled it back. With real heavy accounts it was **1.7× *slower***, taking 2.5× the steps to dig through orders of magnitude more data. Users cancelled turns, thinking it had broken.
    - Causes: synthetic accounts that were **too small**, and a time-saving shortcut in the evals (skipping Coach's verification simulations) that turned out to be **18% of real production time**.

@@ -31,4 +31,4 @@ Engineers who resist AI adoption aren't being illogical. They're **grieving the 
    - Make a **safe, private space**: a separate **skeptics group** away from the multi-agent-swarm people, plus honest one-to-ones. Slide prompt: "Where are you with this honestly — what's working and what isn't?"
    - **No fake metrics.** Token maximalism just gets you compliance, and change only sticks via this process.
    - **Find your ±1.** Group people one stage apart. Same-stage groups become echo chambers, and a stage 1 person paired with a stage 5 person just bounces off. Engineers: "don't leap to Stage 5 from Stage 1"; find someone one stage ahead and ask what helped them move.
-   - Close (from captions): "We are good at creating code. Yes. But we are also good at finding the right problems. We're also good at finding the right solutions."
+   - Closing: "We are good at creating code. Yes. But we are also good at finding the right problems. We're also good at finding the right solutions."

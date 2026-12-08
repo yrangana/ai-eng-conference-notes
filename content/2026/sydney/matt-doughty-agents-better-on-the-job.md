@@ -36,4 +36,4 @@ Golden datasets and pre-launch tests go stale the day an agent ships, because po
 
 
 ## Mentioned in the talk
-Prefactor, LangFuse, LangSmith, Claude Haiku 4.5 and Sonnet 5.5, DeepSeek, Amazon Bedrock; surveys from LangChain, VentureBeat, Harness, Inngest, VB Pulse and Anthropic (Jan 2026).
+Prefactor, Langfuse, LangSmith, Claude Haiku 4.5 and Sonnet 5.5, DeepSeek, Amazon Bedrock; surveys from LangChain, VentureBeat, Harness, Inngest, VB Pulse and Anthropic (Jan 2026).

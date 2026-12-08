@@ -35,4 +35,4 @@ When robots write the code, volume goes up and the usual quality gates (linting,
 ## Mentioned in the talk
 - American Fuzzy Lop (AFL), a fuzzer; Apple "Monkey" (1983); Netflix Chaos Monkey (retired).
 - Sentry, Slack (free tier), GitHub, AWS CodeBuild (shown on slides), cfn-lint, ESLint/TSLint (mentioned for linting), Microsoft .NET.
-- A hardware engineer's blog post (he gave the name as "Dan Liu") arguing software testing should borrow from hardware testing. He didn't give the title or URL.
+- A blog post by Dan Luu, a former hardware engineer, arguing software testing should borrow from hardware testing. He didn't give the title or URL.

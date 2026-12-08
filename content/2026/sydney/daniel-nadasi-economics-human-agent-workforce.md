@@ -35,7 +35,7 @@ AI hasn't removed software work. Teams have more of it, which is what economics 
 5. **How to measure it:** assign each task (ticket, CL, unit of work) a time-agnostic difficulty, then track the agent vs human share (e.g. 70/30) over time. A bigger surface area smooths the statistics.
    - His finding: agent work shoots up, **and human-attributable work also goes up**.
    - He offered to explain the method after the talk and didn't give it on stage.
-6. **Conclusion so far:** software engineering isn't doomed and demand for engineers continues. The closing slide asks "What is the human bottleneck?" and shows a long queue of robots waiting on one human. The detail isn't in the transcript.
+6. **Conclusion so far:** software engineering isn't doomed and demand for engineers continues. The closing slide asks "What is the human bottleneck?" and shows a long queue of robots waiting on one human.
 
 
 ## Mentioned in the talk

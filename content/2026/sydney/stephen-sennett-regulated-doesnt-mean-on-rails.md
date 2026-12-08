@@ -50,7 +50,7 @@ Regulators don't tell engineers *how* to build. They ask for the same things the
    - An API was "complete to spec, unusable in reality": infrastructure, policies, endpoints and design changes were all out of scope.
    - Disengaged engineers review badly and end up at "LGTM, send it", but **"review is the last line between an agent and production."** His personal take: **over-specification is real.**
 7. **Put the agent in a deterministic box.** "Do not touch the production database" in a prompt is not a control. The real controls are **tests, pipeline gates, access and secrets, and policy as code**. **"The agent is probabilistic. The box isn't. Don't ask the agent to do the box's job."** He says this applies to agentic business systems as much as to development.
-8. **Accountability (recovered from captions):**
+8. **Accountability:**
    - When a junior dev takes down prod, the junior is responsible and leadership is accountable. **"The agent can be responsible. It can never become accountable."**
    - If an agent creates a change, the approver "can't be the same agent. Probably can't be an agent at all."
    - He quoted Professionals Australia: a reviewer needs **"the information, the time, and the authority"** to understand the output. Otherwise it's box-ticking.
