@@ -1,0 +1,18 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import EventNav from '../../../../components/EventNav.astro';
+import ViewToggle from '../../../../components/ViewToggle.astro';
+import { EVENTS, eventTalks, eventBase, ideaSlug } from '../../../../data/site';
+import { ideasOf } from '../../../../data/graph';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const ideas = ideasOf(await eventTalks(e));
+---
+<Base title={`Tools and ideas · ${e.name}`} description={`Tools and ideas mentioned across ${e.name}, with the talks that mention each.`}>
+  <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>Ideas</h1><p class="lede sm">Tools and ideas that came up in more than one talk.</p></div></header>
+  <EventNav e={e} current="ideas" />
+  <main class="band"><div class="wrap">
+    <ViewToggle label="Ideas view" items={[['List', `${eventBase(e)}ideas/`, true], ['By room', `${eventBase(e)}ideas/by-room/`, false], ['Map', `${eventBase(e)}map/`, false]]} />
+    <div class="ideagrid">{ideas.map((i) => <a href={`${eventBase(e)}ideas/${ideaSlug(i.label)}/`}><strong>{i.label}</strong><span>{i.talks.length} talks</span></a>)}</div>
+  </div></main>
+</Base>

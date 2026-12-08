@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EventNav from '../../../components/EventNav.astro';
+import { EVENTS, TOPICS, eventTalks, eventBase, extraOf, slugOf, talkHref, headshotsOf, photoOf } from '../../../data/site';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const talks = await eventTalks(e);
+const b = eventBase(e);
+const bySlug = Object.fromEntries(talks.map((t) => [slugOf(t.id), t]));
+const sum = extraOf(e).summary;
+// all speakers on the talk, not just the first
+const names = (s: string) => {
+  const t = bySlug[s]; const ls = t.data.links.map((l: any) => l.name).filter((n: string) => t.data.speakers.includes(n));
+  return ls.length ? (ls.length > 2 ? ls.slice(0, -1).join(', ') + ' and ' + ls.at(-1) : ls.join(' and ')) : t.data.speakers.split('(')[0].trim();
+};
+const face = (s: string) => headshotsOf(e, bySlug[s])[0]?.src ?? photoOf(e, bySlug[s]);
+const themes = (sum?.themes ?? []).map((t: any, i: number) => ({ ...t, id: `theme-${i + 1}` }));
+---
+<Base title={`What ${e.name} concluded`} description={sum?.intro ?? ''}>
+  <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>What the conference concluded</h1></div></header>
+  <EventNav e={e} current="summary" />
+  <main class="band"><div class="wrap sumwrap" id="sum">
+    <aside class="sumnav" aria-label="Themes">
+      <div class="tocl">Themes</div>
+      <ol>{themes.map((t: any) => <li><a href={`#${t.id}`}>{t.title} <span>{t.points.length}</span></a></li>)}</ol>
+    </aside>
+    <div class="sumbody">
+      <p class="lede">{sum?.intro}</p>
+      <section class="glance" aria-labelledby="glance-h">
+        <h2 id="glance-h">In 30 seconds</h2>
+        <div class="glancegrid">{themes.map((t: any) => (
+          <a href={`#${t.id}`}><strong>{t.title}</strong><span>{t.short}</span></a>
+        ))}</div>
+      </section>
+      {themes.map((t: any) => (
+        <section class="sumtheme" id={t.id}>
+          <h2>{t.topic && TOPICS[t.topic] ? <a href={`${b}topics/${t.topic}/`}>{t.title}</a> : t.title}</h2>
+          <p class="takeaway">{t.short}</p>
+          <ul>{t.points.map(([text, slug]: [string, string]) => bySlug[slug] && (
+            <li>
+              {face(slug) ? <img src={face(slug)} alt="" width="44" height="44" loading="lazy" /> : <span class="noface"></span>}
+              <div>
+                <p>{text}</p>
+                <a href={talkHref(e, bySlug[slug])}><span class="who">{names(slug)}</span> <em>{bySlug[slug].data.title}</em></a>
+              </div>
+            </li>
+          ))}</ul>
+          {t.topic && TOPICS[t.topic] && <p class="more"><a href={`${b}topics/${t.topic}/`}>All talks on {TOPICS[t.topic].name.toLowerCase()}</a></p>}
+        </section>
+      ))}
+    </div>
+  </div></main>
+</Base>
+<script>
+  function sumSpy() {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.sumnav a')];
+    if (!links.length) return;
+    const map = new Map(links.map((a) => [a.hash.slice(1), a]));
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      const a = map.get(en.target.id); a?.setAttribute('aria-current', 'true');
+      a?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }), { rootMargin: '-120px 0px -65% 0px' });
+    map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  document.addEventListener('astro:page-load', sumSpy);
+</script>

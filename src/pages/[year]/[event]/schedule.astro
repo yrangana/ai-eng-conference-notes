@@ -1,8 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import EventNav from '../../../components/EventNav.astro';
+import ViewToggle from '../../../components/ViewToggle.astro';
 import TalkCard from '../../../components/TalkCard.astro';
-import { EVENTS, eventTalks } from '../../../data/site';
+import { EVENTS, eventTalks, eventBase } from '../../../data/site';
 export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
 const { e } = Astro.props;
 const talks = await eventTalks(e);
@@ -17,6 +18,7 @@ const days = e.days.map((d) => {
   <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>Schedule</h1></div></header>
   <EventNav e={e} current="schedule" />
   <main class="band"><div class="wrap">
+    <ViewToggle label="Schedule view" items={[['Timetable', `${eventBase(e)}schedule/`, true], ['Replay', `${eventBase(e)}replay/`, false]]} />
     <nav class="daypick" aria-label="Jump to day">{days.map((d) => <a href={`#day-${d.day}`}>{d.long}</a>)}</nav>
     {days.map((d) => (
       <section id={`day-${d.day}`} class="sched">

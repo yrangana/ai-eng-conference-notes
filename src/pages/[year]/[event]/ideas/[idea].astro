@@ -1,0 +1,27 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import EventNav from '../../../../components/EventNav.astro';
+import TalkCard from '../../../../components/TalkCard.astro';
+import { EVENTS, eventTalks, eventBase, ideaSlug } from '../../../../data/site';
+import { ideasOf } from '../../../../data/graph';
+export async function getStaticPaths() {
+  const out = [];
+  for (const e of EVENTS) for (const i of ideasOf(await eventTalks(e))) out.push({ params: { year: e.year, event: e.slug, idea: ideaSlug(i.label) }, props: { e, label: i.label } });
+  return out;
+}
+const { e, label } = Astro.props;
+const ideas = ideasOf(await eventTalks(e));
+const idea = ideas.find((i) => i.label === label)!;
+const others = ideas.filter((i) => i.label !== label).slice(0, 12);
+---
+<Base title={`${label} · ${e.name}`} description={`${idea.talks.length} talks at ${e.name} that mention ${label}.`}>
+  <header class="band"><div class="wrap mast slim">
+    <div class="kick"><a href={`${eventBase(e)}ideas/`}>Tools and ideas</a> › {label}</div>
+    <h1>{label}</h1><p class="lede sm">Mentioned in {idea.talks.length} talks.</p>
+  </div></header>
+  <EventNav e={e} current="ideas" />
+  <main class="band"><div class="wrap">
+    <div class="rows">{idea.talks.map((t) => <TalkCard e={e} t={t} variant="row" />)}</div>
+    <p class="more">Also: {others.map((o, i) => <>{i > 0 && ' · '}<a href={`${eventBase(e)}ideas/${ideaSlug(o.label)}/`}>{o.label}</a></>)}</p>
+  </div></main>
+</Base>

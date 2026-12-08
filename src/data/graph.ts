@@ -40,3 +40,9 @@ export function buildGraph(e: Event, talks: Talk[], W = 1200, H = 900) {
   for (const n of nodes) { n.x = Math.round(m + (n.x - x0) * k); n.y = Math.round(m + (n.y - y0) * k); }
   return { nodes, links, W, H };
 }
+
+/** Ideas mentioned by at least two talks, with the talks that mention them. */
+export function ideasOf(talks: Talk[]) {
+  return CONCEPTS.map(([label, re]) => ({ label, talks: talks.filter((t) => re.test(t.body ?? '')) }))
+    .filter((c) => c.talks.length >= 2).sort((a, b) => b.talks.length - a.talks.length);
+}

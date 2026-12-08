@@ -1,17 +1,32 @@
 ---
 import { type Event, eventBase } from '../data/site';
-interface Props { e: Event; current: 'overview' | 'talks' | 'schedule' | 'tracks' | 'topics' | 'map' | 'talk' }
+import { lucide } from '../data/icons';
+interface Props { e: Event; current: string }
 const { e, current } = Astro.props;
 const b = eventBase(e);
-const items = [
+// pages that live inside a main section light up that section's tab
+const ALIAS: Record<string, string> = { topic: 'summary', topics: 'summary', replay: 'schedule', map: 'ideas', byroom: 'ideas', idea: 'ideas', quote: 'overview' };
+const cur = ALIAS[current] ?? current;
+const main = [
   ['overview', 'Overview', b],
+  ['summary', 'Summary', b + 'summary/'],
   ['talks', 'Talks', b + 'talks/'],
   ['schedule', 'Schedule', b + 'schedule/'],
-  ['tracks', 'Tracks', b + 'tracks/'],
-  ['topics', 'Topics', b + 'topics/'],
-  ['map', 'Map', b + 'map/'],
+  ['speakers', 'Speakers', b + 'speakers/'],
+  ['ideas', 'Ideas', b + 'ideas/'],
 ] as const;
 ---
 <nav class="band evnav" aria-label={`${e.name} sections`}><div class="wrap tabs">
-  {items.map(([k, label, href]) => <a href={href} aria-current={current === k ? 'page' : undefined}>{label}</a>)}
+  {main.map(([k, label, href]) => <a href={href} aria-current={cur === k ? 'page' : undefined}>{label}</a>)}
+  <a href={b + 'saved/'} class="savedtab" aria-current={cur === 'saved' ? 'page' : undefined} aria-label="Saved talks">
+    <Fragment set:html={lucide('bookmark', 16)} /><span class="savedlabel">Saved</span><span class="savedn" data-savedn></span>
+  </a>
 </div></nav>
+<script>
+  // on narrow screens the tab row scrolls sideways: bring the current section into view
+  document.addEventListener('astro:page-load', () => {
+    const row = document.querySelector<HTMLElement>('.evnav .tabs');
+    const cur = row?.querySelector<HTMLElement>(':scope > [aria-current]');
+    requestAnimationFrame(() => setTimeout(() => { if (row && cur && row.scrollWidth > row.clientWidth) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }, 0));
+  });
+</script>

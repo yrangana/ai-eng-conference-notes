@@ -81,7 +81,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </div>
   </div></header>
   <dialog class="kd" id="kd" aria-label="Search all talks" data-indexes={JSON.stringify(indexes)}>
-    <input id="kq" type="search" placeholder="Search talks, speakers, companies, tools" autocomplete="off" aria-controls="kr" />
+    <input id="kq" type="search" placeholder="Search talks, speakers, tools and slide text" autocomplete="off" aria-controls="kr" />
     <ul id="kr" role="listbox" aria-label="Results"></ul>
     <div class="kfoot"><span>↑ ↓ to move, Enter to open, Esc to close</span><span id="kn"></span></div>
   </dialog>
@@ -104,12 +104,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     }
     document.addEventListener('astro:page-load', bindTheme);
 
-    type Item = { href: string; title: string; who: string; where: string; head: string; text: string };
+    type Item = { href: string; title: string; who: string; where: string; head: string; text: string; slug: string; slides?: string };
+    type Hit = { href: string; html: string };
     let items: Item[] | null = null;
+    let slideHits: { it: Item; t: string; text: string; k: number }[] | null = null;
     async function load(d: HTMLElement) {
       if (items) return items;
       const urls: string[] = JSON.parse(d.dataset.indexes || '[]');
-      items = (await Promise.all(urls.map((u) => fetch(u).then((r) => r.json())))).flat();
+      const per = await Promise.all(urls.map(async (u) => {
+        const [idx, txt, tms] = await Promise.all([u, u.replace('search.json', 'slide-text.json'), u.replace('search.json', 'slide-times.json')].map((x) => fetch(x).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))));
+        const bySlug = new Map((idx as Item[]).map((i) => [i.slug, i]));
+        const sl = Object.entries(txt as Record<string, { t: string; text: string }[]>).flatMap(([slug, arr]) => bySlug.has(slug) ? arr.map((x) => ({ it: bySlug.get(slug)!, t: x.t, text: x.text, k: ((tms as Record<string, string[]>)[slug] ?? []).indexOf(x.t) })) : []);
+        return { idx: idx as Item[], sl };
+      }));
+      items = per.flatMap((p) => p.idx); slideHits = per.flatMap((p) => p.sl);
       return items;
     }
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -119,19 +127,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       if (!d || !btn || d.dataset.bound) return;
       d.dataset.bound = '1';
       const q = document.getElementById('kq') as HTMLInputElement, list = document.getElementById('kr')!, n = document.getElementById('kn')!;
-      let sel = 0, shown: Item[] = [];
+      let sel = 0, shown: Hit[] = [], nTalks = 0;
       const draw = () => {
-        list.innerHTML = shown.map((it, i) => `<li role="option" aria-selected="${i === sel}"><a href="${it.href}"><strong>${esc(it.title)}</strong><span>${esc(it.who)}</span><small>${esc(it.where)}</small></a></li>`).join('');
-        n.textContent = q.value.trim() ? `${shown.length} result${shown.length === 1 ? '' : 's'}` : '';
+        list.innerHTML = shown.map((h, i) => (i === nTalks && i > 0 ? '<li class="kgh" role="presentation">On the slides</li>' : i === 0 && nTalks === 0 ? '<li class="kgh" role="presentation">On the slides</li>' : '') + `<li role="option" aria-selected="${i === sel}">${h.html}</li>`).join('');
+        n.textContent = q.value.trim() ? `${nTalks} talk${nTalks === 1 ? '' : 's'}${shown.length > nTalks ? `, ${shown.length - nTalks} slide${shown.length - nTalks === 1 ? '' : 's'}` : ''}` : '';
         list.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
       };
       const run = async () => {
         const all = await load(d);
         const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-        shown = !words.length ? [] : all
+        const talks = !words.length ? [] : all
           .filter((it) => words.every((w) => it.text.includes(w)))
           .map((it) => ({ it, s: words.filter((w) => it.head.includes(w)).length }))
           .sort((a, b) => b.s - a.s).map((x) => x.it).slice(0, 30);
+        const snip = (t: string) => { const i = t.toLowerCase().indexOf(words[0]); const a = Math.max(0, i - 50); return (a ? '…' : '') + t.slice(a, i + 90) + '…'; };
+        const slides = !words.length ? [] : (slideHits ?? []).filter((x) => words.every((w) => x.text.toLowerCase().includes(w))).slice(0, 8);
+        nTalks = talks.length;
+        shown = [
+          ...talks.map((it) => ({ href: it.href, html: `<a href="${it.href}"><strong>${esc(it.title)}</strong><span>${esc(it.who)}</span><small>${esc(it.where)}</small></a>` })),
+          ...slides.map((x) => ({ href: x.it.href, html: `<a class="kslide" href="${x.it.href}">${x.k >= 0 && x.it.slides ? `<img src="${x.it.slides}${x.k}-s.webp" alt="" width="96" height="54" loading="lazy">` : ''}<span><strong>${esc(x.it.title)}</strong><small>Slide at ${x.t}: ${esc(snip(x.text))}</small></span></a>` })),
+        ];
         sel = 0; draw();
       };
       const open = () => { d.showModal(); q.select(); load(d); };
@@ -146,6 +161,28 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); });
     }
     document.addEventListener('astro:page-load', bindSearch);
+
+    // saved talks, kept in this browser only
+    const getSaved = (): string[] => { try { return JSON.parse(localStorage.getItem('savedTalks') || '[]'); } catch { return []; } };
+    function paintSaved() {
+      const saved = getSaved();
+      document.querySelectorAll<HTMLElement>('[data-savedn]').forEach((el) => (el.textContent = saved.length ? String(saved.length) : ''));
+      document.querySelectorAll<HTMLButtonElement>('[data-save]').forEach((b) => {
+        const on = saved.includes(b.dataset.save!);
+        b.setAttribute('aria-pressed', String(on));
+        b.querySelector('span')!.textContent = on ? 'Saved' : 'Save';
+      });
+    }
+    function bindSave() {
+      document.querySelectorAll<HTMLButtonElement>('[data-save]').forEach((b) => b.addEventListener('click', () => {
+        const saved = getSaved(), h = b.dataset.save!;
+        localStorage.setItem('savedTalks', JSON.stringify(saved.includes(h) ? saved.filter((x) => x !== h) : [...saved, h]));
+        paintSaved();
+      }));
+      paintSaved();
+    }
+    document.addEventListener('astro:page-load', bindSave);
+    document.addEventListener('saved-changed', paintSaved);
     document.addEventListener('keydown', (ev) => {
       if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
         ev.preventDefault();

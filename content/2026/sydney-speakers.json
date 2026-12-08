@@ -1,0 +1,1073 @@
+[
+ {
+  "slug": "aaron-villalpando",
+  "name": "Aaron Villalpando",
+  "title": "Co-founder & CTO",
+  "employer": "Boundary",
+  "photo": "/2026/sydney/speakers/aaron-villalpando.jpg",
+  "linkedin": "https://www.linkedin.com/in/aaron-villalpando-99284576/",
+  "talks": [
+   "aaron-villalpando-baml-programming-language"
+  ]
+ },
+ {
+  "slug": "adeline-yaw",
+  "name": "Adeline Yaw",
+  "title": "AI Integration Specialist",
+  "employer": "Automattic",
+  "photo": "/2026/sydney/speakers/adeline-yaw.jpg",
+  "linkedin": "https://www.linkedin.com/in/adelineyaw/",
+  "talks": [
+   "adeline-yaw-half-our-handoffs"
+  ]
+ },
+ {
+  "slug": "adesh-gairola-2",
+  "name": "Adesh Gairola",
+  "title": "Founder and CEO",
+  "employer": "raxIT Labs",
+  "photo": "/2026/sydney/speakers/adesh-gairola-2.jpg",
+  "linkedin": "https://www.linkedin.com/in/adeshgairola/",
+  "talks": [
+   "adesh-gairola-autonomous-protection"
+  ]
+ },
+ {
+  "slug": "aj-fisher",
+  "name": "AJ Fisher",
+  "title": "VP Digital Science",
+  "employer": "Tetratherix",
+  "photo": "/2026/sydney/speakers/aj-fisher.jpg",
+  "linkedin": "https://www.linkedin.com/in/andrewfisher/",
+  "talks": [
+   "aj-fisher-verification-long-running-agentic-loops"
+  ]
+ },
+ {
+  "slug": "anannya-roy-chowdhury",
+  "name": "Anannya Roy Chowdhury",
+  "title": "GenAI Developer Advocate",
+  "employer": "AWS",
+  "photo": "/2026/sydney/speakers/anannya-roy-chowdhury.jpg",
+  "linkedin": "https://www.linkedin.com/in/royanannya/",
+  "talks": [
+   "anannya-roy-chowdhury-agents-broke-apis-mcp"
+  ]
+ },
+ {
+  "slug": "ananya-roy",
+  "name": "Ananya Roy",
+  "title": "AI Architect",
+  "employer": "Databricks",
+  "photo": "/2026/sydney/speakers/ananya-roy.jpg",
+  "linkedin": "https://www.linkedin.com/in/ananya-roy-87705133/",
+  "talks": [
+   "ananya-roy-one-harness-every-coding-agent"
+  ]
+ },
+ {
+  "slug": "andre-kolodochka",
+  "name": "Andre Kolodochka",
+  "title": "Solutions Engineer",
+  "employer": "Sonar",
+  "photo": "/2026/sydney/speakers/andre-kolodochka.jpg",
+  "linkedin": "https://www.linkedin.com/in/andrek/",
+  "talks": [
+   "andre-kolodochka-machine-that-changed-the-world"
+  ]
+ },
+ {
+  "slug": "andrew-murphy",
+  "name": "Andrew Murphy",
+  "title": "CEO",
+  "employer": "andrewmurphy.io",
+  "photo": "/2026/sydney/speakers/andrew-murphy.jpg",
+  "linkedin": "https://www.linkedin.com/in/andrewamurphy/",
+  "talks": [
+   "andrew-murphy-five-stages-losing-our-craft"
+  ]
+ },
+ {
+  "slug": "anthony-ivan",
+  "name": "Anthony Ivan",
+  "title": "Staff AI Forward Deployed Engineer",
+  "employer": "Databricks",
+  "photo": "/2026/sydney/speakers/anthony-ivan.jpg",
+  "linkedin": "https://www.linkedin.com/in/anthonyivansunardi/",
+  "talks": [
+   "anthony-ivan-coding-agents-at-scale"
+  ]
+ },
+ {
+  "slug": "artem-yakimenko",
+  "name": "Artem Yakimenko",
+  "title": "Engineering Director, Site Reliability",
+  "employer": "Culture Amp",
+  "photo": "/2026/sydney/speakers/artem-yakimenko.jpg",
+  "linkedin": "https://www.linkedin.com/in/temikus",
+  "talks": [
+   "artem-yakimenko-spaghetti-code-invoice"
+  ]
+ },
+ {
+  "slug": "asha-soman",
+  "name": "Asha Soman",
+  "title": "AI Software Engineer",
+  "employer": "TensorPRO",
+  "photo": "/2026/sydney/speakers/asha-soman.jpg",
+  "linkedin": "https://www.linkedin.com/in/aasha-soman/",
+  "talks": [
+   "asha-soman-provenance-governed-memory"
+  ]
+ },
+ {
+  "slug": "belen-garcia-fava",
+  "name": "Belen Garcia Fava",
+  "title": "Head of Engineering",
+  "employer": "Heidi Health",
+  "photo": "/2026/sydney/speakers/belen-garcia-fava.jpg",
+  "linkedin": "https://www.linkedin.com/in/belugarciafava",
+  "talks": [
+   "heidi-trust-is-engineered"
+  ]
+ },
+ {
+  "slug": "ben-yi",
+  "name": "Ben Yi",
+  "title": "AI engineer and product leader",
+  "employer": "",
+  "photo": "/2026/sydney/speakers/ben-yi.jpg",
+  "linkedin": "https://www.linkedin.com/in/benyi/",
+  "talks": [
+   "ben-yi-learning-to-route"
+  ]
+ },
+ {
+  "slug": "burin-choomnuan",
+  "name": "Burin Choomnuan",
+  "title": "Principal Engineer/Team Lead/AI Engineer",
+  "employer": "NewsCorp Australia",
+  "photo": "/2026/sydney/speakers/burin-choomnuan.jpg",
+  "linkedin": "https://linkedin.com/in/burinc",
+  "talks": [
+   "burin-choomnuan-209-ports-six-days"
+  ]
+ },
+ {
+  "slug": "charli-posner",
+  "name": "Charli Posner",
+  "title": "Builder",
+  "employer": "Stile Education",
+  "photo": "/2026/sydney/speakers/charli-posner.jpg",
+  "linkedin": "https://www.linkedin.com/in/charli-posner-41195b20a/",
+  "talks": [
+   "charli-posner-classifiers-are-dead"
+  ]
+ },
+ {
+  "slug": "chris-lienert",
+  "name": "Chris Lienert",
+  "title": "Senior Principal Engineer",
+  "employer": "Smart AI Connect",
+  "photo": "/2026/sydney/speakers/chris-lienert.jpg",
+  "linkedin": "https://www.linkedin.com/in/chris-lienert-194248100/",
+  "talks": [
+   "chris-lienert-assert-chaos"
+  ]
+ },
+ {
+  "slug": "connor-olaya",
+  "name": "Connor Olaya",
+  "title": "Forward Deployment Engineer",
+  "employer": "Antithesis",
+  "photo": "/2026/sydney/speakers/connor-olaya.jpg",
+  "linkedin": "",
+  "talks": [
+   "connor-olaya-pilots-crash-a-thousand-times"
+  ]
+ },
+ {
+  "slug": "daizen-ikehara",
+  "name": "Daizen Ikehara",
+  "title": "Principal Developer Advocate",
+  "employer": "Auth0",
+  "photo": "/2026/sydney/speakers/daizen-ikehara.jpg",
+  "linkedin": "https://www.linkedin.com/in/daizenikehara/",
+  "talks": [
+   "daizen-ikehara-fine-grained-authorization-agents"
+  ]
+ },
+ {
+  "slug": "daniel-apps",
+  "name": "Daniel Apps",
+  "title": "Head of Solutions",
+  "employer": "ResetData",
+  "photo": "/2026/sydney/speakers/daniel-apps.jpg",
+  "linkedin": "https://www.linkedin.com/in/daniel-apps/",
+  "talks": [
+   "daniel-apps-sovereign-ai-across-the-stack"
+  ]
+ },
+ {
+  "slug": "daniel-nadasi",
+  "name": "Daniel Nadasi",
+  "title": "Principal Engineer",
+  "employer": "Google",
+  "photo": "/2026/sydney/speakers/daniel-nadasi.jpg",
+  "linkedin": "https://linkedin.com/in/nadasi",
+  "talks": [
+   "daniel-nadasi-economics-human-agent-workforce"
+  ]
+ },
+ {
+  "slug": "daniel-winter-wijntjes",
+  "name": "Daniel Winter-Wijntjes",
+  "title": "Co-CEO and Founder",
+  "employer": "General Inference",
+  "photo": "/2026/sydney/speakers/daniel-winter-wijntjes.jpg",
+  "linkedin": "https://www.linkedin.com/in/daniel-winter-wijntjes-945630ba/",
+  "talks": [
+   "general-inference-own-your-intelligence"
+  ]
+ },
+ {
+  "slug": "dario-hamidi",
+  "name": "Dario Hamidi",
+  "title": "Co-founder",
+  "employer": "Amp",
+  "photo": "/2026/sydney/speakers/dario-hamidi.jpg",
+  "linkedin": "https://www.linkedin.com/in/dariohamidi",
+  "talks": [
+   "dario-hamidi-formal-methods-that-work"
+  ]
+ },
+ {
+  "slug": "dave-currie",
+  "name": "Dave Currie",
+  "title": "AI Engineer",
+  "employer": "Square Peg",
+  "photo": "/2026/sydney/speakers/dave-currie.jpg",
+  "linkedin": "https://www.linkedin.com/in/david-currie-52398617/",
+  "talks": [
+   "dave-currie-ai-janitor"
+  ]
+ },
+ {
+  "slug": "dean-soste",
+  "name": "Dean Soste",
+  "title": "Senior Machine Learning Engineer",
+  "employer": "Canva",
+  "photo": "/2026/sydney/speakers/dean-soste.jpg",
+  "linkedin": "https://au.linkedin.com/in/dean-soste",
+  "talks": [
+   "dean-soste-tools-before-autonomy"
+  ]
+ },
+ {
+  "slug": "donna-zhou",
+  "name": "Donna Zhou",
+  "title": "Software engineer",
+  "employer": "Lorikeet",
+  "photo": "/2026/sydney/speakers/donna-zhou.jpg",
+  "linkedin": "https://linkedin.com/in/donnazhou",
+  "talks": [
+   "lorikeet-eval-flywheel-high-stakes-agents"
+  ]
+ },
+ {
+  "slug": "doug-rathbone",
+  "name": "Doug Rathbone",
+  "title": "VP of Engineering",
+  "employer": "Dovetail",
+  "photo": "/2026/sydney/speakers/doug-rathbone.jpg",
+  "linkedin": "https://www.linkedin.com/in/dougrathbone/",
+  "talks": [
+   "doug-rathbone-patrick-collins-secure-software-factory"
+  ]
+ },
+ {
+  "slug": "dr-sam-donegan",
+  "name": "Dr Sam Donegan",
+  "title": "Medical Doctor, AI Engineer & President @ MLAI",
+  "employer": "MLAI",
+  "photo": "/2026/sydney/speakers/dr-sam-donegan.jpg",
+  "linkedin": "https://www.linkedin.com/in/samueldonegan/",
+  "talks": [
+   "hack-day-finalists"
+  ]
+ },
+ {
+  "slug": "drew-breunig",
+  "name": "Drew Breunig",
+  "title": "CEO and Co-founder",
+  "employer": "Cmpnd",
+  "photo": "/2026/sydney/speakers/drew-breunig.jpg",
+  "linkedin": "https://www.linkedin.com/in/drewbreunig/",
+  "talks": [
+   "drew-breunig-prompts-rot-keep-the-source"
+  ]
+ },
+ {
+  "slug": "ethan-mcdonnell",
+  "name": "Ethan McDonnell",
+  "title": "Senior Software Engineer",
+  "employer": "Deloitte Australia",
+  "photo": "/2026/sydney/speakers/ethan-mcdonnell.jpg",
+  "linkedin": "https://www.linkedin.com/in/-ethan-mcdonnell-",
+  "talks": [
+   "deloitte-test-strategy-assumes-humans"
+  ]
+ },
+ {
+  "slug": "ez-herrmann",
+  "name": "Ez Herrmann",
+  "title": "Technical Solution Architect",
+  "employer": "Sitback Solutions",
+  "photo": "/2026/sydney/speakers/ez-herrmann.jpg",
+  "linkedin": "https://www.linkedin.com/in/ezherrmann",
+  "talks": [
+   "ez-herrmann-ai-for-students"
+  ]
+ },
+ {
+  "slug": "fawaz-ahmad",
+  "name": "Fawaz Ahmad",
+  "title": "Senior Engineering Director",
+  "employer": "Canva",
+  "photo": "/2026/sydney/speakers/fawaz-ahmad.jpg",
+  "linkedin": "https://au.linkedin.com/in/thefwz",
+  "talks": [
+   "fawaz-ahmad-token-usage-new-lines-of-code"
+  ]
+ },
+ {
+  "slug": "felipe-ryan",
+  "name": "Felipe Ryan",
+  "title": "Principal Solution Architect Dev and AI",
+  "employer": "Cloudflare",
+  "photo": "/2026/sydney/speakers/felipe-ryan.jpg",
+  "linkedin": "https://linkedin.com/in/feliperyan",
+  "talks": [
+   "felipe-ryan-applied-decision-models"
+  ]
+ },
+ {
+  "slug": "fiona-chan",
+  "name": "Fiona Chan",
+  "title": "Partner & Technical Recruiter",
+  "employer": "Lookahead",
+  "photo": "/2026/sydney/speakers/fiona-chan.jpg",
+  "linkedin": "https://www.linkedin.com/in/fionakychan/",
+  "talks": [
+   "lookahead-ai-year-work-hire-grow"
+  ]
+ },
+ {
+  "slug": "gareth-williams",
+  "name": "Gareth Williams",
+  "title": "Principal Engineer",
+  "employer": "Wesfarmers",
+  "photo": "/2026/sydney/speakers/gareth-williams.jpg",
+  "linkedin": "https://www.linkedin.com/in/gareth-williams-solutions-consultant/",
+  "talks": [
+   "gareth-williams-ontologies"
+  ]
+ },
+ {
+  "slug": "guilherme-epifanio",
+  "name": "Guilherme Epifanio",
+  "title": "Software Engineer, Design System",
+  "employer": "Easygo",
+  "photo": "/2026/sydney/speakers/guilherme-epifanio.jpg",
+  "linkedin": "https://www.linkedin.com/in/guiepifanio/",
+  "talks": [
+   "easygo-ai-assisted-brand-uplift"
+  ]
+ },
+ {
+  "slug": "hamish-songsmith",
+  "name": "Hamish Songsmith",
+  "title": "Head of Applied AI",
+  "employer": "Silicon Quantum Computing",
+  "photo": "/2026/sydney/speakers/hamish-songsmith.jpg",
+  "linkedin": "https://www.linkedin.com/in/hsongsmith",
+  "talks": [
+   "hamish-songsmith-right-sizing-ai-architectures",
+   "leadership-fireside-chat"
+  ]
+ },
+ {
+  "slug": "harlan-wilton",
+  "name": "Harlan Wilton",
+  "title": "Open-source developer",
+  "employer": "Self Employed",
+  "photo": "/2026/sydney/speakers/harlan-wilton.jpg",
+  "linkedin": "",
+  "talks": [
+   "harlan-wilton-should-you-build-software-factory"
+  ]
+ },
+ {
+  "slug": "harrison-vanderbyl",
+  "name": "Harrison Vanderbyl",
+  "title": "CTO",
+  "employer": "Featherless.ai",
+  "photo": "/2026/sydney/speakers/harrison-vanderbyl.jpg",
+  "linkedin": "https://www.linkedin.com/in/harrison-vanderbyl-83a367167/",
+  "talks": [
+   "harrison-vanderbyl-state-of-linear-attention"
+  ]
+ },
+ {
+  "slug": "harry-nguyen",
+  "name": "Harry Nguyen",
+  "title": "AI engineer",
+  "employer": "insightfactory.ai",
+  "photo": "/2026/sydney/speakers/harry-nguyen.jpg",
+  "linkedin": "https://www.linkedin.com/in/quangdangnguyen/",
+  "talks": [
+   "harry-nguyen-100k-concurrent-agents"
+  ]
+ },
+ {
+  "slug": "hugo-oconnor",
+  "name": "Hugo O'Connor",
+  "title": "R&D Engineer",
+  "employer": "Anuna Research",
+  "photo": "/2026/sydney/speakers/hugo-oconnor.jpg",
+  "linkedin": "https://www.linkedin.com/in/hugo-o-connor-43512a3a/",
+  "talks": [
+   "hugo-oconnor-how-to-count-to-one-hundred"
+  ]
+ },
+ {
+  "slug": "igor-costa",
+  "name": "Igor Costa",
+  "title": "CEO",
+  "employer": "Autohand AI",
+  "photo": "/2026/sydney/speakers/igor-costa.jpg",
+  "linkedin": "",
+  "talks": [
+   "igor-costa-dark-software-factory"
+  ]
+ },
+ {
+  "slug": "inga-pflaumer",
+  "name": "Inga Pflaumer",
+  "title": "Consulting CTO",
+  "employer": "",
+  "photo": "/2026/sydney/speakers/inga-pflaumer.jpg",
+  "linkedin": "https://www.linkedin.com/in/inga-pflaumer-811a3543/",
+  "talks": [
+   "inga-pflaumer-management-is-dead",
+   "leadership-fireside-chat"
+  ]
+ },
+ {
+  "slug": "jack-bear",
+  "name": "Jack Bear",
+  "title": "CEO Founder",
+  "employer": "Norg AI",
+  "photo": "/2026/sydney/speakers/jack-bear.jpg",
+  "linkedin": "https://www.linkedin.com/in/jack-bear-726578226/",
+  "talks": [
+   "jack-bear-website-terrible-api"
+  ]
+ },
+ {
+  "slug": "jack-rudenko",
+  "name": "Jack Rudenko",
+  "title": "Chief AI Officer (CAIO)",
+  "employer": "10X Labs",
+  "photo": "/2026/sydney/speakers/jack-rudenko.jpg",
+  "linkedin": "",
+  "talks": [
+   "jack-rudenko-dependency-hell-agent-config"
+  ]
+ },
+ {
+  "slug": "james-dumay",
+  "name": "James Dumay",
+  "title": "Co-CEO and Founder",
+  "employer": "General Inference",
+  "photo": "/2026/sydney/speakers/james-dumay.jpg",
+  "linkedin": "https://au.linkedin.com/in/jameswdumay",
+  "talks": [
+   "general-inference-own-your-intelligence"
+  ]
+ },
+ {
+  "slug": "james-peter",
+  "name": "James Peter",
+  "title": "Co-Founder",
+  "employer": "JustEvery",
+  "photo": "/2026/sydney/speakers/james-peter.jpg",
+  "linkedin": "https://www.linkedin.com/in/jamespeter/",
+  "talks": [
+   "james-peter-agents-went-rogue-at-2"
+  ]
+ },
+ {
+  "slug": "jan-peer-stocklmair",
+  "name": "Jan Peer Stöcklmair",
+  "title": "Senior Software Engineer",
+  "employer": "Sentry",
+  "photo": "/2026/sydney/speakers/jan-peer-stocklmair.jpg",
+  "linkedin": "https://linkedin.com/in/jpeer",
+  "talks": [
+   "jan-peer-stocklmair-cli-is-dead"
+  ]
+ },
+ {
+  "slug": "jeffrey-aven",
+  "name": "Jeffrey Aven",
+  "title": "Maintainer",
+  "employer": "StackQL Studios",
+  "photo": "/2026/sydney/speakers/jeffrey-aven.jpg",
+  "linkedin": "https://www.linkedin.com/in/jeffreyaven/",
+  "talks": [
+   "jeffrey-aven-query-before-mutation"
+  ]
+ },
+ {
+  "slug": "jiggy-kakkad",
+  "name": "Jiggy Kakkad",
+  "title": "Staff AI Engineer",
+  "employer": "Quantium",
+  "photo": "/2026/sydney/speakers/jiggy-kakkad.jpg",
+  "linkedin": "https://www.linkedin.com/in/jiggy/",
+  "talks": [
+   "quantium-prompt-rules-to-structural-guarantees"
+  ]
+ },
+ {
+  "slug": "john-law",
+  "name": "John Law",
+  "title": "Principal Engineer",
+  "employer": "Accesso",
+  "photo": "/2026/sydney/speakers/john-law.jpg",
+  "linkedin": "",
+  "talks": [
+   "john-law-replaced-ai-framework-two-weeks"
+  ]
+ },
+ {
+  "slug": "jon-shen",
+  "name": "Jon Shen",
+  "title": "AI Practice Executive - Strategy and Governance",
+  "employer": "Suncorp",
+  "photo": "/2026/sydney/speakers/jon-shen.jpg",
+  "linkedin": "https://www.linkedin.com/in/jon-shen/",
+  "talks": [
+   "jon-shen-red-teaming-ai-agents"
+  ]
+ },
+ {
+  "slug": "josh-moncrieff",
+  "name": "Josh Moncrieff",
+  "title": "Principal Engineer",
+  "employer": "Atlassian",
+  "photo": "/2026/sydney/speakers/josh-moncrieff.jpg",
+  "linkedin": "https://www.linkedin.com/in/joshuamoncrieff",
+  "talks": [
+   "josh-moncrieff-jira-where-the-work-happens"
+  ]
+ },
+ {
+  "slug": "karla-burnett",
+  "name": "Karla Burnett",
+  "title": "Security Engineer",
+  "employer": "Lorikeet",
+  "photo": "/2026/sydney/speakers/karla-burnett.jpg",
+  "linkedin": "https://www.linkedin.com/in/karla-burnett-02997762/",
+  "talks": [
+   "karla-burnett-deliberate-holes-only"
+  ]
+ },
+ {
+  "slug": "kevin-nguyen",
+  "name": "Kevin Nguyen",
+  "title": "Senior Product Engineer",
+  "employer": "Skip",
+  "photo": "/2026/sydney/speakers/kevin-nguyen.jpg",
+  "linkedin": "https://www.linkedin.com/in/kndwindev/",
+  "talks": [
+   "kevin-nguyen-llms-credit-decisioning"
+  ]
+ },
+ {
+  "slug": "khali-kalpa-young",
+  "name": "Khali Kalpa-Young",
+  "title": "Founder",
+  "employer": "Alchymie",
+  "photo": "/2026/sydney/speakers/khali-kalpa-young.jpg",
+  "linkedin": "https://www.linkedin.com/in/khaliyoung/",
+  "talks": [
+   "khali-kalpa-young-extracting-tacit-knowledge"
+  ]
+ },
+ {
+  "slug": "khang-nguyen-hoang",
+  "name": "Khang Nguyen Hoang",
+  "title": "Data Scientist",
+  "employer": "Hello Clever",
+  "photo": "/2026/sydney/speakers/khang-nguyen-hoang.jpg",
+  "linkedin": "https://www.linkedin.com/in/hoangkhangn/",
+  "talks": [
+   "khang-nguyen-hoang-we-deleted-most-of-our-agents"
+  ]
+ },
+ {
+  "slug": "lee-simpson",
+  "name": "Lee Simpson",
+  "title": "Engineering Partner",
+  "employer": "Deloitte Australia",
+  "photo": "/2026/sydney/speakers/lee-simpson.jpg",
+  "linkedin": "https://www.linkedin.com/in/lee-simpson/",
+  "talks": [
+   "deloitte-test-strategy-assumes-humans"
+  ]
+ },
+ {
+  "slug": "leigh-whiting",
+  "name": "Leigh Whiting",
+  "title": "Principal Engineer",
+  "employer": "Atlassian",
+  "photo": "/2026/sydney/speakers/leigh-whiting.jpg",
+  "linkedin": "https://www.linkedin.com/in/leigh-whiting-47177ba7/",
+  "talks": [
+   "leadership-fireside-chat",
+   "leigh-whiting-rest-to-agentic-trusted-apis"
+  ]
+ },
+ {
+  "slug": "leo-borges",
+  "name": "Leo Borges",
+  "title": "Chief Engineer - GenAI",
+  "employer": "Commonwealth Bank of Australia",
+  "photo": "/2026/sydney/speakers/leo-borges.jpg",
+  "linkedin": "https://www.linkedin.com/in/theleoborges/",
+  "talks": [
+   "leo-borges-sovereignty-is-an-inference-problem"
+  ]
+ },
+ {
+  "slug": "lukas-wesemann",
+  "name": "Lukas Wesemann",
+  "title": "Co-founder, CEO",
+  "employer": "Base Compute",
+  "photo": "/2026/sydney/speakers/lukas-wesemann.jpg",
+  "linkedin": "https://www.linkedin.com/in/lukaswesemann/",
+  "talks": [
+   "lukas-wesemann-local-ai-end-of-cloud-default"
+  ]
+ },
+ {
+  "slug": "manik-surtani",
+  "name": "Manik Surtani",
+  "title": "CTO and co-founder",
+  "employer": "Agentic AI Foundation",
+  "photo": "/2026/sydney/speakers/manik-surtani.jpg",
+  "linkedin": "https://www.linkedin.com/in/maniksurtani/",
+  "talks": [
+   "manik-surtani-who-keeps-it-open"
+  ]
+ },
+ {
+  "slug": "mark-johnson",
+  "name": "Mark Johnson",
+  "title": "CEO",
+  "employer": "Cardiobase",
+  "photo": "/2026/sydney/speakers/mark-johnson.jpg",
+  "linkedin": "https://linkedin.com/in/thelearningceo",
+  "talks": [
+   "mark-johnson-software-factories-v-model"
+  ]
+ },
+ {
+  "slug": "mark-pesce",
+  "name": "Mark Pesce",
+  "title": "Co-Founder",
+  "employer": "Noops",
+  "photo": "/2026/sydney/speakers/mark-pesce.jpg",
+  "linkedin": "https://www.linkedin.com/in/markpesce/",
+  "talks": [
+   "mark-pesce-office-brain-night-shift"
+  ]
+ },
+ {
+  "slug": "martin-kemka",
+  "name": "Martin Kemka",
+  "title": "engineer and designer",
+  "employer": "",
+  "photo": "/2026/sydney/speakers/martin-kemka.jpg",
+  "linkedin": "https://linkedin.com/in/mkemka",
+  "talks": [
+   "martin-kemka-robot-kintsugi"
+  ]
+ },
+ {
+  "slug": "matt-doughty",
+  "name": "Matt Doughty",
+  "title": "Co-Founder and CEO",
+  "employer": "Prefactor",
+  "photo": "/2026/sydney/speakers/matt-doughty.jpg",
+  "linkedin": "https://www.linkedin.com/in/matthewdoughty/",
+  "talks": [
+   "matt-doughty-agents-better-on-the-job"
+  ]
+ },
+ {
+  "slug": "matt-taylor",
+  "name": "Matt Taylor",
+  "title": "Chief Technologist - AI",
+  "employer": "AWS",
+  "photo": "/2026/sydney/speakers/matt-taylor.jpg",
+  "linkedin": "https://www.linkedin.com/in/mattctaylor/",
+  "talks": [
+   "matt-taylor-lessons-from-amazons-ai-journey"
+  ]
+ },
+ {
+  "slug": "mike-chambers",
+  "name": "Mike Chambers",
+  "title": "Senior DevEx Engineer",
+  "employer": "AWS",
+  "photo": "/2026/sydney/speakers/mike-chambers.jpg",
+  "linkedin": "https://linkedin.com/in/mikegchambers",
+  "talks": [
+   "mike-chambers-the-harness-is-the-agent"
+  ]
+ },
+ {
+  "slug": "mukesh-singh",
+  "name": "Mukesh Singh",
+  "title": "Principal Detection and Response Engineer",
+  "employer": "Atlassian",
+  "photo": "/2026/sydney/speakers/mukesh-singh.jpg",
+  "linkedin": "https://www.linkedin.com/in/singh-mukesh2028/",
+  "talks": [
+   "mukesh-singh-agentic-memory-ai-soc"
+  ]
+ },
+ {
+  "slug": "nadia-makarevich",
+  "name": "Nadia Makarevich",
+  "title": "Principal Engineer",
+  "employer": "Heatseeker",
+  "photo": "/2026/sydney/speakers/nadia-makarevich.jpg",
+  "linkedin": "https://www.linkedin.com/in/adevnadia/",
+  "talks": [
+   "nadia-makarevich-make-hallucinations-impossible"
+  ]
+ },
+ {
+  "slug": "patrick-collins",
+  "name": "Patrick Collins",
+  "title": "CEO & Co-Founder",
+  "employer": "Dam Secure",
+  "photo": "/2026/sydney/speakers/patrick-collins.jpg",
+  "linkedin": "https://www.linkedin.com/in/patrickcollins1/",
+  "talks": [
+   "doug-rathbone-patrick-collins-secure-software-factory"
+  ]
+ },
+ {
+  "slug": "raffi-krikorian",
+  "name": "Raffi Krikorian",
+  "title": "Chief Technology Officer",
+  "employer": "Mozilla",
+  "photo": "/2026/sydney/speakers/raffi-krikorian.jpg",
+  "linkedin": "https://www.linkedin.com/in/rkrikorian/",
+  "talks": [
+   "raffi-krikorian-state-of-open-source-ai"
+  ]
+ },
+ {
+  "slug": "rahul-trikha",
+  "name": "Rahul Trikha",
+  "title": "Principal AI Engineer",
+  "employer": "Zendesk",
+  "photo": "/2026/sydney/speakers/rahul-trikha.jpg",
+  "linkedin": "https://www.linkedin.com/in/rahult/",
+  "talks": [
+   "rahul-trikha-flight-recorder"
+  ]
+ },
+ {
+  "slug": "rok-stular",
+  "name": "Rok Stular",
+  "title": "Software Engineer",
+  "employer": "Lorikeet",
+  "photo": "/2026/sydney/speakers/rok-stular.jpg",
+  "linkedin": "https://www.linkedin.com/in/rok-stular/",
+  "talks": [
+   "lorikeet-eval-flywheel-high-stakes-agents"
+  ]
+ },
+ {
+  "slug": "rupert-manfredi",
+  "name": "Rupert Manfredi",
+  "title": "Head of Design",
+  "employer": "Telepath",
+  "photo": "/2026/sydney/speakers/rupert-manfredi.jpg",
+  "linkedin": "https://linkedin.com/in/rupertmanfredi",
+  "talks": [
+   "rupert-manfredi-new-kind-of-software"
+  ]
+ },
+ {
+  "slug": "ryan-ahern",
+  "name": "Ryan Ahern",
+  "title": "Forward Deployed Engineer",
+  "employer": "Exa",
+  "photo": "/2026/sydney/speakers/ryan-ahern.jpg",
+  "linkedin": "",
+  "talks": [
+   "ryan-ahern-exa-optimising-search-for-agents"
+  ]
+ },
+ {
+  "slug": "sam-annand",
+  "name": "Sam Annand",
+  "title": "Tech Lead",
+  "employer": "Easygo",
+  "photo": "/2026/sydney/speakers/sam-annand.jpg",
+  "linkedin": "https://www.linkedin.com/in/samannand/",
+  "talks": [
+   "easygo-ai-assisted-brand-uplift"
+  ]
+ },
+ {
+  "slug": "sandra-arato",
+  "name": "Sandra Arato",
+  "title": "Fractional Applied AI Engineer",
+  "employer": "",
+  "photo": "/2026/sydney/speakers/sandra-arato.jpg",
+  "linkedin": "https://www.linkedin.com/in/sandra-arato/",
+  "talks": [
+   "sandra-arato-shipping-together-ai-native-team"
+  ]
+ },
+ {
+  "slug": "saul-caganoff",
+  "name": "Saul Caganoff",
+  "title": "Managing Director, Engineering",
+  "employer": "Deloitte Australia",
+  "photo": "/2026/sydney/speakers/saul-caganoff.jpg",
+  "linkedin": "https://www.linkedin.com/in/scaganoff/",
+  "talks": [
+   "saul-caganoff-mcp-isnt-enough-event-loop"
+  ]
+ },
+ {
+  "slug": "sean-spires",
+  "name": "Sean Spires",
+  "title": "Senior Solutions Engineer",
+  "employer": "Auth0",
+  "photo": "/2026/sydney/speakers/sean-spires.jpg",
+  "linkedin": "",
+  "talks": [
+   "sean-spires-ship-ai-agents-faster"
+  ]
+ },
+ {
+  "slug": "sharat-madanapalli",
+  "name": "Sharat Madanapalli",
+  "title": "Founder",
+  "employer": "InTune AI",
+  "photo": "/2026/sydney/speakers/sharat-madanapalli.jpg",
+  "linkedin": "https://linkedin.com/in/sharat910",
+  "talks": [
+   "sharat-madanapalli-rag-for-audits"
+  ]
+ },
+ {
+  "slug": "shawn-wang",
+  "name": "Shawn Wang",
+  "title": "Editor & Founder",
+  "employer": "Latent.Space & Smol AI",
+  "photo": "/2026/sydney/speakers/shawn-wang.jpg",
+  "linkedin": "https://www.linkedin.com/in/shawnswyxwang",
+  "talks": [
+   "shawn-wang-ai-systems-engineering"
+  ]
+ },
+ {
+  "slug": "sherif-mansour",
+  "name": "Sherif Mansour",
+  "title": "Distinguished Product Manager and Head of AI",
+  "employer": "Atlassian",
+  "photo": "/2026/sydney/speakers/sherif-mansour.jpg",
+  "linkedin": "",
+  "talks": [
+   "sherif-mansour-contradictions-ai-products-teams"
+  ]
+ },
+ {
+  "slug": "shrey-somaiya",
+  "name": "Shrey Somaiya",
+  "title": "Principal Engineer - Jira Frontend Platform",
+  "employer": "Atlassian",
+  "photo": "/2026/sydney/speakers/shrey-somaiya.jpg",
+  "linkedin": "",
+  "talks": [
+   "shrey-somaiya-codebase-is-the-bottleneck"
+  ]
+ },
+ {
+  "slug": "simon-harloff",
+  "name": "Simon Harloff",
+  "title": "CTO",
+  "employer": "Dam Secure",
+  "photo": "/2026/sydney/speakers/simon-harloff.jpg",
+  "linkedin": "https://www.linkedin.com/in/simonharloff/",
+  "talks": [
+   "simon-harloff-building-security-agent"
+  ]
+ },
+ {
+  "slug": "stephen-sennett",
+  "name": "Stephen Sennett",
+  "title": "Principal Forward-Deployed Engineer - Applied AI",
+  "employer": "V2 AI",
+  "photo": "/2026/sydney/speakers/stephen-sennett.jpg",
+  "linkedin": "https://www.linkedin.com/in/ssennettau/",
+  "talks": [
+   "stephen-sennett-regulated-doesnt-mean-on-rails"
+  ]
+ },
+ {
+  "slug": "steve-gilles",
+  "name": "Steve Gilles",
+  "title": "Founder",
+  "employer": "Lookahead",
+  "photo": "/2026/sydney/speakers/steve-gilles.jpg",
+  "linkedin": "https://www.linkedin.com/in/stevegilles/",
+  "talks": [
+   "lookahead-ai-year-work-hire-grow"
+  ]
+ },
+ {
+  "slug": "sudharsanam-narasimhan",
+  "name": "Sudharsanam Narasimhan",
+  "title": "Senior engineering manager, Design Systems & AI Developer Platforms",
+  "employer": "Atlassian",
+  "photo": "/2026/sydney/speakers/sudharsanam-narasimhan.jpg",
+  "linkedin": "https://www.linkedin.com/in/sudharsanam-narasimhan-bba08631/",
+  "talks": [
+   "leadership-fireside-chat",
+   "sudharsanam-narasimhan-model-wasnt-the-moat"
+  ]
+ },
+ {
+  "slug": "tanya-dixit",
+  "name": "Tanya Dixit",
+  "title": "Forward Deployed Engineer",
+  "employer": "Google",
+  "photo": "/2026/sydney/speakers/tanya-dixit.jpg",
+  "linkedin": "https://www.linkedin.com/in/tanya-dixit-computer-vision/",
+  "talks": [
+   "tanya-dixit-elephant-and-goldfish-token-costs"
+  ]
+ },
+ {
+  "slug": "theodoros-galanos",
+  "name": "Theodoros Galanos",
+  "title": "FDE @ APAC",
+  "employer": "Nomic",
+  "photo": "/2026/sydney/speakers/theodoros-galanos.jpg",
+  "linkedin": "https://www.linkedin.com/in/theodorosgalanos/",
+  "talks": [
+   "theodoros-galanos-benchmark-ends-world-doesnt"
+  ]
+ },
+ {
+  "slug": "thorsten-ball",
+  "name": "Thorsten Ball",
+  "title": "Co-founder",
+  "employer": "Amp",
+  "photo": "/2026/sydney/speakers/thorsten-ball.jpg",
+  "linkedin": "https://www.linkedin.com/in/thorsten-ball-3142b652/",
+  "talks": [
+   "thorsten-ball-how-i-use-amp"
+  ]
+ },
+ {
+  "slug": "tinus-willemse",
+  "name": "Tinus Willemse",
+  "title": "Executive Manager, AI & Data Science",
+  "employer": "Quantium",
+  "photo": "/2026/sydney/speakers/tinus-willemse.jpg",
+  "linkedin": "https://www.linkedin.com/in/marthinuswillemse/",
+  "talks": [
+   "quantium-prompt-rules-to-structural-guarantees"
+  ]
+ },
+ {
+  "slug": "vighnesh-deshpande",
+  "name": "Vighnesh Deshpande",
+  "title": "AI Engineer",
+  "employer": "Vivanti Consulting",
+  "photo": "/2026/sydney/speakers/vighnesh-deshpande.jpg",
+  "linkedin": "https://www.linkedin.com/in/vighnesh-deshpande-834734171/",
+  "talks": [
+   "vighnesh-deshpande-where-should-the-dice-roll"
+  ]
+ },
+ {
+  "slug": "vivek-katial",
+  "name": "Vivek Katial",
+  "title": "Engineering Lead, Applied AI",
+  "employer": "Heidi Health",
+  "photo": "/2026/sydney/speakers/vivek-katial.jpg",
+  "linkedin": "https://www.linkedin.com/in/vivekkatial",
+  "talks": [
+   "heidi-trust-is-engineered"
+  ]
+ },
+ {
+  "slug": "vlad-gavrilov",
+  "name": "Vlad Gavrilov",
+  "title": "Senior AI Engineer",
+  "employer": "Heidi",
+  "photo": "/2026/sydney/speakers/vlad-gavrilov.jpg",
+  "linkedin": "https://www.linkedin.com/in/vladislav-gavrilov-7aa9aab5/",
+  "talks": [
+   "vlad-gavrilov-clinician-edits-as-memory"
+  ]
+ },
+ {
+  "slug": "yasith-fernando",
+  "name": "Yasith Fernando",
+  "title": "Principal Engineer",
+  "employer": "Independent",
+  "photo": "/2026/sydney/speakers/yasith-fernando.jpg",
+  "linkedin": "https://www.linkedin.com/in/yasith/",
+  "talks": [
+   "yasith-fernando-define-good-together-evals"
+  ]
+ },
+ {
+  "slug": "yulia-kuchina",
+  "name": "Yulia Kuchina",
+  "title": "Staff AI Engineer",
+  "employer": "Software at Scale",
+  "photo": "/2026/sydney/speakers/yulia-kuchina.jpg",
+  "linkedin": "https://www.linkedin.com/in/yulia-kuchina/",
+  "talks": [
+   "yulia-kuchina-change-llm-system-without-guessing"
+  ]
+ },
+ {
+  "slug": "zac-law",
+  "name": "Zac Law",
+  "title": "Field Engineering",
+  "employer": "CodeRabbit",
+  "photo": "/2026/sydney/speakers/zac-law.jpg",
+  "linkedin": "",
+  "talks": [
+   "zac-law-100-million-code-reviews"
+  ]
+ }
+]

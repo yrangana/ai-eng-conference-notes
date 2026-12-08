@@ -1,7 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import EventNav from '../../../components/EventNav.astro';
-import { EVENTS, eventTalks } from '../../../data/site';
+import ViewToggle from '../../../components/ViewToggle.astro';
+import { EVENTS, eventTalks, eventBase, ideaSlug } from '../../../data/site';
 import { buildGraph } from '../../../data/graph';
 export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
 const { e } = Astro.props;
@@ -13,10 +14,10 @@ const data = { nodes: nodes.map(({ id, kind, label, href, who, track }) => ({ id
 const tracks = e.tracks.filter((tr) => talks.some((t) => t.data.room === tr.name));
 ---
 <Base title={`Map · ${e.name}`} description={`How the talks at ${e.name} connect through shared tools and ideas.`}>
-  <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>Map</h1>
-    <p class="lede sm">Talks linked by the tools and ideas they mention. Pick an idea or a talk.</p></div></header>
+  <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>Ideas</h1>
+    <p class="lede sm">Tools and ideas that came up in more than one talk.</p></div></header>
   <EventNav e={e} current="map" />
-  <main class="band"><div class="wrap mapwrap" id="map" data-graph={JSON.stringify(data)}>
+  <main class="band"><div class="wrap"><ViewToggle label="Ideas view" items={[['List', `${eventBase(e)}ideas/`, false], ['By room', `${eventBase(e)}ideas/by-room/`, false], ['Map', `${eventBase(e)}map/`, true]]} /><p class="secnote">Talks linked by the tools and ideas they mention. Pick an idea or a talk.</p></div><div class="wrap mapwrap" id="map" data-graph={JSON.stringify(data)} data-ideabase={eventBase(e) + 'ideas/'}>
     <div class="mapfig">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Network of talks and the ideas they share">
         <g class="edges">{links.map((l) => <line data-s={l.s} data-t={l.t} x1={pos[l.s].x} y1={pos[l.s].y} x2={pos[l.t].x} y2={pos[l.t].y} />)}</g>
@@ -69,7 +70,7 @@ const tracks = e.tracks.filter((tr) => talks.some((t) => t.data.room === tr.name
       const n = byId.get(id)!;
       const items = [...near].map((x) => byId.get(x)!).sort((a, b) => a.label.localeCompare(b.label));
       if (n.kind === 'idea') {
-        $('mp-title').textContent = n.label;
+        $('mp-title').innerHTML = `<a href="${root!.dataset.ideabase}${n.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/">${esc(n.label)}</a>`;
         $('mp-sub').textContent = `${items.length} talks mention it`;
         $('mp-list').innerHTML = items.map((t) => `<li><a href="${t.href}"><strong>${esc(t.label)}</strong><span>${esc(t.who ?? '')}</span></a></li>`).join('');
       } else {

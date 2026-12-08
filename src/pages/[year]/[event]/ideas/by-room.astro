@@ -1,0 +1,28 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import EventNav from '../../../../components/EventNav.astro';
+import ViewToggle from '../../../../components/ViewToggle.astro';
+import { EVENTS, eventTalks, eventBase, ideaSlug, track } from '../../../../data/site';
+import { ideasOf } from '../../../../data/graph';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const ideas = ideasOf(await eventTalks(e));
+const cols = e.tracks.filter((tr) => ideas.some((i) => i.talks.some((t) => track(e, t.data.room).slug === tr.slug)));
+const grid = ideas.slice(0, 24).map((i) => ({ i, cells: cols.map((c) => i.talks.filter((t) => track(e, t.data.room).slug === c.slug).length) }));
+const max = Math.max(...grid.flatMap((g) => g.cells));
+---
+<Base title={`Ideas by room · ${e.name}`} description={`Where each tool and idea came up across the rooms at ${e.name}.`}>
+  <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>Ideas</h1><p class="lede sm">Tools and ideas that came up in more than one talk.</p></div></header>
+  <EventNav e={e} current="byroom" />
+  <main class="band"><div class="wrap">
+    <ViewToggle label="Ideas view" items={[['List', `${eventBase(e)}ideas/`, false], ['By room', `${eventBase(e)}ideas/by-room/`, true], ['Map', `${eventBase(e)}map/`, false]]} />
+    <p class="secnote">Talks that mention each idea, by room. Darker means more talks.</p>
+      <div class="heatwrap"><table class="heat">
+        <thead><tr><th scope="col">Idea</th>{cols.map((c) => <th scope="col">{c.name}</th>)}</tr></thead>
+        <tbody>{grid.map(({ i, cells }) => (
+          <tr><th scope="row"><a href={`${eventBase(e)}ideas/${ideaSlug(i.label)}/`}>{i.label}</a></th>
+            {cells.map((n) => <td style={`--v:${n / max}`} title={`${n} talk${n === 1 ? '' : 's'}`}>{n || ''}</td>)}</tr>
+        ))}</tbody>
+      </table></div>
+  </div></main>
+</Base>

@@ -1,0 +1,78 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { EVENTS, eventTalks, eventBase, extraOf, slugOf, talkHref, headshotsOf, photoOf, slideSrc } from '../../../data/site';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const talks = await eventTalks(e);
+const b = eventBase(e);
+const bySlug = Object.fromEntries(talks.map((t) => [slugOf(t.id), t]));
+const x = extraOf(e);
+const face = (s: string) => headshotsOf(e, bySlug[s])[0]?.src ?? photoOf(e, bySlug[s]);
+const who = (s: string) => bySlug[s].data.links.map((l: any) => l.name).filter((n: string) => bySlug[s].data.speakers.includes(n)).join(' and ');
+const pickQuotes = ['sharat-madanapalli-rag-for-audits', 'harlan-wilton-should-you-build-software-factory', 'lookahead-ai-year-work-hire-grow', 'sean-spires-ship-ai-agents-faster'];
+type Card = { kind: string; [k: string]: any };
+const cards: Card[] = [
+  { kind: 'title' },
+  ...(x.summary?.themes ?? []).map((t: any, i: number) => {
+    const [text, slug] = t.points[0];
+    return { kind: 'theme', n: i + 1, title: t.title, short: t.short, text, slug };
+  }),
+  ...pickQuotes.map((s) => x.quotes.find((q: any) => q.talk === s)).filter(Boolean).map((q: any) => ({ kind: 'quote', text: q.text, slug: q.talk })),
+  { kind: 'numbers', items: (x.numbers ?? []).slice(0, 4) },
+  { kind: 'end' },
+];
+---
+<Base title={`Story mode · ${e.name}`} description={`${e.name} in three minutes.`}>
+  <main class="stmode" id="story" aria-roledescription="carousel" aria-label={`${e.name} in three minutes`}>
+    <div class="stbars">{cards.map(() => <span><i></i></span>)}</div>
+    <div class="sttop"><a href={b}>{e.name}</a><span><button type="button" id="st-pause" aria-label="Pause">Pause</button><a href={b} aria-label="Close story">Close</a></span></div>
+    {cards.map((c, i) => (
+      <section class={`stcard st-${c.kind}`} hidden={i !== 0} aria-roledescription="slide" aria-label={`${i + 1} of ${cards.length}`}>
+        {c.kind === 'title' && <div class="stin"><p class="stkick">{e.dates}, {e.place}</p><h1>{e.name}</h1><p class="stlede">90 talks, in three minutes.</p><p class="sthint">Tap the right side for next. Left to go back.</p></div>}
+        {c.kind === 'theme' && <div class="stin">
+          <p class="stkick">Theme {c.n} of 7</p><h2>{c.title}</h2><p class="stlede">{c.short}</p>
+          {bySlug[c.slug]?.data.slides && <img src={slideSrc(bySlug[c.slug].data.slides, 0, false)} alt="" loading="lazy" />}
+          <a class="stwho" href={talkHref(e, bySlug[c.slug])}>{face(c.slug) && <img src={face(c.slug)} alt="" />}<span><strong>{c.text}</strong><small>{who(c.slug)}</small></span></a>
+        </div>}
+        {c.kind === 'quote' && <div class="stin"><blockquote>{c.text}</blockquote>
+          <a class="stwho" href={talkHref(e, bySlug[c.slug])}>{face(c.slug) && <img src={face(c.slug)} alt="" />}<span><strong>{who(c.slug)}</strong><small>{bySlug[c.slug].data.title}</small></span></a></div>}
+        {c.kind === 'numbers' && <div class="stin"><p class="stkick">Numbers from the stage</p><div class="stnums">{c.items.map((n: any) => <div><strong>{n.n}</strong><span>{n.what}</span></div>)}</div></div>}
+        {c.kind === 'end' && <div class="stin"><h2>That's the gist.</h2><p class="stlede">Every talk has its own notes, slides and speaker links.</p>
+          <div class="stlinks"><a class="btn" href={`${b}summary/`}>Read the summary</a><a class="btn ghost" href={`${b}talks/`}>Browse all 90 talks</a></div></div>}
+      </section>
+    ))}
+    <button type="button" class="stnav stprev" aria-label="Previous"></button>
+    <button type="button" class="stnav stnext" aria-label="Next"></button>
+  </main>
+</Base>
+<script>
+  function initStory() {
+    const root = document.getElementById('story'); if (!root) return;
+    const cards = [...root.querySelectorAll<HTMLElement>('.stcard')], bars = [...root.querySelectorAll<HTMLElement>('.stbars i')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DUR = 7000; let i = 0, t0 = 0, raf = 0, paused = reduce;
+    const pauseBtn = document.getElementById('st-pause') as HTMLButtonElement;
+    const show = (k: number) => {
+      i = Math.max(0, Math.min(cards.length - 1, k)); cards.forEach((c, j) => (c.hidden = j !== i));
+      bars.forEach((b, j) => (b.style.width = j < i ? '100%' : '0%')); t0 = performance.now();
+    };
+    const tick = (now: number) => {
+      if (!paused) {
+        const p = Math.min(1, (now - t0) / DUR); bars[i].style.width = `${p * 100}%`;
+        if (p >= 1) { if (i < cards.length - 1) show(i + 1); else paused = true; }
+      } else t0 = now - (parseFloat(bars[i].style.width || '0') / 100) * DUR;
+      raf = requestAnimationFrame(tick);
+    };
+    const setPause = (v: boolean) => { paused = v; pauseBtn.textContent = v ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-label', v ? 'Play' : 'Pause'); };
+    root.querySelector('.stnext')!.addEventListener('click', () => show(i + 1));
+    root.querySelector('.stprev')!.addEventListener('click', () => show(i - 1));
+    pauseBtn.addEventListener('click', () => setPause(!paused));
+    const key = (ev: KeyboardEvent) => { if (ev.key === 'ArrowRight') show(i + 1); if (ev.key === 'ArrowLeft') show(i - 1); if (ev.key === ' ') { ev.preventDefault(); setPause(!paused); } };
+    document.addEventListener('keydown', key);
+    let sx = 0; root.addEventListener('touchstart', (ev) => (sx = ev.touches[0].clientX), { passive: true });
+    root.addEventListener('touchend', (ev) => { const dx = ev.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); }, { passive: true });
+    document.addEventListener('astro:before-swap', () => { cancelAnimationFrame(raf); document.removeEventListener('keydown', key); }, { once: true });
+    setPause(reduce); show(0); raf = requestAnimationFrame(tick);
+  }
+  document.addEventListener('astro:page-load', initStory);
+</script>

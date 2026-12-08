@@ -278,5 +278,329 @@
    "what": "laptop running late-2025 frontier-class models",
    "talk": "mark-pesce-office-brain-night-shift"
   }
+ ],
+ "summary": {
+  "intro": "Most of the conversation had moved past which model to use, and on to the system around it. Speakers kept coming back to the same ideas: the harness matters more than the model, traces and evals are core infrastructure, code should decide and compute while the model drafts and explains, small models and routers handle most traffic, and agent safety lives outside the prompt. Running through all of it was sovereignty: who controls your model, not just where it runs.",
+  "themes": [
+   {
+    "title": "Traces are the record, and evals have grown up",
+    "points": [
+     [
+      "Keep your traces, because prompts rot and traces record what you actually wanted.",
+      "drew-breunig-prompts-rot-keep-the-source"
+     ],
+     [
+      "Make the evidence navigable first, then build tools, then the agent.",
+      "dean-soste-tools-before-autonomy"
+     ],
+     [
+      "Give every agent a flight recorder.",
+      "rahul-trikha-flight-recorder"
+     ],
+     [
+      "Grade the grader, grade blind, and add a \"harmful\" class.",
+      "lorikeet-eval-flywheel-high-stakes-agents"
+     ],
+     [
+      "Measure how well people agree with each other before judging an AI judge.",
+      "yasith-fernando-define-good-together-evals"
+     ],
+     [
+      "Track recall for each class, not overall accuracy.",
+      "yulia-kuchina-change-llm-system-without-guessing"
+     ],
+     [
+      "Use private replays, because public benchmarks get memorised.",
+      "simon-harloff-building-security-agent"
+     ],
+     [
+      "Use experts' final edits as the labels.",
+      "sharat-madanapalli-rag-for-audits"
+     ]
+    ],
+    "short": "Keep every trace, and check your judges before you trust them.",
+    "topic": "evals"
+   },
+   {
+    "title": "Make wrong answers structurally impossible",
+    "points": [
+     [
+      "The model writes slots, not numbers; code does the maths.",
+      "nadia-makarevich-make-hallucinations-impossible"
+     ],
+     [
+      "The model never calculates; tools and code do the maths.",
+      "quantium-prompt-rules-to-structural-guarantees"
+     ],
+     [
+      "Citations point to layout blocks, not page numbers.",
+      "sharat-madanapalli-rag-for-audits"
+     ],
+     [
+      "Once an LLM is part of a check, the best it can return is REVIEW, never PASS.",
+      "kevin-nguyen-llms-credit-decisioning"
+     ],
+     [
+      "Decide deliberately where randomness is allowed.",
+      "vighnesh-deshpande-where-should-the-dice-roll"
+     ],
+     [
+      "Write the business down once, as an ontology agents check at runtime.",
+      "gareth-williams-ontologies"
+     ]
+    ],
+    "short": "Let code handle numbers, decisions and citations. The model drafts and explains.",
+    "topic": "structure"
+   },
+   {
+    "title": "Most requests don't need the biggest model",
+    "points": [
+     [
+      "Cap search rounds and route after the first search: 54% cheaper with no accuracy loss.",
+      "tanya-dixit-elephant-and-goldfish-token-costs"
+     ],
+     [
+      "A small learned router was more accurate and about 400 times faster than one big prompt.",
+      "ben-yi-learning-to-route"
+     ],
+     [
+      "Small decision models for fast, structured choices.",
+      "felipe-ryan-applied-decision-models"
+     ],
+     [
+      "A prompt now does most of what a trained classifier did, but the training discipline still applies.",
+      "charli-posner-classifiers-are-dead"
+     ],
+     [
+      "One main agent instead of many: half the hops, and a faster answer.",
+      "khang-nguyen-hoang-we-deleted-most-of-our-agents"
+     ],
+     [
+      "Model plus harness equals agent: the harness is everything except the model.",
+      "mike-chambers-the-harness-is-the-agent"
+     ]
+    ],
+    "short": "Send most requests to small models, and keep the big ones for the exceptions.",
+    "topic": "routing"
+   },
+   {
+    "title": "Sovereignty and open models",
+    "points": [
+     [
+      "A model hosted in Sydney is a tenancy, not sovereignty. Keep an exit plan.",
+      "leo-borges-sovereignty-is-an-inference-problem"
+     ],
+     [
+      "Data residency isn't sovereignty under the US CLOUD Act.",
+      "daniel-apps-sovereign-ai-across-the-stack"
+     ],
+     [
+      "Open models now carry most of the growth in traffic.",
+      "raffi-krikorian-state-of-open-source-ai"
+     ],
+     [
+      "Swap one frontier task to an open model and measure it.",
+      "general-inference-own-your-intelligence"
+     ],
+     [
+      "Frontier-class models now run on hardware you own.",
+      "lukas-wesemann-local-ai-end-of-cloud-default"
+     ],
+     [
+      "On your own hardware there's no meter, so plan for overnight work.",
+      "mark-pesce-office-brain-night-shift"
+     ],
+     [
+      "Ask who can change the rules.",
+      "manik-surtani-who-keeps-it-open"
+     ]
+    ],
+    "short": "Hosting nearby isn't control. Keep an exit: open models and your own evals.",
+    "topic": "sovereignty"
+   },
+   {
+    "title": "Agent safety lives outside the prompt",
+    "points": [
+     [
+      "An agent gateway and MCP proxy with permissions for each agent.",
+      "hamish-songsmith-right-sizing-ai-architectures"
+     ],
+     [
+      "Put MCP in front of the existing API as a trust boundary.",
+      "leigh-whiting-rest-to-agentic-trusted-apis"
+     ],
+     [
+      "Every company building agents is becoming an identity company.",
+      "sean-spires-ship-ai-agents-faster"
+     ],
+     [
+      "Permissions that last only as long as the task.",
+      "daizen-ikehara-fine-grained-authorization-agents"
+     ],
+     [
+      "Query before you mutate; the model never holds the key.",
+      "jeffrey-aven-query-before-mutation"
+     ],
+     [
+      "Six months of red teaming their own agents.",
+      "jon-shen-red-teaming-ai-agents"
+     ],
+     [
+      "Anything an LLM knows can be extracted.",
+      "karla-burnett-deliberate-holes-only"
+     ]
+    ],
+    "short": "Put permissions and checks around the agent, not in its prompt.",
+    "topic": "safety"
+   },
+   {
+    "title": "Checking code that agents write",
+    "points": [
+     [
+      "Gates that agents can't pass without fixing the problem.",
+      "dave-currie-ai-janitor"
+     ],
+     [
+      "Test that the software meets the intent, not just that it's built correctly.",
+      "deloitte-test-strategy-assumes-humans"
+     ],
+     [
+      "Retries don't settle who is allowed to decide.",
+      "aj-fisher-verification-long-running-agentic-loops"
+     ],
+     [
+      "Trace every requirement to its tests.",
+      "mark-johnson-software-factories-v-model"
+     ],
+     [
+      "About a third of weekly pull requests auto-approved, with failed checks going to a person.",
+      "heidi-trust-is-engineered"
+     ],
+     [
+      "What 100 million code reviews show.",
+      "zac-law-100-million-code-reviews"
+     ]
+    ],
+    "short": "Gate agent-written code with checks it can't talk its way past.",
+    "topic": "code"
+   },
+   {
+    "title": "People and teams",
+    "points": [
+     [
+      "Burnout, paying for outcomes, and whether juniors have a future.",
+      "leadership-fireside-chat"
+     ],
+     [
+      "Token counts are like lines of code: an input, not a measure of value.",
+      "fawaz-ahmad-token-usage-new-lines-of-code"
+     ],
+     [
+      "Cheaper work has so far meant more work, not less.",
+      "daniel-nadasi-economics-human-agent-workforce"
+     ],
+     [
+      "Management is dead, leadership is not.",
+      "inga-pflaumer-management-is-dead"
+     ],
+     [
+      "Losing the craft is grief, not logic.",
+      "andrew-murphy-five-stages-losing-our-craft"
+     ],
+     [
+      "How hiring has changed this year.",
+      "lookahead-ai-year-work-hire-grow"
+     ]
+    ],
+    "short": "Value is moving from writing code to judgement and outcomes.",
+    "topic": "people"
+   }
+  ]
+ },
+ "paths": [
+  {
+   "slug": "evals",
+   "title": "New to evals",
+   "why": "From agreeing what good looks like to a working eval loop.",
+   "talks": [
+    "yasith-fernando-define-good-together-evals",
+    "lorikeet-eval-flywheel-high-stakes-agents",
+    "yulia-kuchina-change-llm-system-without-guessing",
+    "dean-soste-tools-before-autonomy",
+    "matt-doughty-agents-better-on-the-job"
+   ]
+  },
+  {
+   "slug": "cost",
+   "title": "Cutting cost",
+   "why": "Where the tokens go, and how teams spent fewer of them.",
+   "talks": [
+    "tanya-dixit-elephant-and-goldfish-token-costs",
+    "khang-nguyen-hoang-we-deleted-most-of-our-agents",
+    "ben-yi-learning-to-route",
+    "felipe-ryan-applied-decision-models",
+    "charli-posner-classifiers-are-dead"
+   ]
+  },
+  {
+   "slug": "facts",
+   "title": "Getting the facts right",
+   "why": "Patterns that stop models from making up numbers and sources.",
+   "talks": [
+    "nadia-makarevich-make-hallucinations-impossible",
+    "quantium-prompt-rules-to-structural-guarantees",
+    "sharat-madanapalli-rag-for-audits",
+    "kevin-nguyen-llms-credit-decisioning",
+    "gareth-williams-ontologies"
+   ]
+  },
+  {
+   "slug": "security",
+   "title": "Securing agents",
+   "why": "Identity, permissions and testing your own agents.",
+   "talks": [
+    "hamish-songsmith-right-sizing-ai-architectures",
+    "sean-spires-ship-ai-agents-faster",
+    "daizen-ikehara-fine-grained-authorization-agents",
+    "jeffrey-aven-query-before-mutation",
+    "jon-shen-red-teaming-ai-agents"
+   ]
+  },
+  {
+   "slug": "code",
+   "title": "Agents writing your code",
+   "why": "How teams review, test and gate code their agents write.",
+   "talks": [
+    "shawn-wang-ai-systems-engineering",
+    "dave-currie-ai-janitor",
+    "heidi-trust-is-engineered",
+    "zac-law-100-million-code-reviews",
+    "harlan-wilton-should-you-build-software-factory"
+   ]
+  },
+  {
+   "slug": "open",
+   "title": "Open and local models",
+   "why": "Who controls your model, and running one yourself.",
+   "talks": [
+    "raffi-krikorian-state-of-open-source-ai",
+    "leo-borges-sovereignty-is-an-inference-problem",
+    "general-inference-own-your-intelligence",
+    "lukas-wesemann-local-ai-end-of-cloud-default",
+    "mark-pesce-office-brain-night-shift"
+   ]
+  },
+  {
+   "slug": "people",
+   "title": "Leading through it",
+   "why": "What the change is doing to teams, and to the people in them.",
+   "talks": [
+    "leadership-fireside-chat",
+    "inga-pflaumer-management-is-dead",
+    "andrew-murphy-five-stages-losing-our-craft",
+    "fawaz-ahmad-token-usage-new-lines-of-code",
+    "lookahead-ai-year-work-hire-grow"
+   ]
+  }
  ]
 }

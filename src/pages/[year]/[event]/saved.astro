@@ -1,0 +1,103 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EventNav from '../../../components/EventNav.astro';
+import { EVENTS, TOPICS, eventTalks, eventBase } from '../../../data/site';
+import { ideasOf } from '../../../data/graph';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const ideas = ideasOf(await eventTalks(e)).slice(0, 16).map((i) => i.label);
+const roles = [['engineer', 'I build with AI'], ['lead', 'I lead a team'], ['founder', 'I run a product or company'], ['research', 'I do research']];
+---
+<Base title={`Saved talks · ${e.name}`} description="Talks you've saved on this device.">
+  <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>Saved</h1><p class="lede sm">Your reading list, kept on this device only. Nothing is sent anywhere.</p></div></header>
+  <EventNav e={e} current="saved" />
+  <main class="band"><div class="wrap" id="saved" data-index={`${eventBase(e)}search.json`}>
+    <ul class="savedlist" id="saved-list"></ul>
+    <p class="empty" id="saved-empty" hidden>Nothing saved yet. Use <strong>Save</strong> on any talk page, or build a list below.</p>
+  </div>
+  <div class="wrap fy" id="fy" data-index={`${eventBase(e)}search.json`}>
+    <details id="fy-det" class="fydet">
+      <summary><h2>Build me a list</h2><span>Pick your role and interests to get up to eight talks.</span></summary>
+    <fieldset><legend>Your role</legend><div class="chips">{roles.map(([k, l], i) => <button type="button" data-role={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}</div></fieldset>
+    <fieldset><legend>Topics you care about</legend><div class="chips">{Object.entries(TOPICS).map(([k, v]) => <button type="button" data-topic={k} aria-pressed="false">{v.name}</button>)}</div></fieldset>
+    <fieldset><legend>Tools and ideas (optional)</legend><div class="chips">{ideas.map((l) => <button type="button" data-idea={l} aria-pressed="false">{l}</button>)}</div></fieldset>
+      <div class="fyhead"><h3>Suggested for you</h3><button type="button" class="act" id="fy-save">Add all to Saved</button></div>
+      <ol class="pathlist" id="fy-list"></ol>
+      <p class="empty" id="fy-empty">Pick at least one topic or tool.</p>
+    </details>
+  </div></main>
+</Base>
+<script>
+  async function initSaved() {
+    const root = document.getElementById('saved'); if (!root) return;
+    const saved: string[] = JSON.parse(localStorage.getItem('savedTalks') || '[]');
+    const items: { href: string; title: string; who: string; where: string }[] = await (await fetch(root.dataset.index!)).json();
+    const byHref = new Map(items.map((i) => [i.href, i]));
+    const list = document.getElementById('saved-list')!;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const draw = () => {
+      if (!list.isConnected) return;
+      const cur: string[] = JSON.parse(localStorage.getItem('savedTalks') || '[]');
+      const rows = cur.map((h) => byHref.get(h)).filter(Boolean) as typeof items;
+      list.innerHTML = rows.map((i) => `<li><a href="${i.href}"><strong>${esc(i.title)}</strong><span>${esc(i.who)}</span><small>${esc(i.where)}</small></a><button type="button" class="linkbtn" data-remove="${i.href}">Remove</button></li>`).join('');
+      (document.getElementById('saved-empty') as HTMLElement).hidden = rows.length > 0;
+    };
+    list.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-remove]'); if (!b) return;
+      const cur: string[] = JSON.parse(localStorage.getItem('savedTalks') || '[]');
+      localStorage.setItem('savedTalks', JSON.stringify(cur.filter((h) => h !== b.dataset.remove)));
+      document.dispatchEvent(new Event('saved-changed')); draw();
+    });
+    void saved; draw();
+    document.addEventListener('saved-changed', draw);
+  }
+  document.addEventListener('astro:page-load', initSaved);
+
+</script>
+
+<script>
+  // "Build me a list": suggestions from role, topics and tools, worked out in the browser
+  async function initForYou() {
+    const root = document.getElementById('fy'); if (!root) return;
+    const det = document.getElementById('fy-det') as HTMLDetailsElement;
+    if (!JSON.parse(localStorage.getItem('savedTalks') || '[]').length) det.open = true;
+    const index: any[] = await (await fetch(root.dataset.index!)).json();
+    const state = JSON.parse(localStorage.getItem('forYou') || '{"role":"engineer","topics":[],"ideas":[]}');
+    const ROLE: Record<string, Record<string, number>> = {
+      engineer: { 'ai-engineering': 2, 'software-engineering': 2 }, lead: { leadership: 3, keynotes: 1 },
+      founder: { keynotes: 2, industry: 2 }, research: { research: 3, 'ai-engineering': 1 },
+    };
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    let shown: any[] = [];
+    const paint = () => {
+      root.querySelectorAll<HTMLButtonElement>('[data-role]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.role === state.role)));
+      root.querySelectorAll<HTMLButtonElement>('[data-topic]').forEach((b) => b.setAttribute('aria-pressed', String(state.topics.includes(b.dataset.topic))));
+      root.querySelectorAll<HTMLButtonElement>('[data-idea]').forEach((b) => b.setAttribute('aria-pressed', String(state.ideas.includes(b.dataset.idea))));
+      localStorage.setItem('forYou', JSON.stringify(state));
+      const any = state.topics.length || state.ideas.length;
+      shown = !any ? [] : index.map((t) => {
+        const tm = t.topics.filter((k: string) => state.topics.includes(k)), im = t.ideas.filter((k: string) => state.ideas.includes(k));
+        const score = tm.length * 3 + im.length * 2 + (ROLE[state.role]?.[t.track] ?? 0);
+        return { t, score, why: [...tm.map((k: string) => document.querySelector(`[data-topic="${k}"]`)?.textContent), ...im] };
+      }).filter((x) => x.score > (ROLE[state.role]?.[x.t.track] ?? 0)).sort((a, b) => b.score - a.score).slice(0, 8);
+      document.getElementById('fy-list')!.innerHTML = shown.map(({ t, why }) => `<li><a href="${t.href}">${t.slide ? `<img src="${t.slide}" alt="" width="160" height="90" loading="lazy">` : '<span></span>'}<span><strong>${esc(t.title)}</strong><small>${esc(t.who)}, ${esc(t.room)}. Because: ${esc(why.join(', '))}</small></span></a></li>`).join('');
+      (document.getElementById('fy-empty') as HTMLElement).hidden = shown.length > 0;
+      (document.getElementById('fy-save') as HTMLElement).hidden = !shown.length;
+    };
+    root.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button'); if (!b) return;
+      if (b.dataset.role) state.role = b.dataset.role;
+      const tog = (arr: string[], v: string) => (arr.includes(v) ? arr.splice(arr.indexOf(v), 1) : arr.push(v));
+      if (b.dataset.topic) tog(state.topics, b.dataset.topic);
+      if (b.dataset.idea) tog(state.ideas, b.dataset.idea);
+      if (b.id === 'fy-save') {
+        const cur: string[] = JSON.parse(localStorage.getItem('savedTalks') || '[]');
+        localStorage.setItem('savedTalks', JSON.stringify([...new Set([...cur, ...shown.map((x) => x.t.href)])]));
+        document.dispatchEvent(new Event('saved-changed')); b.textContent = 'Added'; setTimeout(() => (b.textContent = 'Add all to Saved'), 1600);
+      }
+      paint();
+    });
+    paint();
+  }
+  document.addEventListener('astro:page-load', initForYou);
+</script>

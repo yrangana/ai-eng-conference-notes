@@ -1,0 +1,7 @@
+---
+interface Props { label: string; items: [string, string, boolean][] }
+const { label, items } = Astro.props;
+---
+<nav class="viewtog" aria-label={label}>
+  {items.map(([text, href, on]) => <a href={href} aria-current={on ? 'page' : undefined}>{text}</a>)}
+</nav>

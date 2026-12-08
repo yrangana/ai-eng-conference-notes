@@ -2,23 +2,39 @@
 import Base from '../../../../layouts/Base.astro';
 import EventNav from '../../../../components/EventNav.astro';
 import TalkCard from '../../../../components/TalkCard.astro';
-import { EVENTS, TOPICS, eventTalks, eventBase } from '../../../../data/site';
+import { EVENTS, TOPICS, eventTalks, eventBase, extraOf, slugOf, talkHref, slideSrc, meta, dayShort } from '../../../../data/site';
 export async function getStaticPaths() {
   return EVENTS.flatMap((e) => Object.keys(TOPICS).map((k) => ({ params: { year: e.year, event: e.slug, topic: k }, props: { e, k } })));
 }
 const { e, k } = Astro.props;
 const tp = TOPICS[k];
-const ts = (await eventTalks(e)).filter((t) => t.data.topics.includes(k));
+const all = await eventTalks(e);
+const ts = all.filter((t) => t.data.topics.includes(k));
+const bySlug = Object.fromEntries(all.map((t) => [slugOf(t.id), t]));
+const PATH_FOR: Record<string, string> = { evals: 'evals', routing: 'cost', structure: 'facts', safety: 'security', code: 'code', sovereignty: 'open', people: 'people' };
+const path = (extraOf(e).paths ?? []).find((p: any) => p.slug === PATH_FOR[k]);
 const others = Object.entries(TOPICS).filter(([x]) => x !== k);
 ---
 <Base title={`${tp.name} · ${e.name}`} description={tp.blurb}>
   <header class="band"><div class="wrap mast slim">
-    <div class="kick"><a href={`${eventBase(e)}topics/`}>Topics</a> › {tp.name}</div>
+    <div class="kick"><a href={`${eventBase(e)}summary/`}>Summary</a> › {tp.name}</div>
     <h1>{tp.name}</h1><p class="lede sm">{ts.length} talks. {tp.blurb}</p>
   </div></header>
   <EventNav e={e} current="topics" />
   <main class="band"><div class="wrap">
-    <div class="grid">{ts.map((t) => <TalkCard e={e} t={t} />)}</div>
+    {path && (
+      <section id="start">
+        <div class="sechead"><h2>Start with these five</h2></div>
+        <p class="secnote">{path.why} In a sensible order.</p>
+        <ol class="pathlist">{path.talks.map((s: string) => { const t = bySlug[s]; return t && (
+          <li><a href={talkHref(e, t)}>
+            {t.data.slides && <img src={slideSrc(t.data.slides)} alt="" width="160" height="90" loading="lazy" />}
+            <span><strong>{t.data.title}</strong><small>{meta(t.data.speakers.split('(')[0].trim(), dayShort(e, t.data.day), t.data.room)}</small></span>
+          </a></li>); })}</ol>
+      </section>
+    )}
+    <section class="sec"><div class="sechead"><h2>All {ts.length} talks on this</h2></div>
+    <div class="grid">{ts.map((t) => <TalkCard e={e} t={t} />)}</div></section>
     <p class="more">Also: {others.map(([x, v], i) => <>{i > 0 && ' · '}<a href={`${eventBase(e)}topics/${x}/`}>{v.name}</a></>)}</p>
   </div></main>
 </Base>

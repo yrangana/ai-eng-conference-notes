@@ -1,0 +1,117 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EventNav from '../../../components/EventNav.astro';
+import ViewToggle from '../../../components/ViewToggle.astro';
+import { EVENTS, eventBase } from '../../../data/site';
+import { lucide } from '../../../data/icons';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+---
+<Base title={`Replay · ${e.name}`} description={`Scrub through ${e.name} and see what was on in every room.`}>
+  <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>Schedule</h1></div></header>
+  <EventNav e={e} current="replay" />
+  <main class="band"><div class="wrap" id="rp" data-index={`${eventBase(e)}search.json`} data-times={`/${e.year}/${e.slug}/slide-times.json`} data-tracks={JSON.stringify(e.tracks)}>
+    <ViewToggle label="Schedule view" items={[['Timetable', `${eventBase(e)}schedule/`, false], ['Replay', `${eventBase(e)}replay/`, true]]} />
+    <p class="secnote">Pick a moment to see what was on in every room.</p>
+    <div class="rpctl">
+      <div class="seg" role="tablist" aria-label="Day">{e.days.map((d, i) => <button type="button" role="tab" data-day={d.day} aria-selected={i === 0 ? 'true' : 'false'}>{d.short}</button>)}</div>
+      <div class="rpbtns">
+        <button type="button" class="iconbtn" id="rp-prev" aria-label="Previous talk start" title="Previous talk start"><Fragment set:html={lucide('skip-back', 18)} /></button>
+        <button type="button" class="iconbtn rpplay" id="rp-play" aria-label="Play" title="Play"><Fragment set:html={lucide('play', 18)} /></button>
+        <button type="button" class="iconbtn" id="rp-next" aria-label="Next talk start" title="Next talk start"><Fragment set:html={lucide('skip-forward', 18)} /></button>
+      </div>
+      <div class="rpnow"><output id="rp-clock" class="rpclock">09:00</output><span id="rp-status"></span></div>
+    </div>
+    <div class="rptl" id="rp-tl">
+      <div class="rptlhead"><span></span><div class="rpscale" id="rp-scale"></div></div>
+      <div class="rptlhead"><span class="rplabel">Time</span><input type="range" id="rp-t" min="540" max="1050" step="1" value="575" aria-label="Time of day" /></div>
+      <div id="rp-lanes"></div>
+    </div>
+    <h2 class="rph">Now on</h2>
+    <div class="rprooms" id="rp-rooms"></div>
+    <div id="rp-next-list"></div>
+  </div></main>
+</Base>
+<script>
+  async function initReplay() {
+    const root = document.getElementById('rp'); if (!root) return;
+    const [index, times]: [any[], Record<string, string[]>] = await Promise.all([fetch(root.dataset.index!).then((r) => r.json()), fetch(root.dataset.times!).then((r) => r.json())]);
+    const tracks: { name: string; slug: string }[] = JSON.parse(root.dataset.tracks!);
+    const $ = (id: string) => document.getElementById(id)!;
+    const range = $('rp-t') as HTMLInputElement, play = $('rp-play') as HTMLButtonElement;
+    const toMin = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+    const fmt = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const ICON_PLAY = play.innerHTML, ICON_PAUSE = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>';
+    let day = 1, timer = 0, todays: any[] = [], rooms: { name: string; slug: string }[] = [], lo = 540, hi = 1050;
+    const pct = (m: number) => ((m - lo) / (hi - lo)) * 100;
+    const end = (t: any) => toMin(t.time) + t.duration;
+
+    const buildDay = () => {
+      todays = index.filter((t) => t.day === day).sort((a, b) => toMin(a.time) - toMin(b.time));
+      rooms = tracks.filter((tr) => todays.some((t) => t.track === tr.slug));
+      lo = Math.floor((Math.min(...todays.map((t) => toMin(t.time))) - 5) / 30) * 30;
+      hi = Math.ceil((Math.max(...todays.map(end)) + 5) / 30) * 30;
+      range.min = String(lo); range.max = String(hi);
+      const ticks: string[] = []; for (let m = Math.ceil(lo / 60) * 60; m <= hi; m += 60) ticks.push(`<span class="${(m / 60) % 2 ? 'odd' : ''}" style="left:${pct(m)}%">${m / 60}:00</span>`);
+      $('rp-scale').innerHTML = ticks.join('');
+      $('rp-lanes').innerHTML = rooms.map((r) => `<div class="rplane"><span class="rplabel">${esc(r.name)}</span><div class="rptrack" data-room="${r.slug}">${
+        todays.filter((t) => t.track === r.slug).map((t) => `<button type="button" class="rpblk" data-at="${toMin(t.time)}" style="left:${pct(toMin(t.time))}%;width:${pct(end(t)) - pct(toMin(t.time))}%" title="${esc(t.time + ' ' + t.title)}" aria-label="${esc(t.time + ' ' + t.title)}"></button>`).join('')
+      }</div></div>`).join('') + '<div class="rphead" id="rp-head" aria-hidden="true"></div>';
+    };
+
+    const draw = () => {
+      const now = +range.value; $('rp-clock').textContent = fmt(now);
+      ($('rp-head') as HTMLElement).style.left = `calc(var(--lab) + (100% - var(--lab)) * ${pct(now) / 100})`;
+      range.style.setProperty('--p', `${pct(now)}%`);
+      const on = todays.filter((t) => toMin(t.time) <= now && now < end(t));
+      document.querySelectorAll<HTMLElement>('.rpblk').forEach((b) => b.classList.toggle('on', on.some((t) => toMin(t.time) === +b.dataset.at! && b.parentElement!.dataset.room === t.track)));
+      const status = on.length ? `${on.length} room${on.length > 1 ? 's' : ''} running` : now < lo + 10 ? 'Before the first talk' : now >= Math.max(...todays.map(end)) ? 'Day over' : 'Break';
+      $('rp-status').textContent = status;
+      $('rp-rooms').innerHTML = on.length ? on.map((t) => {
+        const ts = (times[t.slug] ?? []).map(toMin); let k = 0; ts.forEach((m: number, i: number) => { if (m <= now) k = i; });
+        const room = tracks.find((r) => r.slug === t.track)?.name ?? '';
+        const into = now - toMin(t.time);
+        return `<a class="rproom" href="${t.href}"><div class="rpname"><span>${esc(room)}</span><span>${t.time}</span></div>
+          ${t.slides ? `<img src="${t.slides}${k}-s.webp" alt="" loading="lazy">` : ''}
+          <strong>${esc(t.title)}</strong><small>${esc(t.who)}</small>
+          <div class="rpprog" aria-label="${into} of ${t.duration} minutes"><i style="width:${(into / t.duration) * 100}%"></i></div><small>${into} of ${t.duration} min</small></a>`;
+      }).join('') : `<p class="empty">Nothing on at ${fmt(now)}. ${status === 'Day over' ? 'Try the other day.' : 'Use the next button to jump to the next talk.'}</p>`;
+      const idle = rooms.filter((r) => !on.some((t) => t.track === r.slug)).map((r) => ({ r, t: todays.find((t) => t.track === r.slug && toMin(t.time) > now) })).filter((x) => x.t);
+      $('rp-next-list').innerHTML = idle.length ? `<h2 class="rph">Up next</h2><ul class="rpup">${idle.map(({ r, t }) => `<li><span>${esc(r.name)}</span><span>${t.time}</span><a href="${t.href}">${esc(t.title)}</a></li>`).join('')}</ul>` : '';
+      history.replaceState(history.state, '', `?day=${day}&t=${fmt(now).replace(':', '')}`);
+    };
+
+    const setDay = (d: number, t?: number) => {
+      day = d; root.querySelectorAll('[data-day]').forEach((x) => x.setAttribute('aria-selected', String(+(x as HTMLElement).dataset.day! === d)));
+      buildDay(); range.value = String(t ?? Math.min(...todays.map((x) => toMin(x.time))) + 5); draw();
+    };
+    const stop = () => { clearInterval(timer); timer = 0; play.innerHTML = ICON_PLAY; play.setAttribute('aria-label', 'Play'); };
+    const jump = (dir: 1 | -1) => {
+      stop(); const now = +range.value;
+      const starts = [...new Set(todays.map((t) => toMin(t.time)))].sort((a, b) => a - b);
+      const s = dir > 0 ? starts.find((m) => m > now) : starts.reverse().find((m) => m < now - 1);
+      if (s !== undefined) { range.value = String(s + 1); draw(); }
+    };
+    play.addEventListener('click', () => {
+      if (timer) return stop();
+      if (+range.value >= +range.max) range.value = range.min;
+      play.innerHTML = ICON_PAUSE; play.setAttribute('aria-label', 'Pause');
+      timer = window.setInterval(() => { if (+range.value >= +range.max) return stop(); range.value = String(+range.value + 1); draw(); }, 90);
+    });
+    $('rp-prev').addEventListener('click', () => jump(-1));
+    $('rp-next').addEventListener('click', () => jump(1));
+    range.addEventListener('input', () => { draw(); });
+    $('rp-lanes').addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLElement>('.rpblk');
+      if (b) { stop(); range.value = String(+b.dataset.at! + 1); draw(); return; }
+      const tr = (ev.target as HTMLElement).closest<HTMLElement>('.rptrack'); if (!tr) return;
+      const r = tr.getBoundingClientRect(); stop(); range.value = String(Math.round(lo + ((ev.clientX - r.left) / r.width) * (hi - lo))); draw();
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-day]').forEach((bt) => bt.addEventListener('click', () => { stop(); setDay(+bt.dataset.day!); }));
+    document.addEventListener('astro:before-swap', stop, { once: true });
+    const p = new URLSearchParams(location.search); const pt = p.get('t');
+    setDay(+(p.get('day') ?? 1) === 2 ? 2 : 1, pt && /^\d{4}$/.test(pt) ? +pt.slice(0, 2) * 60 + +pt.slice(2) : undefined);
+  }
+  document.addEventListener('astro:page-load', initReplay);
+</script>

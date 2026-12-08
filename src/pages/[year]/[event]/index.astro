@@ -24,14 +24,18 @@ const topics = Object.entries(TOPICS).map(([k, v]) => ({ k, ...v, n: talks.filte
   <header class="band"><div class="wrap mast">
     <h1>{e.name}</h1>
     <p class="lede">{e.dates}, {e.place}. {e.intro}</p>
+    <div class="herobtns">
+      <a class="btn" href={b + 'story/'}><Fragment set:html={lucide('clapperboard', 18)} />The 3-minute version</a>
+      <a class="btn ghost" href={b + 'replay/'}><Fragment set:html={lucide('history', 18)} />Replay the day</a>
+    </div>
   </div></header>
   <main class="band"><div class="wrap">
     <nav class="waysin" aria-label="Ways to explore">
+      <a href={b + 'summary/'}><Fragment set:html={lucide('scroll-text', 22)} /><strong>Summary</strong><span>What the conference concluded</span></a>
       <a href={b + 'talks/'}><Fragment set:html={lucide('search', 22)} /><strong>Talks</strong><span>Search and filter all {talks.length}</span></a>
       <a href={b + 'schedule/'}><Fragment set:html={lucide('calendar-clock', 22)} /><strong>Schedule</strong><span>Both days, slot by slot</span></a>
-      <a href={b + 'tracks/'}><Fragment set:html={lucide('columns-3', 22)} /><strong>Tracks</strong><span>{tracks.length} tracks, talk by talk</span></a>
-      <a href={b + 'topics/'}><Fragment set:html={lucide('tags', 22)} /><strong>Topics</strong><span>{topics.length} themes across rooms</span></a>
-      <a href={b + 'map/'}><Fragment set:html={lucide('waypoints', 22)} /><strong>Map</strong><span>How talks connect</span></a>
+      <a href={b + 'speakers/'}><Fragment set:html={lucide('users', 22)} /><strong>Speakers</strong><span>People and companies</span></a>
+      <a href={b + 'ideas/'}><Fragment set:html={lucide('waypoints', 22)} /><strong>Ideas</strong><span>Tools and ideas, and how talks connect</span></a>
     </nav>
     <section id="featured">
       <div class="sechead"><h2>One from each room</h2><button type="button" class="linkbtn" data-shuffle="featured">Show others</button></div>
@@ -43,13 +47,23 @@ const topics = Object.entries(TOPICS).map(([k, v]) => ({ k, ...v, n: talks.filte
       </div>
     </section>
 
+    {(extra.paths ?? []).length > 0 && (
+      <section class="sec">
+        <div class="sechead"><h2>Where to start</h2><a href={b + 'summary/'}>All themes</a></div>
+        <p class="secnote">Five talks on one subject, in a sensible order.</p>
+        <div class="pathcards">{extra.paths.map((p: any) => (
+          <a href={`${b}topics/${({ evals: 'evals', cost: 'routing', facts: 'structure', security: 'safety', code: 'code', open: 'sovereignty', people: 'people' } as Record<string, string>)[p.slug]}/#start`}><strong>{p.title}</strong><span>{p.why}</span><small>{p.talks.length} talks</small></a>
+        ))}</div>
+      </section>
+    )}
+
     {extra.quotes.length > 0 && (
       <section class="sec" id="quotes">
         <div class="sechead"><h2>Heard in the room</h2><button type="button" class="linkbtn" data-shuffle="quotes">More quotes</button></div>
         <p class="secnote">From the live captions, so the wording may differ slightly from what was said.</p>
         <div class="quotes">
           {extra.quotes.filter((q: any) => bySlug[q.talk]).map((q: any, i: number) => (
-            <a class="quote" href={talkHref(e, bySlug[q.talk])} hidden={i >= 6}>
+            <a class="quote" href={`${b}quotes/${q.talk}/`} hidden={i >= 6}>
               <blockquote>{q.text}</blockquote>
               <span class="qsrc">From <em>{bySlug[q.talk].data.title}</em>{bySlug[q.talk].data.links.length === 1 && `, ${who(q.talk)}`}</span>
             </a>
@@ -107,10 +121,10 @@ const topics = Object.entries(TOPICS).map(([k, v]) => ({ k, ...v, n: talks.filte
     )}
 
     <section class="sec">
-      <div class="sechead"><h2>Tracks</h2><a href={b + 'tracks/'}>See all</a></div>
+      <div class="sechead"><h2>Tracks</h2><a href={b + 'talks/'}>All talks</a></div>
       <div class="tiles">
         {tracks.map((tr) => (
-          <a class="tile" href={`${b}tracks/${tr.slug}/`}>
+          <a class="tile" href={`${b}talks/?track=${tr.slug}`}>
             <div class="pic">{tr.cover?.data.slides && <img src={slideSrc(tr.cover.data.slides)} srcset={slideSet(tr.cover.data.slides)} sizes="(max-width: 600px) 100vw, 25vw" alt="" width="1280" height="720" loading="lazy" decoding="async" />}</div>
             <h3>{tr.name} <span class="n">{tr.n}</span></h3><p>{tr.blurb}</p>
           </a>
@@ -118,7 +132,7 @@ const topics = Object.entries(TOPICS).map(([k, v]) => ({ k, ...v, n: talks.filte
       </div>
     </section>
     <section class="sec">
-      <div class="sechead"><h2>Topics</h2><a href={b + 'topics/'}>See all</a></div>
+      <div class="sechead"><h2>Topics</h2><a href={b + 'summary/'}>Summary</a></div>
       <div class="topics">
         {topics.map((tp) => <a class="topic" href={`${b}topics/${tp.k}/`}><h3>{tp.name} <span class="n">{tp.n}</span></h3><p>{tp.blurb}</p></a>)}
       </div>

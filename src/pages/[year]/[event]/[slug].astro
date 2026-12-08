@@ -3,8 +3,9 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import EventNav from '../../../components/EventNav.astro';
 import TalkCard from '../../../components/TalkCard.astro';
-import { ICONS } from '../../../data/icons';
-import { EVENTS, TOPICS, REPO, eventTalks, eventBase, talkHref, dayLong, slideStyle, slideSrc, track, format, readMins, photoOf, meta, headshotsOf, talkSchema, eventSchema, mdHref } from '../../../data/site';
+import { ICONS, lucide } from '../../../data/icons';
+import { ideasOf } from '../../../data/graph';
+import { EVENTS, TOPICS, REPO, eventTalks, eventBase, talkHref, dayLong, slideStyle, slideSrc, track, format, readMins, photoOf, meta, headshotsOf, talkSchema, eventSchema, mdHref, ideaSlug } from '../../../data/site';
 
 export async function getStaticPaths() {
   const paths = [];
@@ -34,6 +35,8 @@ const heads = headshotsOf(e, t);
 const site = Astro.site!;
 const cover = d.slides ? `/${e.year}/${e.slug}/og/${t.id.split('/').pop()}.jpg` : undefined;
 const md = mdHref(e, t);
+const pageUrl = new URL(talkHref(e, t), site).href;
+const myIdeas = ideasOf(talks).filter((i) => i.talks.some((x) => x.id === t.id));
 const mdUrl = new URL(md, site).href;
 const who = d.speakers.split('(')[0].trim();
 const prompt = `Read my notes on the talk "${d.title}" by ${who} at ${e.name}: ${mdUrl}\n\nGive me the three most useful takeaways, then answer my questions about it.`;
@@ -47,7 +50,7 @@ const ask = [
   <EventNav e={e} current="talk" />
   <main class="band"><article class="talk">
     <header class="thead">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href={b}>{e.name}</a> › <a href={`${b}tracks/${tr.slug}/`}>{d.room}</a>{format(t) !== d.room && <> › <span>{format(t)}</span></>}</nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={b}>{e.name}</a> › <a href={`${b}talks/?track=${tr.slug}`}>{d.room}</a>{format(t) !== d.room && <> › <span>{format(t)}</span></>}</nav>
       <div class="where">{meta(dayLong(e, d.day), d.time, `${d.duration} min`, d.room)}</div>
       <h1>{d.title}</h1>
       <p class="disc">AI-assisted notes from live captions, so names and numbers may be off.</p>
@@ -72,6 +75,12 @@ const ask = [
           <div><div class="by">{d.speakers}</div>
             <div class="conn">{d.links.map((p) => p.linkedin && <a href={p.linkedin}>{d.links.length > 1 ? `${p.name.split(' ')[0]} on LinkedIn` : 'LinkedIn'}</a>)}{d.officialPage && <a href={d.officialPage}>Official talk page</a>}</div>
           </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="act" data-save={talkHref(e, t)} aria-pressed="false"><Fragment set:html={lucide('bookmark', 16)} /><span>Save</span></button>
+          <a class="act" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`} target="_blank" rel="noopener"><Fragment set:html={lucide('share-2', 16)} /><span>Share on LinkedIn</span></a>
+          <button type="button" class="act" data-copylink={pageUrl}><Fragment set:html={lucide('link', 16)} /><span>Copy link</span></button>
+          <button type="button" class="act" data-nativeshare={pageUrl} data-title={d.title} hidden><Fragment set:html={lucide('share', 16)} /><span>Share…</span></button>
         </div>
         <div class="askai">
           <div class="tocl">Ask AI about this talk</div>
@@ -98,6 +107,11 @@ const ask = [
     )}
     <div class="main">
       <div class="body"><Content /></div>
+      {myIdeas.length > 0 && (
+        <div class="ideachips intalk"><span class="tocl">Tools and ideas in this talk</span>
+          {myIdeas.map((i) => <a href={`${b}ideas/${ideaSlug(i.label)}/`}>{i.label} <span>{i.talks.length}</span></a>)}
+        </div>
+      )}
       <p class="note"><a href={issue}>Suggest a correction</a></p>
       <nav class="pn" aria-label="Previous and next talk">
         {prev ? <a href={talkHref(e, prev)} data-key="prev"><small>Previous</small><strong>{prev.data.title}</strong></a> : <span></span>}
@@ -107,7 +121,7 @@ const ask = [
   </article>
   {related.length > 0 && (
     <section class="wrap sec">
-      <div class="sechead"><h2>More in {d.room}</h2><a href={`${b}tracks/${tr.slug}/`}>See all</a></div>
+      <div class="sechead"><h2>More in {d.room}</h2><a href={`${b}talks/?track=${tr.slug}`}>See all</a></div>
       <div class="grid">{related.map((x) => <TalkCard e={e} t={x} />)}</div>
     </section>
   )}
@@ -160,6 +174,18 @@ const ask = [
   document.addEventListener('astro:page-load', init);
   document.addEventListener('astro:page-load', spy);
   document.addEventListener('astro:page-load', lightbox);
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-copylink]').forEach((b) => b.addEventListener('click', async () => {
+      const span = b.querySelector('span')!, label = span.textContent;
+      try { await navigator.clipboard.writeText(b.dataset.copylink!); span.textContent = 'Copied'; } catch { span.textContent = 'Copy failed'; }
+      setTimeout(() => (span.textContent = label), 1600);
+    }));
+    document.querySelectorAll<HTMLButtonElement>('[data-nativeshare]').forEach((b) => {
+      if (!('share' in navigator)) return;
+      b.hidden = false;
+      b.addEventListener('click', () => navigator.share({ title: b.dataset.title, url: b.dataset.nativeshare }).catch(() => {}));
+    });
+  });
   document.addEventListener('astro:page-load', () => {
     document.querySelectorAll<HTMLButtonElement>('[data-copymd]').forEach((b) => b.addEventListener('click', async () => {
       const span = b.querySelector('span')!, label = span.textContent;

@@ -99,7 +99,7 @@ export function talkSchema(e: Event, t: Talk, site: URL, image?: string) {
     },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: e.name, item: abs(eventBase(e), site) },
-      { '@type': 'ListItem', position: 2, name: d.room, item: abs(`${eventBase(e)}tracks/${track(e, d.room).slug}/`, site) },
+      { '@type': 'ListItem', position: 2, name: d.room, item: abs(`${eventBase(e)}talks/?track=${track(e, d.room).slug}`, site) },
       { '@type': 'ListItem', position: 3, name: d.title, item: url },
     ] },
   ];
@@ -119,3 +119,12 @@ export function talkMarkdown(e: Event, t: Talk, site: URL) {
     (t.body ?? '').trim(), '',
   ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
 }
+
+// ---------- extra event data: speakers, summary, paths ----------
+const readJson = (f: string, fallback: any) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : fallback);
+export type Speaker = { slug: string; name: string; title: string; employer: string; photo: string; linkedin: string; talks: string[] };
+export const speakersOf = (e: Event): Speaker[] => readJson(`content/${e.year}/${e.slug}-speakers.json`, []);
+export const extraOf = (e: Event) => readJson(`content/${e.year}/${e.slug}-overview.json`, { quotes: [], agreed: [], disagreed: [], numbers: [], summary: null, paths: [] });
+export const ideaSlug = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+

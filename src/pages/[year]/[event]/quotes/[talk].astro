@@ -1,0 +1,41 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import EventNav from '../../../../components/EventNav.astro';
+import { EVENTS, eventTalks, extraOf, slugOf, talkHref, headshotsOf, eventBase } from '../../../../data/site';
+import { lucide } from '../../../../data/icons';
+export async function getStaticPaths() {
+  const out = [];
+  for (const e of EVENTS) for (const q of extraOf(e).quotes ?? []) out.push({ params: { year: e.year, event: e.slug, talk: q.talk }, props: { e, q } });
+  return out;
+}
+const { e, q } = Astro.props;
+const t = (await eventTalks(e)).find((x) => slugOf(x.id) === q.talk)!;
+const names = t.data.links.map((l: any) => l.name).filter((n: string) => t.data.speakers.includes(n));
+const face = names.length === 1 ? headshotsOf(e, t)[0]?.src : undefined;
+const url = new URL(`${eventBase(e)}quotes/${q.talk}/`, Astro.site).href;
+const card = `/${e.year}/${e.slug}/quotes/${q.talk}.jpg`;
+---
+<Base title={`"${q.text}" · ${names.join(' and ')}`} description={`From ${t.data.title}, ${e.name}.`} image={card}>
+  <EventNav e={e} current="quote" />
+  <main class="band"><div class="wrap quotepage">
+    <blockquote>{q.text}</blockquote>
+    <div class="qwho">
+      {face && <img src={face} alt="" width="64" height="64" />}
+      <div><strong>{names.join(' and ')}</strong><a href={talkHref(e, t)}>{t.data.title}</a></div>
+    </div>
+    <div class="actions">
+      <a class="act" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener"><Fragment set:html={lucide('share-2', 16)} /><span>Share on LinkedIn</span></a>
+      <button type="button" class="act" data-copylink={url}><Fragment set:html={lucide('link', 16)} /><span>Copy link</span></button>
+      <a class="act" href={card} download={`${q.talk}-quote.jpg`}><Fragment set:html={lucide('download', 16)} /><span>Download card</span></a>
+    </div>
+    <img class="qcard" src={card} alt={`Quote card: ${q.text}`} width="1200" height="627" loading="lazy" />
+    <p class="note">From the live captions, so the wording may differ slightly. <a href={talkHref(e, t)}>Read the notes for this talk</a>.</p>
+  </div></main>
+</Base>
+<script>
+  document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLButtonElement>('.quotepage [data-copylink]').forEach((b) => b.addEventListener('click', async () => {
+    const s = b.querySelector('span')!, l = s.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.copylink!); s.textContent = 'Copied'; } catch { s.textContent = 'Copy failed'; }
+    setTimeout(() => (s.textContent = l), 1600);
+  })));
+</script>
