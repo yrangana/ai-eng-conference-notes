@@ -370,7 +370,9 @@ svg.has-sel .on{opacity:1}svg.has-sel .in.on circle{stroke:var(--red);stroke-wid
 /* --- overview: featured, quotes, agreed, disagreed, numbers --- */
 .secnote{margin:-8px 0 18px;color:var(--mut);font-size:15px}
 .sechead .linkbtn{min-height:36px}
-.pool{display:contents}.pick[hidden]{display:none}
+.pool{display:contents}
+html:not(.js) #featured .pick:not(.first){display:none}
+html.js #featured .pick:not(.on){display:none}
 .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .quote{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:22px 22px 18px;border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--ink)}
 .quote[hidden]{display:none}

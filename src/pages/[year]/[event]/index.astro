@@ -36,9 +36,9 @@ const topics = Object.entries(TOPICS).map(([k, v]) => ({ k, ...v, n: talks.filte
     <section id="featured">
       <div class="sechead"><h2>One from each room</h2><button type="button" class="linkbtn" data-shuffle="featured">Show others</button></div>
       <p class="secnote">A different talk from every track each time you visit.</p>
-      <div class="grid g3">
+            <div class="grid g3">
         {pools.map(({ tr, ts }) => (
-          <div class="pool" data-pool={tr.slug}>{ts.map((t, i) => <div class="pick" hidden={i !== 0}><TalkCard e={e} t={t} /></div>)}</div>
+          <div class="pool" data-pool={tr.slug}>{ts.map((t, i) => <div class={`pick${i === 0 ? ' first' : ''}`}><TalkCard e={e} t={t} /></div>)}</div>
         ))}
       </div>
     </section>
@@ -130,10 +130,18 @@ const topics = Object.entries(TOPICS).map(([k, v]) => ({ k, ...v, n: talks.filte
     const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
     const featured = () => document.querySelectorAll<HTMLElement>('[data-pool]').forEach((pool) => {
       const items = [...pool.querySelectorAll<HTMLElement>('.pick')];
-      const cur = items.findIndex((x) => !x.hidden);
+      const cur = items.findIndex((x) => x.classList.contains('on'));
       let k = Math.floor(Math.random() * items.length);
       if (items.length > 1 && k === cur) k = (k + 1) % items.length;
-      items.forEach((x, i) => (x.hidden = i !== k));
+      items.forEach((x, i) => x.classList.toggle('on', i === k));
+      // if this card's image failed earlier (e.g. a download cut off while hidden), ask for it again
+      items[k].querySelectorAll('img').forEach((img) => {
+        if (img.complete && img.naturalWidth === 0) {
+          const bust = (u: string) => u + (u.includes('?') ? '&' : '?') + 'r=' + Date.now();
+          if (img.srcset) img.srcset = img.srcset.split(',').map((c) => { const [u, w] = c.trim().split(/\s+/); return bust(u) + (w ? ' ' + w : ''); }).join(', ');
+          img.src = bust(img.getAttribute('src') || '');
+        }
+      });
     });
     const quotes = () => {
       const all = [...document.querySelectorAll<HTMLElement>('#quotes .quote')];

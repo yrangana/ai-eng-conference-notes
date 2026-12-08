@@ -42,8 +42,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <script is:inline>
+    document.documentElement.classList.add('js');
     (function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; })();
-    document.addEventListener('astro:after-swap', function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; });
+    // if an image fails (flaky network, mid-deploy), retry it once after a second
+    document.addEventListener('error', function (e) {
+      var img = e.target;
+      if (!(img instanceof HTMLImageElement) || img.dataset.retried) return;
+      img.dataset.retried = '1';
+      setTimeout(function () {
+        var bust = function (u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=1'; };
+        if (img.srcset) img.srcset = img.srcset.split(',').map(function (c) { var p = c.trim().split(/\s+/); return bust(p[0]) + (p[1] ? ' ' + p[1] : ''); }).join(', ');
+        if (img.getAttribute('src')) img.src = bust(img.getAttribute('src'));
+      }, 1000);
+    }, true);
+    document.addEventListener('astro:after-swap', function () { document.documentElement.classList.add('js'); var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; });
   </script>
   <ClientRouter />
 </head>
