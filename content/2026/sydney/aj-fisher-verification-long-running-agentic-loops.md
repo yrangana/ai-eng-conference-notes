@@ -10,7 +10,7 @@ summary: "Coding agents are like a new capable engineer every day, with none of 
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/aj-fisher/"
-slides: "/2026/sydney/slides/day1-1350-aj-fisher-verification-long-ru.jpg"
+slides: "/2026/sydney/slides/aj-fisher-verification-long-running-agentic-loops/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "AJ Fisher", "linkedin": "https://www.linkedin.com/in/andrewfisher/"}]
@@ -35,4 +35,4 @@ Coding agents are like a new capable engineer every day, with none of the shared
 
 
 ## Mentioned in the talk
-Ralph loop, GitHub PR reviews and CI, ADRs (ADR 0015), an Anthropic review product (as transcribed), Wayline (open source), review agents (security, QA, UX, adversarial).
+Ralph loop, GitHub PR reviews and CI, ADRs (ADR 0015), an Anthropic code-review product, Wayline (open source), review agents (security, QA, UX, adversarial).

@@ -10,8 +10,8 @@ summary: "Easygo's design systems team rebranded Stake (\"Neo Stake\") in about 
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/guilherme-epifanio/"
-slides: "/2026/sydney/slides/day1-1550-easygo-ai-assisted-brand-uplif.jpg"
-slideCount: 4
+slides: "/2026/sydney/slides/easygo-ai-assisted-brand-uplift/"
+slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Guilherme Epifanio", "linkedin": "https://www.linkedin.com/in/guiepifanio/"}, {"name": "Sam Annand", "linkedin": "https://www.linkedin.com/in/samannand/"}]
 ---

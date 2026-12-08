@@ -10,7 +10,7 @@ summary: "Bolting MCP onto a REST API gives agents request/reply (query and upda
 topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/saul-caganoff/"
-slides: "/2026/sydney/slides/day1-1530-saul-caganoff-mcp-isnt-enough-.jpg"
+slides: "/2026/sydney/slides/saul-caganoff-mcp-isnt-enough-event-loop/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Saul Caganoff", "linkedin": "https://www.linkedin.com/in/scaganoff/"}]

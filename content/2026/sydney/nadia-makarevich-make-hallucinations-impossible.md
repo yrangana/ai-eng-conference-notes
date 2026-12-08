@@ -10,7 +10,7 @@ summary: "Hallucinations come from too much context, from models doing maths, an
 topics: ["structure"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/nadia-makarevich/"
-slides: "/2026/sydney/slides/day2-1520-nadia-makarevich-make-hallucin.jpg"
+slides: "/2026/sydney/slides/nadia-makarevich-make-hallucinations-impossible/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Nadia Makarevich", "linkedin": "https://www.linkedin.com/in/adevnadia/"}]

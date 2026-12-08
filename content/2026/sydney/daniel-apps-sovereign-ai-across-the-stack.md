@@ -10,7 +10,7 @@ summary: "\"Data residency ≠ sovereignty.\" - Residency is where the data and 
 topics: ["sovereignty"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/daniel-apps/"
-slides: "/2026/sydney/slides/day2-1220-daniel-apps-sovereign-ai-acros.jpg"
+slides: "/2026/sydney/slides/daniel-apps-sovereign-ai-across-the-stack/"
 slideCount: 3
 partlyFromCaptions: false
 links: [{"name": "Daniel Apps", "linkedin": "https://www.linkedin.com/in/daniel-apps/"}]

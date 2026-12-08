@@ -10,8 +10,8 @@ summary: "When agents make writing code fast, the bottleneck moves to validation
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/shrey-somaiya/"
-slides: "/2026/sydney/slides/day1-1550-shrey-somaiya-codebase-is-the-.jpg"
-slideCount: 4
+slides: "/2026/sydney/slides/shrey-somaiya-codebase-is-the-bottleneck/"
+slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Shrey Somaiya", "linkedin": ""}]
 ---

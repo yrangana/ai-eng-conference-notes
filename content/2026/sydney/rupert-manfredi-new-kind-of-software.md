@@ -10,7 +10,7 @@ summary: "The app (a fixed bundle of interface, behaviour and data, designed in 
 topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/rupert-manfredi/"
-slides: "/2026/sydney/slides/day2-1005-rupert-manfredi-new-kind-of-so.jpg"
+slides: "/2026/sydney/slides/rupert-manfredi-new-kind-of-software/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Rupert Manfredi", "linkedin": "https://linkedin.com/in/rupertmanfredi"}]

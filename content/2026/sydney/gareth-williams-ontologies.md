@@ -10,7 +10,7 @@ summary: "Every business \"casts a shadow\": its rules are scattered across prom
 topics: ["structure"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/gareth-williams/"
-slides: "/2026/sydney/slides/day1-1230-gareth-williams-ontologies.jpg"
+slides: "/2026/sydney/slides/gareth-williams-ontologies/"
 slideCount: 4
 partlyFromCaptions: false
 links: [{"name": "Gareth Williams", "linkedin": "https://www.linkedin.com/in/gareth-williams-solutions-consultant/"}]

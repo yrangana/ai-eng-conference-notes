@@ -1,29 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
-import { EVENTS, eventTalks, slideStyle } from '../data/site';
-const cards = await Promise.all(EVENTS.map(async (e) => {
-  const talks = await eventTalks(e.year, e.slug);
-  const cover = talks.find((t) => t.data.highlight && t.data.slides) ?? talks.find((t) => t.data.slides);
-  return { e, cover };
-}));
+import PhotoWall from '../components/PhotoWall.astro';
+import { EVENTS, eventTalks, eventBase } from '../data/site';
+const only = EVENTS.length === 1 ? eventBase(EVENTS[0]) : '';
+const cards = await Promise.all(EVENTS.map(async (e) => ({ e, talks: await eventTalks(e) })));
 ---
-<Base title="Conference notes" description="Unofficial notes from AI engineering conferences: a summary of every talk, slides from the room and links to the speakers.">
+<Base title="Conference notes" description="Unofficial notes from AI engineering conferences, talk by talk.">
   <header class="band"><div class="wrap mast">
-    <div class="kick">Unofficial, open and correctable</div>
     <h1>Conference notes</h1>
-    <p class="lede">Notes from AI engineering conferences, written up talk by talk. Each talk has a short summary, the main points, slides from the room and links to the speakers.</p>
+    <p class="lede">Unofficial notes from AI engineering conferences, talk by talk.</p>
+    {only && <p class="autogo" id="autogo" data-to={only} aria-live="polite">Opening {EVENTS[0].name} in <span id="ag-n">4</span> seconds. <button type="button" class="linkbtn" id="ag-stay">Stay here</button></p>}
   </div></header>
-  <main class="band"><div class="wrap events">
-    {cards.map(({ e, cover }) => (
-      <a class="event" href={`/${e.year}/${e.slug}/`}>
-        <div class="pic" style={cover ? slideStyle(cover.data.slides, cover.data.slideCount) : ''}></div>
-        <div>
-          <div class="where">{e.dates} · {e.place}</div>
-          <h2>{e.name}</h2>
-          <p class="by">{e.talks} talks · {e.rooms} rooms</p>
-          <p class="lede" style="font-size:18px">{e.intro}</p>
-        </div>
-      </a>
+  <main class="home">
+    {cards.map(({ e, talks }) => (
+      <section class="evblock">
+        <a class="eventhead band" href={eventBase(e)}><div class="wrap">
+          <h2>{e.name}</h2><p>{e.dates}, {e.place}. {talks.length} talks.</p><span class="btn">Read the notes</span>
+        </div></a>
+        <PhotoWall e={e} talks={talks} max={24} />
+      </section>
     ))}
-  </div></main>
+  </main>
 </Base>
+<script>
+  import { navigate } from 'astro:transitions/client';
+  let timer: number | undefined;
+  document.addEventListener('astro:page-load', () => {
+    clearInterval(timer);
+    const box = document.getElementById('autogo');
+    if (!box || sessionStorage.getItem('stayOnHome')) { box?.remove(); return; }
+    let n = 4;
+    const num = document.getElementById('ag-n')!;
+    timer = window.setInterval(() => {
+      n -= 1; num.textContent = String(n);
+      if (n <= 0) { clearInterval(timer); navigate(box.dataset.to!); }
+    }, 1000);
+    const stay = () => { clearInterval(timer); sessionStorage.setItem('stayOnHome', '1'); box.remove(); };
+    document.getElementById('ag-stay')!.addEventListener('click', stay);
+  });
+  document.addEventListener('astro:before-swap', () => clearInterval(timer));
+</script>

@@ -10,7 +10,7 @@ summary: "Trust grows with API usage, and a vendor shouldn't throw it away when 
 topics: ["safety", "people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/leigh-whiting/"
-slides: "/2026/sydney/slides/day1-1600-leigh-whiting-rest-to-agentic-.jpg"
+slides: "/2026/sydney/slides/leigh-whiting-rest-to-agentic-trusted-apis/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Leigh Whiting", "linkedin": "https://www.linkedin.com/in/leigh-whiting-47177ba7/"}]

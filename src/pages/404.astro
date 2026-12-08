@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { EVENTS, eventBase } from '../data/site';
+---
+<Base title="Page not found · Conference notes" description="This page doesn't exist.">
+  <header class="band"><div class="wrap mast"><h1>Page not found</h1><p class="lede">This page doesn't exist, or it has moved.</p></div></header>
+  <main class="band"><div class="wrap">
+    <p class="cta" style="margin-top:0">
+      {EVENTS.map((e) => <a class="btn" href={eventBase(e)}>{e.name}</a>)}
+      <a class="btn ghost" href={eventBase(EVENTS[0]) + 'talks/'}>Search all talks</a>
+      <a class="btn ghost" href="/">Home</a>
+    </p>
+  </div></main>
+</Base>

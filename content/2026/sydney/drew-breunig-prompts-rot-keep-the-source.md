@@ -10,7 +10,7 @@ summary: "\"Get a meter.\" Drew picks up Shawn's Dutch-electricity-meter point. 
 topics: ["evals"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/drew-breunig/"
-slides: "/2026/sydney/slides/day1-0955-drew-breunig-prompts-rot-keep-.jpg"
+slides: "/2026/sydney/slides/drew-breunig-prompts-rot-keep-the-source/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Drew Breunig", "linkedin": "https://www.linkedin.com/in/drewbreunig/"}]

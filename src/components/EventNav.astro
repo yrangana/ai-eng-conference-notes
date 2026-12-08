@@ -1,0 +1,17 @@
+---
+import { type Event, eventBase } from '../data/site';
+interface Props { e: Event; current: 'overview' | 'talks' | 'schedule' | 'tracks' | 'topics' | 'map' | 'talk' }
+const { e, current } = Astro.props;
+const b = eventBase(e);
+const items = [
+  ['overview', 'Overview', b],
+  ['talks', 'Talks', b + 'talks/'],
+  ['schedule', 'Schedule', b + 'schedule/'],
+  ['tracks', 'Tracks', b + 'tracks/'],
+  ['topics', 'Topics', b + 'topics/'],
+  ['map', 'Map', b + 'map/'],
+] as const;
+---
+<nav class="band evnav" aria-label={`${e.name} sections`}><div class="wrap tabs">
+  {items.map(([k, label, href]) => <a href={href} aria-current={current === k ? 'page' : undefined}>{label}</a>)}
+</div></nav>

@@ -10,7 +10,7 @@ summary: "When anyone can ship a prototype, the old design-to-engineering handof
 topics: ["people", "evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/sandra-arato/"
-slides: "/2026/sydney/slides/day1-1230-sandra-arato-shipping-together.jpg"
+slides: "/2026/sydney/slides/sandra-arato-shipping-together-ai-native-team/"
 slideCount: 4
 partlyFromCaptions: false
 links: [{"name": "Sandra Arato", "linkedin": "https://www.linkedin.com/in/sandra-arato/"}]

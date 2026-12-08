@@ -10,7 +10,7 @@ summary: "Regulators don't tell engineers how to build. They ask for the same th
 topics: ["safety", "people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/stephen-sennett/"
-slides: "/2026/sydney/slides/day2-1300-stephen-sennett-regulated-does.jpg"
+slides: "/2026/sydney/slides/stephen-sennett-regulated-doesnt-mean-on-rails/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Stephen Sennett", "linkedin": "https://www.linkedin.com/in/ssennettau/"}]
@@ -27,7 +27,7 @@ Regulators don't tell engineers *how* to build. They ask for the same things the
    - "I am yet to see a compliance framework that says everybody must use VS Code." None of them prescribe how engineers design or write code.
 2. **Three regulator signals, all spoken, no slides captured:**
    - **APRA**'s letter to regulated entities ("back in April", though he also said "a couple of months ago") says the volume and speed of AI-driven change is **straining change and release processes**.
-   - **ACSC** (captioned as "ACFC") says developer controls must be worked out for **both humans and AI**, because AI is now a developer too, and the two don't develop the same way.
+   - **ACSC** says developer controls must be worked out for **both humans and AI**, because AI is now a developer too, and the two don't develop the same way.
    - **ASIC:** "Technology may be new, the responsibility is not."
 3. **Your engineers were always a control.** They carried organisational context, professional intuition and judgement in ambiguous cases. An agent with no grounding falls back on its training, and that's hallucination. "No framework arrives knowing your controls," so you have to **make the unwritten controls explicit**.
 4. **The threat pace has changed the risk calculation ("29 days" slide):**

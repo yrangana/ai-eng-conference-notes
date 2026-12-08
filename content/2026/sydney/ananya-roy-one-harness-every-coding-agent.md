@@ -10,10 +10,10 @@ summary: "Claude Code, Codex, Cursor and the rest each ship their own \"body\" (
 topics: ["code", "safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/ananya-roy/"
-slides: "/2026/sydney/slides/day1-1310-ananya-roy-one-harness-every-c.jpg"
-slideCount: 4
+slides: "/2026/sydney/slides/ananya-roy-one-harness-every-coding-agent/"
+slideCount: 3
 partlyFromCaptions: false
-links: [{"name": "Ananya Roy", "linkedin": "https://www.linkedin.com/in/ananya-roy-87705133/"}, {"name": "*The first part of the transcript is the tail of the previous talk in this room, Jack Rudenko's \"Dependency hell is back\"", "linkedin": ""}]
+links: [{"name": "Ananya Roy", "linkedin": "https://www.linkedin.com/in/ananya-roy-87705133/"}]
 ---
 ## Summary
 Claude Code, Codex, Cursor and the rest each ship their own "body" (loop, tools, memory, skills, MCP, guardrails, UI), and your setup gets locked inside one of them. Lift the control plane (history, rules, sandboxes, sharing, routing, UI) into a **meta harness** above the agent harnesses, so the harness is the part you swap and the layer above is the part you keep. She presents it as "a pattern, not a product", with **Omnigent** (open source) as one way to try it.

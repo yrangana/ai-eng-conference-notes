@@ -10,7 +10,7 @@ summary: "When an agent does something you didn't want, it is usually still purs
 topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/james-peter/"
-slides: "/2026/sydney/slides/day1-1710-james-peter-agents-went-rogue-.jpg"
+slides: "/2026/sydney/slides/james-peter-agents-went-rogue-at-2/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "James Peter", "linkedin": "https://www.linkedin.com/in/jamespeter/"}]

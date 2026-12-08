@@ -10,7 +10,7 @@ summary: "Teams now write far more AI code, but they don't ship much more of it.
 topics: ["evals", "routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/shawn-wang/"
-slides: "/2026/sydney/slides/day1-0935-shawn-wang-ai-systems-engineer.jpg"
+slides: "/2026/sydney/slides/shawn-wang-ai-systems-engineering/"
 slideCount: 4
 partlyFromCaptions: false
 links: [{"name": "Shawn Wang", "linkedin": "https://www.linkedin.com/in/shawnswyxwang"}]

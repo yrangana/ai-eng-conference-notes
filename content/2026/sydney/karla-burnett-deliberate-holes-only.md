@@ -10,7 +10,7 @@ summary: "\"You can't defend something you can't attack.\" To learn prompt injec
 topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/karla-burnett/"
-slides: "/2026/sydney/slides/day2-1220-karla-burnett-deliberate-holes.jpg"
+slides: "/2026/sydney/slides/karla-burnett-deliberate-holes-only/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Karla Burnett", "linkedin": "https://www.linkedin.com/in/karla-burnett-02997762/"}]

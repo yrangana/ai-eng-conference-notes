@@ -10,7 +10,7 @@ Unofficial notes from AI engineering conferences, written up talk by talk. Each 
 
 ## How these were made
 
-The notes were written with AI help from the conference's live captions and slide feed (the [AgentPass](https://agents.conffab.com/aie-syd-26)), then edited. They may contain transcription mistakes: speech-to-text sometimes mishears product names and numbers. For exact wording, go to the talk's official page or the recording. Where a session recording was cut short, the gap was filled from live captions, and that talk says so.
+The notes were written with AI help from the conference's live captions and slide feed (the [AgentPass](https://agents.conffab.com/aie-syd-26)), then cleaned up and spot-checked. They may contain transcription mistakes: speech-to-text sometimes mishears product names and numbers. Recordings, when published, are on [Conffab](https://conffab.com/) (some need a paid plan). Each talk links to its official page on Web Directions, which has the abstract.
 
 These are not official notes and aren't endorsed by the organisers or the speakers. Thanks to [Web Directions](https://webdirections.org/) for running the event.
 

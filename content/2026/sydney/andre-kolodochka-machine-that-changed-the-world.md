@@ -10,7 +10,7 @@ summary: "Software factories are an old idea (Toyota), but AI breaks the \"human
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/andre-kolodochka/"
-slides: "/2026/sydney/slides/day1-1410-andre-kolodochka-machine-that-.jpg"
+slides: "/2026/sydney/slides/andre-kolodochka-machine-that-changed-the-world/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Andre Kolodochka", "linkedin": "https://www.linkedin.com/in/andrek/"}]

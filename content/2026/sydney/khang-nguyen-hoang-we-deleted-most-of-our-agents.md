@@ -10,7 +10,7 @@ summary: "Frameworks (LangChain, LlamaIndex, OpenAI Agents SDK) all push \"build
 topics: ["routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/khang-nguyen-hoang/"
-slides: "/2026/sydney/slides/day1-1330-khang-nguyen-hoang-we-deleted-.jpg"
+slides: "/2026/sydney/slides/khang-nguyen-hoang-we-deleted-most-of-our-agents/"
 slideCount: 3
 partlyFromCaptions: false
 links: [{"name": "Khang Nguyen Hoang", "linkedin": "https://www.linkedin.com/in/hoangkhangn/"}]

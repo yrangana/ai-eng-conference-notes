@@ -10,7 +10,7 @@ summary: "Many agent failures are input-handling failures: what one agent says i
 topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/hugo-oconnor/"
-slides: "/2026/sydney/slides/day2-1340-hugo-oconnor-how-to-count-to-o.jpg"
+slides: "/2026/sydney/slides/hugo-oconnor-how-to-count-to-one-hundred/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Hugo O'Connor", "linkedin": "https://www.linkedin.com/in/hugo-o-connor-43512a3a/"}]

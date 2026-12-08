@@ -10,7 +10,7 @@ summary: "Agents \"don't fail loudly, they fail plausibly\", and they are non-de
 topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/rahul-trikha/"
-slides: "/2026/sydney/slides/day2-1540-rahul-trikha-flight-recorder.jpg"
+slides: "/2026/sydney/slides/rahul-trikha-flight-recorder/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Rahul Trikha", "linkedin": "https://www.linkedin.com/in/rahult/"}]

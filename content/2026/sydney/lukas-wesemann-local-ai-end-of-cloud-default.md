@@ -10,7 +10,7 @@ summary: "Frontier capability now fits on hardware you own. In 2024, GPT-4o need
 topics: ["sovereignty"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/lukas-wesemann/"
-slides: "/2026/sydney/slides/day2-1640-lukas-wesemann-local-ai-end-of.jpg"
+slides: "/2026/sydney/slides/lukas-wesemann-local-ai-end-of-cloud-default/"
 slideCount: 4
 partlyFromCaptions: false
 links: [{"name": "Lukas Wesemann", "linkedin": "https://www.linkedin.com/in/lukaswesemann/"}]

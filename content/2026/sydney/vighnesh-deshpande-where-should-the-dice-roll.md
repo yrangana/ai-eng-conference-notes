@@ -10,7 +10,7 @@ summary: "In his system non-determinism is the goal, since the agents have to pr
 topics: ["structure"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/vighnesh-deshpande/"
-slides: "/2026/sydney/slides/day1-1630-vighnesh-deshpande-where-shoul.jpg"
+slides: "/2026/sydney/slides/vighnesh-deshpande-where-should-the-dice-roll/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Vighnesh Deshpande", "linkedin": "https://www.linkedin.com/in/vighnesh-deshpande-834734171/"}]

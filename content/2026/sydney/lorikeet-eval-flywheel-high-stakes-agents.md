@@ -10,7 +10,7 @@ summary: "Evals are a real flywheel, not a self-improving AI loop. The first tur
 topics: ["evals"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/donna-zhou/"
-slides: "/2026/sydney/slides/day1-1610-lorikeet-eval-flywheel-high-st.jpg"
+slides: "/2026/sydney/slides/lorikeet-eval-flywheel-high-stakes-agents/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Donna Zhou", "linkedin": "https://linkedin.com/in/donnazhou"}, {"name": "Rok Stular", "linkedin": "https://www.linkedin.com/in/rok-stular/"}]

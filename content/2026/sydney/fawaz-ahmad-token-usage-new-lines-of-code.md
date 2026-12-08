@@ -10,7 +10,7 @@ summary: "Raw token or spend counts are an input, like lines of code. They say n
 topics: ["people", "code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/fawaz-ahmad/"
-slides: "/2026/sydney/slides/day1-1330-fawaz-ahmad-token-usage-new-li.jpg"
+slides: "/2026/sydney/slides/fawaz-ahmad-token-usage-new-lines-of-code/"
 slideCount: 3
 partlyFromCaptions: false
 links: [{"name": "Fawaz Ahmad", "linkedin": "https://au.linkedin.com/in/thefwz"}]
@@ -41,9 +41,9 @@ NBER w35275 · DX (Q3 2026 report, measurement framework) · LinearB · Faros ·
 
 
 
-## Opening (recovered from the collector's raw live captions; the venue archive started mid-talk)
+## How it opened
 - Fawaz co-leads Platform at Canva (developer experience, reliability, quality).
-- **The mid-2026 situation:** 85% adoption and growing, 40% of PRs touched by AI, PR volume rising week over week (one week the daily PR count grew about 10% a day). One engineer used 75k [units unclear in the captions] of tokens over 6 months, and overall spend kept growing. But "is it going anywhere?" got **five different answers from five leaders**.
+- **The mid-2026 situation:** 85% adoption and growing, 40% of PRs touched by AI, PR volume rising week over week (one week the daily PR count grew about 10% a day). One engineer was an extreme outlier on token use, and overall spend kept growing. But "is it going anywhere?" got **five different answers from five leaders**.
 - PR volume was up 60% over 2 months, mostly AI-authored. But PR **size rose**, cycle time **shifted from writing code to reviewing it**, and low-quality PRs became a recognised reviewer burden. Output was up; outcomes were an open question.
 - **METR 2025:** experienced developers were **19% slower with AI while believing they were 20% faster**. The 2026 follow-up couldn't measure the effect because the developers it helped most refused to work without AI, leaving no baseline.
 - **His closing takeaways:**

@@ -1,0 +1,27 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import EventNav from '../../../../components/EventNav.astro';
+import TalkCard from '../../../../components/TalkCard.astro';
+import { EVENTS, eventTalks, eventBase, dayLong } from '../../../../data/site';
+export async function getStaticPaths() {
+  return EVENTS.flatMap((e) => e.tracks.map((tr) => ({ params: { year: e.year, event: e.slug, track: tr.slug }, props: { e, tr } })));
+}
+const { e, tr } = Astro.props;
+const ts = (await eventTalks(e)).filter((t) => t.data.room === tr.name);
+const others = e.tracks.filter((x) => x.slug !== tr.slug);
+---
+<Base title={`${tr.name} track · ${e.name}`} description={`${tr.blurb} ${ts.length} talks at ${e.name}.`}>
+  <header class="band"><div class="wrap mast slim">
+    <div class="kick"><a href={`${eventBase(e)}tracks/`}>Tracks</a> › {tr.name}</div>
+    <h1>{tr.name}</h1><p class="lede sm">{ts.length} talks. {tr.blurb}</p>
+  </div></header>
+  <EventNav e={e} current="tracks" />
+  <main class="band"><div class="wrap">
+    {e.days.filter((d) => ts.some((t) => t.data.day === d.day)).map((d) => (
+      <section><h2 class="dayt">{dayLong(e, d.day)}</h2>
+        <div class="rows">{ts.filter((t) => t.data.day === d.day).map((t) => <TalkCard e={e} t={t} variant="row" showDay={false} showRoom={false} />)}</div>
+      </section>
+    ))}
+    <p class="more">Also: {others.map((o, i) => <>{i > 0 && ' · '}<a href={`${eventBase(e)}tracks/${o.slug}/`}>{o.name}</a></>)}</p>
+  </div></main>
+</Base>

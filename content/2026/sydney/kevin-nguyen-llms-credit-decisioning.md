@@ -10,7 +10,7 @@ summary: "Skip took a home-loan assessment that was fully manual (1–2 hours pe
 topics: ["structure", "people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/kevin-nguyen/"
-slides: "/2026/sydney/slides/day2-1200-kevin-nguyen-llms-credit-decis.jpg"
+slides: "/2026/sydney/slides/kevin-nguyen-llms-credit-decisioning/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Kevin Nguyen", "linkedin": "https://www.linkedin.com/in/kndwindev/"}]

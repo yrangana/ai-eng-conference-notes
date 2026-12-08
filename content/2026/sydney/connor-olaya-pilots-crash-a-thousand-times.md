@@ -10,7 +10,7 @@ summary: "Agents let us ship code faster than anyone can verify it. Pilots earn 
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/connor-olaya/"
-slides: "/2026/sydney/slides/day1-1710-connor-olaya-pilots-crash-a-th.jpg"
+slides: "/2026/sydney/slides/connor-olaya-pilots-crash-a-thousand-times/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Connor Olaya", "linkedin": ""}]

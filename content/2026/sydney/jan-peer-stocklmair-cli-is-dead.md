@@ -10,8 +10,8 @@ summary: "The human-only CLI is dead, and the \"resilient CLI\" replaces it. It'
 topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jan-peer-stocklmair/"
-slides: "/2026/sydney/slides/day1-1250-jan-peer-stocklmair-cli-is-dea.jpg"
-slideCount: 4
+slides: "/2026/sydney/slides/jan-peer-stocklmair-cli-is-dead/"
+slideCount: 3
 partlyFromCaptions: false
 links: [{"name": "Jan Peer Stöcklmair", "linkedin": "https://linkedin.com/in/jpeer"}]
 ---

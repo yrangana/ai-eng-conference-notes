@@ -10,7 +10,7 @@ summary: "A \"dark\" (lights-out) software factory has agents plan, write, check
 topics: ["code", "routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/igor-costa/"
-slides: "/2026/sydney/slides/day2-1200-igor-costa-dark-software-facto.jpg"
+slides: "/2026/sydney/slides/igor-costa-dark-software-factory/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Igor Costa", "linkedin": ""}]

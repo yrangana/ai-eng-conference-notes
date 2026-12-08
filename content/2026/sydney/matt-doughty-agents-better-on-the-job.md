@@ -10,7 +10,7 @@ summary: "Golden datasets and pre-launch tests go stale the day an agent ships, 
 topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/matt-doughty/"
-slides: "/2026/sydney/slides/day2-1300-matt-doughty-agents-better-on-.jpg"
+slides: "/2026/sydney/slides/matt-doughty-agents-better-on-the-job/"
 slideCount: 2
 partlyFromCaptions: true
 links: [{"name": "Matt Doughty", "linkedin": "https://www.linkedin.com/in/matthewdoughty/"}]

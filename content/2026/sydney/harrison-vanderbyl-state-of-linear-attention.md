@@ -10,8 +10,8 @@ summary: "Linear attention layers keep a fixed-size state per sequence instead o
 topics: ["routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/harrison-vanderbyl/"
-slides: "/2026/sydney/slides/day2-1620-harrison-vanderbyl-state-of-li.jpg"
-slideCount: 3
+slides: "/2026/sydney/slides/harrison-vanderbyl-state-of-linear-attention/"
+slideCount: 2
 partlyFromCaptions: true
 links: [{"name": "Harrison Vanderbyl", "linkedin": "https://www.linkedin.com/in/harrison-vanderbyl-83a367167/"}]
 ---

@@ -10,7 +10,7 @@ summary: "AI hasn't removed software work. Teams have more of it, which is what 
 topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/daniel-nadasi/"
-slides: "/2026/sydney/slides/day1-1230-daniel-nadasi-economics-human-.jpg"
+slides: "/2026/sydney/slides/daniel-nadasi-economics-human-agent-workforce/"
 slideCount: 2
 partlyFromCaptions: true
 links: [{"name": "Daniel Nadasi", "linkedin": "https://linkedin.com/in/nadasi"}]
@@ -43,7 +43,7 @@ Jevons paradox / demand elasticity; Edmund Cartwright's power loom; Google inter
 
 
 
-## Ending (recovered from the start of the next Leadership archive, `leadership--1300-sovereignty-...md`)
+## How it ended
 His closing message: if aggregate demand for software engineers grows, the industry is in a good spot. Three things to work on:
 1. **Training judgment.** Juniors have always learned judgment by breaking things at a safe scale. How do they build it when AI does the day-to-day coding? He doesn't know, but thinks everyone should think about it.
 2. **Hiring** for the ability to learn and to develop judgment. For senior roles, hire for proven judgment over specific technical skills.

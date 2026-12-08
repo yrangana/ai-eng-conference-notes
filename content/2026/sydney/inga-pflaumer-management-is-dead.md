@@ -10,7 +10,7 @@ summary: "As teams shrink (her example is \"30 engineering team to 10\") and mid
 topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/inga-pflaumer/"
-slides: "/2026/sydney/slides/day2-1500-inga-pflaumer-management-is-de.jpg"
+slides: "/2026/sydney/slides/inga-pflaumer-management-is-dead/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Inga Pflaumer", "linkedin": "https://www.linkedin.com/in/inga-pflaumer-811a3543/"}]

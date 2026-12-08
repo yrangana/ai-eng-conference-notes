@@ -10,7 +10,7 @@ summary: "There are two kinds of handoff: the user asks for a person, or the bot
 topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/adeline-yaw/"
-slides: "/2026/sydney/slides/day2-1530-adeline-yaw-half-our-handoffs.jpg"
+slides: "/2026/sydney/slides/adeline-yaw-half-our-handoffs/"
 slideCount: 2
 partlyFromCaptions: true
 links: [{"name": "Adeline Yaw", "linkedin": "https://www.linkedin.com/in/adelineyaw/"}]

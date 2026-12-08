@@ -10,8 +10,8 @@ summary: "Lookahead's 2026 whitepaper (survey plus founder/CTO interviews, with 
 topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/fiona-chan/"
-slides: "/2026/sydney/slides/day2-1025-lookahead-ai-year-work-hire-gr.jpg"
-slideCount: 3
+slides: "/2026/sydney/slides/lookahead-ai-year-work-hire-grow/"
+slideCount: 2
 partlyFromCaptions: true
 links: [{"name": "Fiona Chan", "linkedin": "https://www.linkedin.com/in/fionakychan/"}, {"name": "Steve Gilles", "linkedin": "https://www.linkedin.com/in/stevegilles/"}]
 ---

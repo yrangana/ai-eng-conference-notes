@@ -10,7 +10,7 @@ summary: "Search gives agents more tasks they can do (fresh data the weights don
 topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/ryan-ahern/"
-slides: "/2026/sydney/slides/day1-1410-ryan-ahern-exa-optimising-sear.jpg"
+slides: "/2026/sydney/slides/ryan-ahern-exa-optimising-search-for-agents/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Ryan Ahern", "linkedin": ""}]

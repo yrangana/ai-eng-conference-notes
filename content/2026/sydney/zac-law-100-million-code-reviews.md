@@ -10,8 +10,8 @@ summary: "Cheap code removed four things that used to come free from expensive c
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/zac-law/"
-slides: "/2026/sydney/slides/day1-1650-zac-law-100-million-code-revie.jpg"
-slideCount: 3
+slides: "/2026/sydney/slides/zac-law-100-million-code-reviews/"
+slideCount: 2
 partlyFromCaptions: true
 links: [{"name": "Zac Law", "linkedin": ""}]
 ---

@@ -10,7 +10,7 @@ summary: "When robots write the code, volume goes up and the usual quality gates
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/chris-lienert/"
-slides: "/2026/sydney/slides/day2-1640-chris-lienert-assert-chaos.jpg"
+slides: "/2026/sydney/slides/chris-lienert-assert-chaos/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Chris Lienert", "linkedin": "https://www.linkedin.com/in/chris-lienert-194248100/"}]

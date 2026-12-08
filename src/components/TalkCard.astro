@@ -1,0 +1,24 @@
+---
+import { type Event, type Talk, talkHref, dayShort, slideSrc, slideSet, track, meta } from '../data/site';
+interface Props { e: Event; t: Talk; variant?: 'card' | 'row' | 'lead' | 'mini'; showDay?: boolean; showRoom?: boolean }
+const { e, t, variant = 'card', showDay = true, showRoom = true } = Astro.props;
+const d = t.data;
+---
+{variant === 'mini' ? (
+  <a class={`mini tb-${track(e, d.room).slug}`} href={talkHref(e, t)}>
+    <span class="room">{d.room}</span>
+    <strong>{d.title}</strong>
+    <span class="by">{d.speakers.split('(')[0].trim()}</span>
+  </a>
+) : (
+<a class={`story ${variant}`} href={talkHref(e, t)}
+   data-day={d.day} data-track={track(e, d.room).slug} data-topics={d.topics.join(' ')} data-hl={d.highlight ? '1' : ''}>
+  <div class="pic" transition:name={`pic-${t.id.replaceAll('/', '-')}`}>{d.slides && <img src={slideSrc(d.slides)} srcset={slideSet(d.slides)} sizes={variant === 'lead' ? '(max-width: 900px) 100vw, 60vw' : variant === 'row' ? '200px' : '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw'} alt="" width="1280" height="720" loading="lazy" decoding="async" />}</div>
+  <div class="txt">
+    <div class="where">{meta(showDay && dayShort(e, d.day), d.time, showRoom && d.room)}</div>
+    <h3>{d.title}</h3>
+    <div class="by">{d.speakers}</div>
+    <p>{d.summary}</p>
+  </div>
+</a>
+)}

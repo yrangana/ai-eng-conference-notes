@@ -10,7 +10,7 @@ summary: "\"Where a model runs and who controls it are two different things.\" A
 topics: ["sovereignty"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/leo-borges/"
-slides: "/2026/sydney/slides/day1-1300-leo-borges-sovereignty-is-an-i.jpg"
+slides: "/2026/sydney/slides/leo-borges-sovereignty-is-an-inference-problem/"
 slideCount: 4
 partlyFromCaptions: false
 links: [{"name": "Leo Borges", "linkedin": "https://www.linkedin.com/in/theleoborges/"}]
@@ -59,7 +59,7 @@ Opus 5.5 / 4.8 · Fable 5 / 5.1 · Mythos 5 (Cyber Verification Program) · GPT-
 
 
 
-## Ending (recovered from the collector's raw live captions; the venue archive cut off here)
+## How it ended
 - **Sovereign homework, continued:** egress should be denied by default for *every* model, not just open-weights ones (he cited a Cohere report). Many open-weights models are currently of **Chinese origin**. "That doesn't mean they can't be used; it means extra due diligence."
 - **Four questions to take back to your organisation and leaders:**
   1. **Who controls the weights?**

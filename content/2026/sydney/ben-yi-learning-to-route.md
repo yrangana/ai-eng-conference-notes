@@ -10,7 +10,7 @@ summary: "Routing a query to one of 76 skills with one big LLM router prompt is 
 topics: ["routing"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/ben-yi/"
-slides: "/2026/sydney/slides/day2-1540-ben-yi-learning-to-route.jpg"
+slides: "/2026/sydney/slides/ben-yi-learning-to-route/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Ben Yi", "linkedin": "https://www.linkedin.com/in/benyi/"}]

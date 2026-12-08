@@ -10,7 +10,7 @@ summary: "\"RAG is neither dead nor alive. It's Schrödinger's cat.\" Don't pick
 topics: ["structure", "evals"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/sharat-madanapalli/"
-slides: "/2026/sydney/slides/day2-1320-sharat-madanapalli-rag-for-aud.jpg"
+slides: "/2026/sydney/slides/sharat-madanapalli-rag-for-audits/"
 slideCount: 3
 partlyFromCaptions: false
 links: [{"name": "Dr Sharat Madanapalli", "linkedin": "https://linkedin.com/in/sharat910"}]

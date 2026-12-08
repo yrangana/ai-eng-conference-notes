@@ -10,10 +10,10 @@ summary: "Dependencies are how knowledge gets passed on. Now \"AI writes them, a
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jack-rudenko/"
-slides: "/2026/sydney/slides/day1-1250-jack-rudenko-dependency-hell-a.jpg"
+slides: "/2026/sydney/slides/jack-rudenko-dependency-hell-agent-config/"
 slideCount: 4
 partlyFromCaptions: false
-links: [{"name": "Jack Rudenko", "linkedin": ""}, {"name": "*Note", "linkedin": ""}]
+links: [{"name": "Jack Rudenko", "linkedin": ""}]
 ---
 ## Context
 The MC framed the problem as about 50 engineers working with agents across a dozen codebases, with their agent configs drifting apart.

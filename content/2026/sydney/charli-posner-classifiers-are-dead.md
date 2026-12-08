@@ -10,7 +10,7 @@ summary: "You no longer need to train a classifier for a task like this, because
 topics: ["routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/charli-posner/"
-slides: "/2026/sydney/slides/day2-1320-charli-posner-classifiers-are-.jpg"
+slides: "/2026/sydney/slides/charli-posner-classifiers-are-dead/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Charli Posner", "linkedin": "https://www.linkedin.com/in/charli-posner-41195b20a/"}]

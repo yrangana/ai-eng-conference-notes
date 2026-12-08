@@ -10,7 +10,7 @@ summary: "\"The most important thing in evals is a shared definition of good,\" 
 topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/yasith-fernando/"
-slides: "/2026/sydney/slides/day1-1650-yasith-fernando-define-good-to.jpg"
+slides: "/2026/sydney/slides/yasith-fernando-define-good-together-evals/"
 slideCount: 2
 partlyFromCaptions: true
 links: [{"name": "Yasith Fernando", "linkedin": "https://www.linkedin.com/in/yasith/"}]

@@ -10,7 +10,7 @@ summary: "Persistent memory has a failure mode beyond bad retrieval. An assistan
 topics: ["structure", "evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/asha-soman/"
-slides: "/2026/sydney/slides/day1-1350-asha-soman-provenance-governed.jpg"
+slides: "/2026/sydney/slides/asha-soman-provenance-governed-memory/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Asha Soman", "linkedin": "https://www.linkedin.com/in/aasha-soman/"}]

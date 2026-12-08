@@ -10,7 +10,7 @@ summary: "Terraform-style plan/apply assumed a human reading the plan and a sing
 topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jeffrey-aven/"
-slides: "/2026/sydney/slides/day2-1240-jeffrey-aven-query-before-muta.jpg"
+slides: "/2026/sydney/slides/jeffrey-aven-query-before-mutation/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Jeffrey Aven", "linkedin": "https://www.linkedin.com/in/jeffreyaven/"}]

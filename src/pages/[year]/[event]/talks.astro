@@ -1,0 +1,90 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EventNav from '../../../components/EventNav.astro';
+import TalkCard from '../../../components/TalkCard.astro';
+import { EVENTS, TOPICS, eventTalks, eventBase, dayLong } from '../../../data/site';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const talks = await eventTalks(e);
+const tracks = e.tracks.map((tr) => ({ ...tr, n: talks.filter((t) => t.data.room === tr.name).length })).filter((x) => x.n);
+const topics = Object.entries(TOPICS).filter(([k]) => talks.some((t) => t.data.topics.includes(k)));
+---
+<Base title={`All talks · ${e.name}`} description={`All ${talks.length} talks from ${e.name}.`}>
+  <header class="band"><div class="wrap mast slim">
+    <div class="kick">{e.name}</div>
+    <h1>Talks</h1>
+  </div></header>
+  <EventNav e={e} current="talks" />
+  <main class="band"><div class="wrap" id="browse" data-index={`${eventBase(e)}search.json`}>
+    <form class="filters" role="search" onsubmit="return false">
+      <input type="search" id="f-q" placeholder="Search talks, speakers, tools" aria-label="Search talks" autocomplete="off" />
+      <div class="frow">
+        <label class="sel"><span>Track</span><select id="f-track"><option value="">All tracks</option>{tracks.map((tr) => <option value={tr.slug}>{tr.name} ({tr.n})</option>)}</select></label>
+        <label class="sel"><span>Day</span><select id="f-day"><option value="">Both days</option>{e.days.map((d) => <option value={String(d.day)}>{d.short}</option>)}</select></label>
+        <label class="sel"><span>Topic</span><select id="f-topic"><option value="">All topics</option>{topics.map(([k, v]) => <option value={k}>{v.name}</option>)}</select></label>
+        <span class="fstatus"><span id="f-count" aria-live="polite">{talks.length} talks</span> <button type="button" id="f-reset" class="linkbtn">Clear</button></span>
+      </div>
+    </form>
+    {e.days.map((d) => (
+      <section class="dayblock" data-dayblock={d.day}>
+        <h2 class="dayt">{dayLong(e, d.day)}</h2>
+        <div class="rows">{talks.filter((t) => t.data.day === d.day).map((t) => <TalkCard e={e} t={t} variant="row" showDay={false} />)}</div>
+      </section>
+    ))}
+    <p class="empty" id="f-empty" hidden>No talks match these filters. <button type="button" class="linkbtn" data-reset>Clear filters</button></p>
+  </div></main>
+</Base>
+<script>
+  type Ix = Record<string, string>;
+  let index: Ix | null = null;
+  function init() {
+    const root = document.getElementById('browse');
+    if (!root) return;
+    const $ = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const q = $('#f-q') as HTMLInputElement, topic = $('#f-topic') as HTMLSelectElement;
+    const trk = $('#f-track') as HTMLSelectElement, dy = $('#f-day') as HTMLSelectElement;
+    const cards = [...root.querySelectorAll<HTMLElement>('.story')];
+    const st = { q: '', track: '', day: '', topic: '' };
+    const p = new URLSearchParams(location.search);
+    st.q = p.get('q') ?? ''; st.track = p.get('track') ?? ''; st.day = p.get('day') ?? ''; st.topic = p.get('topic') ?? '';
+    async function loadIndex() {
+      if (index) return;
+      const items: { href: string; text: string }[] = await (await fetch(root!.dataset.index!)).json();
+      index = Object.fromEntries(items.map((i) => [i.href, i.text]));
+    }
+    function sync() {
+      q.value = st.q; topic.value = st.topic; trk.value = st.track; dy.value = st.day;
+    }
+    function apply() {
+      const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const c of cards) {
+        const href = c.getAttribute('href')!;
+        const text = index?.[href] ?? (c.textContent ?? '').toLowerCase();
+        const ok = (!st.track || c.dataset.track === st.track) && (!st.day || c.dataset.day === st.day) &&
+          (!st.topic || (c.dataset.topics ?? '').split(' ').includes(st.topic)) &&
+          words.every((w) => text.includes(w));
+        c.hidden = !ok; if (ok) n++;
+      }
+      root!.querySelectorAll<HTMLElement>('[data-dayblock]').forEach((s) => (s.hidden = !s.querySelector('.story:not([hidden])')));
+      (root!.querySelector('#f-count') as HTMLElement).textContent = `${n} talk${n === 1 ? '' : 's'}`;
+      (root!.querySelector('#f-empty') as HTMLElement).hidden = n > 0;
+      const u = new URLSearchParams();
+      if (st.q) u.set('q', st.q); if (st.track) u.set('track', st.track); if (st.day) u.set('day', st.day); if (st.topic) u.set('topic', st.topic);
+      history.replaceState(history.state, '', location.pathname + (u.toString() ? '?' + u : ''));
+    }
+    const reset = () => { Object.assign(st, { q: '', track: '', day: '', topic: '' }); sync(); apply(); };
+    trk.addEventListener('change', () => { st.track = trk.value; apply(); });
+    dy.addEventListener('change', () => { st.day = dy.value; apply(); });
+    q.addEventListener('input', async () => { st.q = q.value.trim(); await loadIndex(); apply(); });
+    topic.addEventListener('change', () => { st.topic = topic.value; apply(); });
+    root.querySelectorAll('#f-reset,[data-reset]').forEach((b) => b.addEventListener('click', reset));
+    sync();
+    if (st.q) loadIndex().then(apply); else apply();
+  }
+  document.addEventListener('astro:page-load', init);
+  document.addEventListener('keydown', (ev) => {
+    const q = document.getElementById('f-q') as HTMLInputElement | null;
+    if (q && ev.key === '/' && document.activeElement !== q && !(document.activeElement instanceof HTMLInputElement)) { ev.preventDefault(); q.focus(); }
+  });
+</script>

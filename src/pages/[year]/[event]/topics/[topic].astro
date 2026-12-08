@@ -1,0 +1,24 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import EventNav from '../../../../components/EventNav.astro';
+import TalkCard from '../../../../components/TalkCard.astro';
+import { EVENTS, TOPICS, eventTalks, eventBase } from '../../../../data/site';
+export async function getStaticPaths() {
+  return EVENTS.flatMap((e) => Object.keys(TOPICS).map((k) => ({ params: { year: e.year, event: e.slug, topic: k }, props: { e, k } })));
+}
+const { e, k } = Astro.props;
+const tp = TOPICS[k];
+const ts = (await eventTalks(e)).filter((t) => t.data.topics.includes(k));
+const others = Object.entries(TOPICS).filter(([x]) => x !== k);
+---
+<Base title={`${tp.name} · ${e.name}`} description={tp.blurb}>
+  <header class="band"><div class="wrap mast slim">
+    <div class="kick"><a href={`${eventBase(e)}topics/`}>Topics</a> › {tp.name}</div>
+    <h1>{tp.name}</h1><p class="lede sm">{ts.length} talks. {tp.blurb}</p>
+  </div></header>
+  <EventNav e={e} current="topics" />
+  <main class="band"><div class="wrap">
+    <div class="grid">{ts.map((t) => <TalkCard e={e} t={t} />)}</div>
+    <p class="more">Also: {others.map(([x, v], i) => <>{i > 0 && ' · '}<a href={`${eventBase(e)}topics/${x}/`}>{v.name}</a></>)}</p>
+  </div></main>
+</Base>

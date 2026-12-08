@@ -10,7 +10,7 @@ summary: "Databricks gives coding agents to more than 12,000 staff (engineers, P
 topics: ["routing", "safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/anthony-ivan/"
-slides: "/2026/sydney/slides/day1-1350-anthony-ivan-coding-agents-at-.jpg"
+slides: "/2026/sydney/slides/anthony-ivan-coding-agents-at-scale/"
 slideCount: 4
 partlyFromCaptions: false
 links: [{"name": "🔎 Anthony Ivan", "linkedin": "https://www.linkedin.com/in/anthonyivansunardi/"}]

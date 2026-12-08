@@ -10,7 +10,7 @@ summary: "Canva set out (June 2026) to build an autonomous agent that finds and 
 topics: ["evals"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/dean-soste/"
-slides: "/2026/sydney/slides/day1-1530-dean-soste-tools-before-autono.jpg"
+slides: "/2026/sydney/slides/dean-soste-tools-before-autonomy/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Dean Soste", "linkedin": "https://au.linkedin.com/in/dean-soste"}]
@@ -45,7 +45,7 @@ Canva set out (June 2026) to build an **autonomous agent that finds and fixes AI
    - They **conclude too early** when the next step isn't obvious. Fixes: more `next_steps` pointers, plus encouragement.
    - **Cheap, non-reasoning models give rubbish** agentic evals.
    - Agents are **bad at judging real-world impact** unless you define what matters.
-8. **Closing case study (recovered from the live captions):**
+8. **Closing case study:**
    - Claude plotted volume against CSAT per workflow and spotted one workflow with low CSAT.
    - It correlated negative feedback with **warning logs on *later* turns**.
    - Root cause: the assistant passed user strings as if they were print-order IDs, a backend service panicked, and users got a placeholder with no feedback buttons. They then took out their frustration by down-voting the *previous* message.

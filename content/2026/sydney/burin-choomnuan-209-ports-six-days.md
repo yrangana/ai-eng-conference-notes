@@ -10,7 +10,7 @@ summary: "A model that barely knows a language cannot rely on memory, so make th
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/burin-choomnuan/"
-slides: "/2026/sydney/slides/day1-1630-burin-choomnuan-209-ports-six-.jpg"
+slides: "/2026/sydney/slides/burin-choomnuan-209-ports-six-days/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Burin Choomnuan", "linkedin": "https://linkedin.com/in/burinc"}]

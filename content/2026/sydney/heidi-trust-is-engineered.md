@@ -10,7 +10,7 @@ summary: "Code is now free; verification is the constraint. Heidi built Hubert, 
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/vivek-katial/"
-slides: "/2026/sydney/slides/day2-1500-heidi-trust-is-engineered.jpg"
+slides: "/2026/sydney/slides/heidi-trust-is-engineered/"
 slideCount: 2
 partlyFromCaptions: true
 links: [{"name": "Vivek Katial", "linkedin": "https://www.linkedin.com/in/vivekkatial"}, {"name": "Belen Garcia Fava", "linkedin": "https://www.linkedin.com/in/belugarciafava"}]

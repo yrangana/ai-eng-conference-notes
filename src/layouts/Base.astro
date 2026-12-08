@@ -1,8 +1,18 @@
 ---
 import '../styles/global.css';
-import { REPO } from '../data/site';
-interface Props { title: string; description: string; image?: string }
-const { title, description, image } = Astro.props;
+import { REPO, EVENTS, eventBase } from '../data/site';
+const indexes = EVENTS.map((e) => eventBase(e) + 'search.json');
+import { ClientRouter } from 'astro:transitions';
+interface Props { title: string; description: string; image?: string; type?: 'website' | 'article'; jsonld?: object[]; md?: string }
+const { title, description, image, type = 'website', jsonld = [], md } = Astro.props;
+const site = Astro.site!;
+const ogImage = new URL(image ?? '/2026/sydney/photos/stage-panel.jpg', site);
+const graph = [
+  { '@type': 'WebSite', '@id': new URL('/#site', site).href, name: 'Conference notes', url: site.href,
+    description: 'Unofficial notes from AI engineering conferences, talk by talk.',
+    potentialAction: { '@type': 'SearchAction', target: new URL('/2026/sydney/talks/?q={query}', site).href.replace('%7Bquery%7D', '{query}'), 'query-input': 'required name=query' } },
+  ...jsonld,
+];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -15,19 +25,122 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <link rel="canonical" href={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
-  {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+  <meta property="og:type" content={type} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Conference notes" />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  {md && <link rel="alternate" type="text/markdown" href={md} title="This page as Markdown" />}
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Index for AI assistants" />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script is:inline>
+    (function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; })();
+    document.addEventListener('astro:after-swap', function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; });
+  </script>
+  <ClientRouter />
 </head>
 <body>
-  <div class="band"><div class="wrap top"><a href="/">Conference notes</a><a class="gh" href={REPO}>Source and corrections on GitHub</a></div></div>
+  <header class="band"><div class="wrap top">
+    <a class="brand" href="/" aria-label="Conference notes, home">
+      <svg class="mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="10" class="mk-bg"/><text x="30" y="46" text-anchor="middle" class="mk-n">n</text><circle cx="48" cy="18" r="6.5" class="mk-dot"/></svg>
+      <span>Conference notes</span>
+    </a>
+    <div class="tools">
+      <button type="button" class="searchbtn" id="kbtn" aria-label="Search all talks" aria-keyshortcuts="Meta+K Control+K">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sl">Search</span><kbd>⌘K</kbd>
+      </button>
+      <a class="toplink" href="/about/">About</a>
+      <a class="iconbtn" href={REPO} aria-label="Source and corrections on GitHub" title="Source and corrections on GitHub">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+      <button type="button" class="iconbtn" id="theme" aria-label="Switch between light and dark" title="Light or dark">
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.7 14.3A8.5 8.5 0 0 1 9.7 3.3a8.5 8.5 0 1 0 11 11Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg>
+      </button>
+    </div>
+  </div></header>
+  <dialog class="kd" id="kd" aria-label="Search all talks" data-indexes={JSON.stringify(indexes)}>
+    <input id="kq" type="search" placeholder="Search talks, speakers, companies, tools" autocomplete="off" aria-controls="kr" />
+    <ul id="kr" role="listbox" aria-label="Results"></ul>
+    <div class="kfoot"><span>↑ ↓ to move, Enter to open, Esc to close</span><span id="kn"></span></div>
+  </dialog>
   <slot />
   <footer class="band"><div class="wrap">
-    <p>Unofficial notes, written with AI help from live captions and slides. They're not endorsed by the organisers or speakers. For exact wording and claims, go to each talk's official page or the recording.</p>
-    <p>Spotted a mistake, or want your talk or slides removed? <a href={`${REPO}/issues/new/choose`}>Open an issue</a> and it'll be fixed or taken down.</p>
-    <p>Notes text: <a href={`${REPO}/blob/main/LICENSE-CONTENT.md`}>CC BY 4.0</a>. Code: <a href={`${REPO}/blob/main/LICENSE`}>MIT</a>. Slide images belong to their speakers and organisers and aren't covered by these licences.</p>
+    <p>Unofficial notes, written with AI help from captions and slides. Not endorsed by the organisers or speakers.</p>
+    <p><a href="/about/">About these notes</a>. <a href={`${REPO}/issues/new/choose`}>Report a mistake or ask for removal</a>. Notes <a href={`${REPO}/blob/main/LICENSE-CONTENT.md`}>CC BY 4.0</a>, code <a href={`${REPO}/blob/main/LICENSE`}>MIT</a>. Slides belong to their owners.</p>
   </div></footer>
+  <script>
+    function bindTheme() {
+      const b = document.getElementById('theme');
+      if (!b || b.dataset.bound) return;
+      b.dataset.bound = '1';
+      b.addEventListener('click', () => {
+        const root = document.documentElement;
+        const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = dark ? 'light' : 'dark';
+        localStorage.setItem('theme', root.dataset.theme);
+      });
+    }
+    document.addEventListener('astro:page-load', bindTheme);
+
+    type Item = { href: string; title: string; who: string; where: string; head: string; text: string };
+    let items: Item[] | null = null;
+    async function load(d: HTMLElement) {
+      if (items) return items;
+      const urls: string[] = JSON.parse(d.dataset.indexes || '[]');
+      items = (await Promise.all(urls.map((u) => fetch(u).then((r) => r.json())))).flat();
+      return items;
+    }
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    function bindSearch() {
+      const d = document.getElementById('kd') as HTMLDialogElement | null;
+      const btn = document.getElementById('kbtn');
+      if (!d || !btn || d.dataset.bound) return;
+      d.dataset.bound = '1';
+      const q = document.getElementById('kq') as HTMLInputElement, list = document.getElementById('kr')!, n = document.getElementById('kn')!;
+      let sel = 0, shown: Item[] = [];
+      const draw = () => {
+        list.innerHTML = shown.map((it, i) => `<li role="option" aria-selected="${i === sel}"><a href="${it.href}"><strong>${esc(it.title)}</strong><span>${esc(it.who)}</span><small>${esc(it.where)}</small></a></li>`).join('');
+        n.textContent = q.value.trim() ? `${shown.length} result${shown.length === 1 ? '' : 's'}` : '';
+        list.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
+      };
+      const run = async () => {
+        const all = await load(d);
+        const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+        shown = !words.length ? [] : all
+          .filter((it) => words.every((w) => it.text.includes(w)))
+          .map((it) => ({ it, s: words.filter((w) => it.head.includes(w)).length }))
+          .sort((a, b) => b.s - a.s).map((x) => x.it).slice(0, 30);
+        sel = 0; draw();
+      };
+      const open = () => { d.showModal(); q.select(); load(d); };
+      btn.addEventListener('click', open);
+      q.addEventListener('input', run);
+      q.addEventListener('keydown', (ev) => {
+        if (ev.key === 'ArrowDown') { ev.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); draw(); }
+        if (ev.key === 'ArrowUp') { ev.preventDefault(); sel = Math.max(sel - 1, 0); draw(); }
+        if (ev.key === 'Enter' && shown[sel]) { ev.preventDefault(); d.close(); location.assign(shown[sel].href); }
+      });
+      list.addEventListener('click', (ev) => { if ((ev.target as HTMLElement).closest('a')) d.close(); });
+      d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); });
+    }
+    document.addEventListener('astro:page-load', bindSearch);
+    document.addEventListener('keydown', (ev) => {
+      if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
+        ev.preventDefault();
+        const d = document.getElementById('kd') as HTMLDialogElement | null;
+        if (d && !d.open) document.getElementById('kbtn')?.click(); else d?.close();
+      }
+    });
+  </script>
 </body>
 </html>

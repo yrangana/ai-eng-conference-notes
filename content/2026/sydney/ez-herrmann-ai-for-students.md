@@ -10,7 +10,7 @@ summary: "Most AI products quietly depend on the user noticing a wrong answer. W
 topics: ["structure", "people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/ez-herrmann/"
-slides: "/2026/sydney/slides/day2-1230-ez-herrmann-ai-for-students.jpg"
+slides: "/2026/sydney/slides/ez-herrmann-ai-for-students/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Ez Herrmann", "linkedin": "https://www.linkedin.com/in/ezherrmann"}]

@@ -1,0 +1,21 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import EventNav from '../../../../components/EventNav.astro';
+import { EVENTS, TOPICS, eventTalks, eventBase } from '../../../../data/site';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const talks = await eventTalks(e);
+const topics = Object.entries(TOPICS).map(([k, v]) => ({ k, ...v, ts: talks.filter((t) => t.data.topics.includes(k)) })).filter((x) => x.ts.length);
+---
+<Base title={`Topics · ${e.name}`} description={`Topics at ${e.name}.`}>
+  <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>Topics</h1></div></header>
+  <EventNav e={e} current="topics" />
+  <main class="band"><div class="wrap topics big">
+    {topics.map((tp) => (
+      <a class="topic" href={`${eventBase(e)}topics/${tp.k}/`}>
+        <h3>{tp.name} <span>{tp.ts.length}</span></h3><p>{tp.blurb}</p>
+        <ul>{tp.ts.slice(0, 3).map((t) => <li>{t.data.title}</li>)}</ul>
+      </a>
+    ))}
+  </div></main>
+</Base>

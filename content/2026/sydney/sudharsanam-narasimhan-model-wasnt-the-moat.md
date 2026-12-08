@@ -10,7 +10,7 @@ summary: "Models matter, but they don't give you a durable advantage. The advant
 topics: ["people", "evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/sudharsanam-narasimhan/"
-slides: "/2026/sydney/slides/day1-1530-sudharsanam-narasimhan-model-w.jpg"
+slides: "/2026/sydney/slides/sudharsanam-narasimhan-model-wasnt-the-moat/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Sudharsanam Narasimhan", "linkedin": "https://www.linkedin.com/in/sudharsanam-narasimhan-bba08631/"}]

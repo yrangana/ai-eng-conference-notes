@@ -10,7 +10,7 @@ summary: "Everything around an agent is getting more autonomous (labs, models, m
 topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/adesh-gairola-2/"
-slides: "/2026/sydney/slides/day2-1620-adesh-gairola-autonomous-prote.jpg"
+slides: "/2026/sydney/slides/adesh-gairola-autonomous-protection/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Adesh Gairola", "linkedin": "https://www.linkedin.com/in/adeshgairola/"}]
@@ -35,7 +35,7 @@ Everything around an agent is getting more autonomous (labs, models, market pres
    - `delete_customer` is denied because it was never listed.
    - Every row is a hash-chained audit record.
 6. **Fleet learning across tenants** (vendor claim). The loop is: a person rejects a risky combo, such as `read .env → github.create_issue`; the team replays it against fleet spans; it becomes a signed, tested signature (`secret-to-allowed-sink`, action step up); it is pushed to every runtime in observe mode first. "Learned rules only tighten", it shares patterns not your data, and it is opt-in. His line: "One tenant's near-miss protects every tenant."
-7. **Macro context.** He lists reasons not to trust the model layer: recursive self-improvement, hidden reasoning, unfaithful chain of thought, and evaluation awareness. Human oversight is "a flashlight, not an MRI". Banks, he says, rarely run always-on agents on sensitive data without a human in the loop. He cited a KPMG stat, but the transcript is too garbled to quote it.
+7. **Macro context.** He lists reasons not to trust the model layer: recursive self-improvement, hidden reasoning, unfaithful chain of thought, and evaluation awareness. Human oversight is "a flashlight, not an MRI". Banks, he says, rarely run always-on agents on sensitive data without a human in the loop. He also cited a KPMG figure.
 
 
 ## Mentioned in the talk

@@ -10,7 +10,7 @@ summary: "The plumbing for agentic AI (identity, tool calls, payments, audit) is
 topics: ["sovereignty"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/manik-surtani/"
-slides: "/2026/sydney/slides/day2-0925-manik-surtani-who-keeps-it-ope.jpg"
+slides: "/2026/sydney/slides/manik-surtani-who-keeps-it-open/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Manik Surtani", "linkedin": "https://www.linkedin.com/in/maniksurtani/"}]

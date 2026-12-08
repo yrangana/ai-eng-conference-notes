@@ -1,0 +1,92 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EventNav from '../../../components/EventNav.astro';
+import { EVENTS, eventTalks } from '../../../data/site';
+import { buildGraph } from '../../../data/graph';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const talks = await eventTalks(e);
+const { nodes, links, W, H } = buildGraph(e, talks);
+const pos = Object.fromEntries(nodes.map((n) => [n.id, n]));
+const ideas = nodes.filter((n) => n.kind === 'idea').sort((a, b) => (b.n ?? 0) - (a.n ?? 0));
+const data = { nodes: nodes.map(({ id, kind, label, href, who, track }) => ({ id, kind, label, href, who, track })), links };
+const tracks = e.tracks.filter((tr) => talks.some((t) => t.data.room === tr.name));
+---
+<Base title={`Map · ${e.name}`} description={`How the talks at ${e.name} connect through shared tools and ideas.`}>
+  <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>Map</h1>
+    <p class="lede sm">Talks linked by the tools and ideas they mention. Pick an idea or a talk.</p></div></header>
+  <EventNav e={e} current="map" />
+  <main class="band"><div class="wrap mapwrap" id="map" data-graph={JSON.stringify(data)}>
+    <div class="mapfig">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Network of talks and the ideas they share">
+        <g class="edges">{links.map((l) => <line data-s={l.s} data-t={l.t} x1={pos[l.s].x} y1={pos[l.s].y} x2={pos[l.t].x} y2={pos[l.t].y} />)}</g>
+        <g class="talks">{nodes.filter((n) => n.kind === 'talk').map((n) => (
+          <circle class={`tn t-${n.track}`} data-id={n.id} cx={n.x} cy={n.y} r={n.r} tabindex="0" role="button" aria-label={`${n.label}, ${n.who}`}><title>{n.label} ({n.who})</title></circle>
+        ))}</g>
+        <g class="ideas">{ideas.map((n) => (
+          <g class="in" data-id={n.id} tabindex="0" role="button" aria-label={`${n.label}, ${n.n} talks`}>
+            <circle cx={n.x} cy={n.y} r={n.r} /><text x={n.x} y={n.y - n.r - 6} text-anchor="middle">{n.label}</text>
+          </g>
+        ))}</g>
+      </svg>
+      <div class="legend">{tracks.map((tr) => <span><i class={`t-${tr.slug}`}></i>{tr.name}</span>)}<span><i class="ring"></i>Tool or idea</span></div>
+    </div>
+    <aside class="mappanel" aria-live="polite">
+      <div id="mp-empty">
+        <h2>Ideas</h2>
+        <div class="ideachips">{ideas.map((n) => <button type="button" data-pick={n.id}>{n.label} <span>{n.n}</span></button>)}</div>
+      </div>
+      <div id="mp-sel" hidden>
+        <button type="button" class="linkbtn" id="mp-clear">All ideas</button>
+        <h2 id="mp-title"></h2>
+        <p id="mp-sub" class="by"></p>
+        <ul id="mp-list"></ul>
+      </div>
+    </aside>
+  </div></main>
+</Base>
+<script>
+  type N = { id: string; kind: string; label: string; href?: string; who?: string };
+  function initMap() {
+    const root = document.getElementById('map');
+    if (!root) return;
+    const g = JSON.parse(root.dataset.graph!) as { nodes: N[]; links: { s: string; t: string }[] };
+    const byId = new Map(g.nodes.map((n) => [n.id, n]));
+    const adj = new Map<string, Set<string>>();
+    for (const l of g.links) { (adj.get(l.s) ?? adj.set(l.s, new Set()).get(l.s)!).add(l.t); (adj.get(l.t) ?? adj.set(l.t, new Set()).get(l.t)!).add(l.s); }
+    const svg = root.querySelector('svg')!;
+    const $ = (id: string) => root.querySelector('#' + id) as HTMLElement;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    function select(id: string | null) {
+      svg.classList.toggle('has-sel', !!id);
+      svg.querySelectorAll('.on').forEach((x) => x.classList.remove('on'));
+      $('mp-empty').hidden = !!id; $('mp-sel').hidden = !id;
+      if (!id) return;
+      const near = adj.get(id) ?? new Set();
+      const mark = (nid: string) => svg.querySelector(`[data-id="${CSS.escape(nid)}"]`)?.classList.add('on');
+      mark(id); near.forEach(mark);
+      svg.querySelectorAll<SVGLineElement>('line').forEach((ln) => { if (ln.dataset.s === id || ln.dataset.t === id) ln.classList.add('on'); });
+      const n = byId.get(id)!;
+      const items = [...near].map((x) => byId.get(x)!).sort((a, b) => a.label.localeCompare(b.label));
+      if (n.kind === 'idea') {
+        $('mp-title').textContent = n.label;
+        $('mp-sub').textContent = `${items.length} talks mention it`;
+        $('mp-list').innerHTML = items.map((t) => `<li><a href="${t.href}"><strong>${esc(t.label)}</strong><span>${esc(t.who ?? '')}</span></a></li>`).join('');
+      } else {
+        $('mp-title').innerHTML = `<a href="${n.href}">${esc(n.label)}</a>`;
+        $('mp-sub').textContent = n.who ?? '';
+        $('mp-list').innerHTML = items.map((i) => `<li><button type="button" class="linkbtn" data-pick="${i.id}">${esc(i.label)}</button></li>`).join('');
+      }
+    }
+    root.addEventListener('click', (ev) => {
+      const el = (ev.target as Element).closest('[data-pick],[data-id]') as HTMLElement | null;
+      if (el) select(el.dataset.pick ?? el.dataset.id ?? null);
+    });
+    root.addEventListener('keydown', (ev) => {
+      const el = (ev.target as Element).closest('[data-id]') as HTMLElement | null;
+      if (el && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); select(el.dataset.id!); }
+    });
+    $('mp-clear').addEventListener('click', () => select(null));
+  }
+  document.addEventListener('astro:page-load', initMap);
+</script>

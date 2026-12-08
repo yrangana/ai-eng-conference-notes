@@ -1,0 +1,25 @@
+---
+import { type Event, type Talk, photoOf, stageShots, talkHref } from '../data/site';
+interface Props { e: Event; talks: Talk[]; max?: number }
+const { e, talks, max = 30 } = Astro.props;
+const stage = stageShots(e);
+const people = [...talks.filter((t) => t.data.highlight), ...talks.filter((t) => !t.data.highlight)]
+  .map((t) => ({ t, src: photoOf(e, t) })).filter((x) => x.src).slice(0, max);
+// put the wide stage shots at fixed spots in the run of portraits
+const tiles: ({ kind: 'stage'; src: string; alt: string } | { kind: 'person'; t: Talk; src: string })[] = [];
+const at = [2, 13, 22];
+let si = 0;
+people.forEach((p, i) => {
+  if (si < stage.length && i === at[si]) tiles.push({ kind: 'stage', ...stage[si++] });
+  tiles.push({ kind: 'person', ...p });
+});
+while (si < stage.length) tiles.push({ kind: 'stage', ...stage[si++] });
+---
+<div class="wall" aria-label={`Photos from ${e.name}`}>
+  {tiles.map((x, i) => x.kind === 'stage'
+    ? <figure class="wide"><img src={x.src} alt={x.alt} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" /></figure>
+    : <a class="person" href={talkHref(e, x.t)} title={`${x.t.data.speakers}: ${x.t.data.title}`}>
+        <img src={x.src} alt={`${x.t.data.speakers.split('(')[0].trim()} speaking`} loading={i < 10 ? 'eager' : 'lazy'} decoding="async" />
+        <span>{x.t.data.speakers.split('(')[0].trim()}</span>
+      </a>)}
+</div>

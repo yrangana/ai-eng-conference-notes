@@ -10,7 +10,7 @@ summary: "Treat the LLM as one unreliable, stochastic component and build a syst
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/mark-johnson/"
-slides: "/2026/sydney/slides/day1-1330-mark-johnson-software-factorie.jpg"
+slides: "/2026/sydney/slides/mark-johnson-software-factories-v-model/"
 slideCount: 4
 partlyFromCaptions: false
 links: [{"name": "Mark Johnson", "linkedin": "https://linkedin.com/in/thelearningceo"}]

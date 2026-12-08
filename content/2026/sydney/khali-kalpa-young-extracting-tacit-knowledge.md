@@ -10,7 +10,7 @@ summary: "Alchymie builds and hosts agents for small and medium businesses. Khal
 topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/khali-kalpa-young/"
-slides: "/2026/sydney/slides/day2-1220-khali-kalpa-young-extracting-t.jpg"
+slides: "/2026/sydney/slides/khali-kalpa-young-extracting-tacit-knowledge/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Khali Kalpa-Young", "linkedin": "https://www.linkedin.com/in/khaliyoung/"}]

@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EventNav from '../../../components/EventNav.astro';
+import TalkCard from '../../../components/TalkCard.astro';
+import { EVENTS, eventTalks } from '../../../data/site';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const talks = await eventTalks(e);
+const mins = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const days = e.days.map((d) => {
+  const ts = talks.filter((t) => t.data.day === d.day);
+  const slots = [...new Set(ts.map((t) => t.data.time))];
+  return { ...d, slots: slots.map((s, i) => ({ s, gap: i > 0 && mins(s) - mins(slots[i - 1]) >= 45, items: ts.filter((t) => t.data.time === s) })) };
+});
+---
+<Base title={`Schedule · ${e.name}`} description={`${e.name} schedule.`}>
+  <header class="band"><div class="wrap mast slim"><div class="kick">{e.name}</div><h1>Schedule</h1></div></header>
+  <EventNav e={e} current="schedule" />
+  <main class="band"><div class="wrap">
+    <nav class="daypick" aria-label="Jump to day">{days.map((d) => <a href={`#day-${d.day}`}>{d.long}</a>)}</nav>
+    {days.map((d) => (
+      <section id={`day-${d.day}`} class="sched">
+        <h2 class="dayt">{d.long}</h2>
+        {d.slots.map(({ s, gap, items }) => (
+          <>
+            {gap && <div class="brk">Break</div>}
+            <div class="slot"><div class="t">{s}</div><div class={`slotgrid n${items.length}`}>{items.map((t) => <TalkCard e={e} t={t} variant="mini" />)}</div></div>
+          </>
+        ))}
+      </section>
+    ))}
+  </div></main>
+</Base>

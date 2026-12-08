@@ -10,7 +10,7 @@ summary: "Software is now cheap and fast to build, so 30 to 50 years of process 
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/thorsten-ball/"
-slides: "/2026/sydney/slides/day1-1330-thorsten-ball-how-i-use-amp.jpg"
+slides: "/2026/sydney/slides/thorsten-ball-how-i-use-amp/"
 slideCount: 3
 partlyFromCaptions: false
 links: [{"name": "Thorsten Ball", "linkedin": "https://www.linkedin.com/in/thorsten-ball-3142b652/"}]

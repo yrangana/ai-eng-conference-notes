@@ -10,7 +10,7 @@ summary: "Atlassian's SOC agents shared a context layer of Jira tickets plus a p
 topics: ["structure", "evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/mukesh-singh/"
-slides: "/2026/sydney/slides/day2-1300-mukesh-singh-agentic-memory-ai.jpg"
+slides: "/2026/sydney/slides/mukesh-singh-agentic-memory-ai-soc/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Mukesh Singh", "linkedin": "https://www.linkedin.com/in/singh-mukesh2028/"}]

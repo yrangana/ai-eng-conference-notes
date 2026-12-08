@@ -10,7 +10,7 @@ summary: "Most AI value problems are not about models. Citing BCG's 10/20/70 rul
 topics: ["people", "safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/matt-taylor/"
-slides: "/2026/sydney/slides/day1-1230-matt-taylor-lessons-from-amazo.jpg"
+slides: "/2026/sydney/slides/matt-taylor-lessons-from-amazons-ai-journey/"
 slideCount: 4
 partlyFromCaptions: false
 links: [{"name": "Matt Taylor", "linkedin": "https://www.linkedin.com/in/mattctaylor/"}]

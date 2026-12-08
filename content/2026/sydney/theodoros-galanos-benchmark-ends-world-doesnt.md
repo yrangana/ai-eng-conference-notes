@@ -10,7 +10,7 @@ summary: "Stop collecting tasks and building benchmarks, which are a frozen view
 topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/theodoros-galanos/"
-slides: "/2026/sydney/slides/day2-1200-theodoros-galanos-benchmark-en.jpg"
+slides: "/2026/sydney/slides/theodoros-galanos-benchmark-ends-world-doesnt/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Theodoros Galanos", "linkedin": "https://www.linkedin.com/in/theodorosgalanos/"}]

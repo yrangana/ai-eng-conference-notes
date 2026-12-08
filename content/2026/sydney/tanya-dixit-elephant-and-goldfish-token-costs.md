@@ -10,7 +10,7 @@ summary: "In enterprise Q&A / search agents, about 99% of tokens go on the inner
 topics: ["routing"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/tanya-dixit/"
-slides: "/2026/sydney/slides/day1-1055-tanya-dixit-elephant-and-goldf.jpg"
+slides: "/2026/sydney/slides/tanya-dixit-elephant-and-goldfish-token-costs/"
 slideCount: 3
 partlyFromCaptions: false
 links: [{"name": "Tanya Dixit", "linkedin": "https://www.linkedin.com/in/tanya-dixit-computer-vision/"}]

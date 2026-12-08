@@ -7,8 +7,72 @@
     "place": "Sydney, Australia",
     "talks": 90,
     "rooms": 5,
-    "intro": "Notes from all 90 talks across two days and five rooms. Each one has a short summary, the main points, slides from the room and links to the speakers.",
+    "intro": "90 talks, two days, five rooms.",
     "official": "https://webdirections.org/ai-engineer/",
-    "recordings": "https://conffab.com/"
+    "recordings": "https://conffab.com/",
+    "lead": "sharat-madanapalli-rag-for-audits",
+    "days": [
+      {
+        "day": 1,
+        "short": "Mon 7 Dec",
+        "long": "Monday 7 December"
+      },
+      {
+        "day": 2,
+        "short": "Tue 8 Dec",
+        "long": "Tuesday 8 December"
+      }
+    ],
+    "tracks": [
+      {
+        "name": "Keynote",
+        "slug": "keynotes",
+        "blurb": "Main stage."
+      },
+      {
+        "name": "AI Engineering",
+        "slug": "ai-engineering",
+        "blurb": "Evals, retrieval, agents, cost."
+      },
+      {
+        "name": "Software Engineering",
+        "slug": "software-engineering",
+        "blurb": "Coding agents and verification."
+      },
+      {
+        "name": "Leadership",
+        "slug": "leadership",
+        "blurb": "Teams, hiring, governance."
+      },
+      {
+        "name": "Industry",
+        "slug": "industry",
+        "blurb": "AI in production. Day 1."
+      },
+      {
+        "name": "Research",
+        "slug": "research",
+        "blurb": "Research talks. Day 2."
+      }
+    ],
+    "cover": "drew-breunig-prompts-rot-keep-the-source",
+    "stage": [
+      {
+        "file": "stage-panel.jpg",
+        "alt": "A four-person panel on stage in the Leadership room on day 2"
+      },
+      {
+        "file": "stage-research.jpg",
+        "alt": "Theodoros Galanos at the lectern in the Research room"
+      },
+      {
+        "file": "stage-duo.jpg",
+        "alt": "Two speakers on the dark main stage, one at the AIE Sydney lectern"
+      }
+    ],
+    "start": "2026-12-07",
+    "end": "2026-12-08",
+    "tz": "+11:00",
+    "organizer": "Web Directions"
   }
 ]

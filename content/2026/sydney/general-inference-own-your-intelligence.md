@@ -10,7 +10,7 @@ summary: "Frontier AI \"gives you a text box and a bill\". Everything beneath th
 topics: ["sovereignty"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/james-dumay/"
-slides: "/2026/sydney/slides/day2-0945-general-inference-own-your-int.jpg"
+slides: "/2026/sydney/slides/general-inference-own-your-intelligence/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "James Dumay", "linkedin": "https://au.linkedin.com/in/jameswdumay"}, {"name": "Daniel Winter-Wijntjes", "linkedin": "https://www.linkedin.com/in/daniel-winter-wijntjes-945630ba/"}]
@@ -25,7 +25,7 @@ Frontier AI "gives you a text box and a bill". Everything beneath the prompt bel
    - *What the model is:* Canva post-training an open-weight model.
 
    They never pitched one product. The MC called it a "launch" (General Inference "officially launched yesterday"), but no commercial product, pricing or SLA was named on stage. General Inference described itself only as building "open source tools for running AI on hardware that you own".
-2. **mesh-llm, a model split across Sydney and Melbourne.** mesh-llm is an open-source project started by Michael Neale (Block, Goose co-creator; captioned as "Neal"). It pools memory and compute across ordinary machines on an ordinary network, such as Mac minis, MacBook Pros and DGX Sparks, so a model too large for one box can be split across several.
+2. **mesh-llm, a model split across Sydney and Melbourne.** mesh-llm is an open-source project started by Michael Neale (Block, Goose co-creator). It pools memory and compute across ordinary machines on an ordinary network, such as Mac minis, MacBook Pros and DGX Sparks, so a model too large for one box can be split across several.
    - **Demo (vendor claim, from the slide):** GLM-5.3-Flash at **Q4 quantisation**, split across **two DGX Sparks**, one in Sydney and one in Melbourne.
    - **Link:** 800 km apart, about 35 ms round trip.
    - **Speed:** **22.2 tok/s decode on code**, 19 tok/s overall.

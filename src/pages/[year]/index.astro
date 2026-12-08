@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PhotoWall from '../../components/PhotoWall.astro';
+import { EVENTS, eventTalks, eventBase } from '../../data/site';
+export function getStaticPaths() {
+  return [...new Set(EVENTS.map((e) => e.year))].map((year) => ({ params: { year }, props: { year } }));
+}
+const { year } = Astro.props;
+const cards = await Promise.all(EVENTS.filter((e) => e.year === year).map(async (e) => ({ e, talks: await eventTalks(e) })));
+---
+<Base title={`${year} · Conference notes`} description={`Conference notes from ${year}.`}>
+  <header class="band"><div class="wrap mast"><div class="kick"><a href="/">Conference notes</a></div><h1>{year}</h1></div></header>
+  <main class="home">
+    {cards.map(({ e, talks }) => (
+      <section class="evblock">
+        <a class="eventhead band" href={eventBase(e)}><div class="wrap">
+          <h2>{e.name}</h2><p>{e.dates}, {e.place}. {talks.length} talks.</p><span class="btn">Read the notes</span>
+        </div></a>
+        <PhotoWall e={e} talks={talks} max={24} />
+      </section>
+    ))}
+  </main>
+</Base>

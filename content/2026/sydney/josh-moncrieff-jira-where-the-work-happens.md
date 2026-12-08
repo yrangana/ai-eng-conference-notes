@@ -10,8 +10,8 @@ summary: "Josh says he likes Jira but \"doesn't like going to Jira\". His team a
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/josh-moncrieff/"
-slides: "/2026/sydney/slides/day1-1630-josh-moncrieff-jira-where-the-.jpg"
-slideCount: 4
+slides: "/2026/sydney/slides/josh-moncrieff-jira-where-the-work-happens/"
+slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Josh Moncrieff", "linkedin": "https://www.linkedin.com/in/joshuamoncrieff"}]
 ---

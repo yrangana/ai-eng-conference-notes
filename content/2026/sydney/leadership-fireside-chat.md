@@ -10,7 +10,7 @@ summary: "Three engineering leaders on what agentic AI is doing to people: the e
 topics: ["people"]
 highlight: false
 officialPage: ""
-slides: "/2026/sydney/slides/day1-1700-leadership-fireside-chat.jpg"
+slides: "/2026/sydney/slides/leadership-fireside-chat/"
 slideCount: 1
 partlyFromCaptions: true
 links: [{"name": "Sudharsanam Narasimhan", "linkedin": "https://www.linkedin.com/in/sudharsanam-narasimhan-bba08631/"}, {"name": "Leigh Whiting", "linkedin": "https://www.linkedin.com/in/leigh-whiting-47177ba7/"}, {"name": "Hamish Songsmith", "linkedin": "https://www.linkedin.com/in/hsongsmith"}, {"name": "Inga Pflaumer", "linkedin": "https://www.linkedin.com/in/inga-pflaumer-811a3543/"}]

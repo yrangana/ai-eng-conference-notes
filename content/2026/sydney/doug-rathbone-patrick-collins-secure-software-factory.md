@@ -10,7 +10,7 @@ summary: "AI coding agents tripled Dovetail's PR volume, and human review became
 topics: ["safety", "code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/doug-rathbone/"
-slides: "/2026/sydney/slides/day1-1310-doug-rathbone-patrick-collins-.jpg"
+slides: "/2026/sydney/slides/doug-rathbone-patrick-collins-secure-software-factory/"
 slideCount: 2
 partlyFromCaptions: false
 links: [{"name": "Doug Rathbone", "linkedin": "https://www.linkedin.com/in/dougrathbone/"}, {"name": "Patrick Collins", "linkedin": "https://www.linkedin.com/in/patrickcollins1/"}]

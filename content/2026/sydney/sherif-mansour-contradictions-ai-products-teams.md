@@ -10,7 +10,7 @@ summary: "Every confident claim about deploying AI has an equally confident oppo
 topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/sherif-mansour/"
-slides: "/2026/sydney/slides/day2-1300-sherif-mansour-contradictions-.jpg"
+slides: "/2026/sydney/slides/sherif-mansour-contradictions-ai-products-teams/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Sherif Mansour", "linkedin": ""}]

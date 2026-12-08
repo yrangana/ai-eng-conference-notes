@@ -10,7 +10,7 @@ summary: "He calls 2025 \"the year of agents\" and 2026 \"the year of harnesses\
 topics: ["routing", "sovereignty"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/mike-chambers/"
-slides: "/2026/sydney/slides/day1-1015-mike-chambers-the-harness-is-t.jpg"
+slides: "/2026/sydney/slides/mike-chambers-the-harness-is-the-agent/"
 slideCount: 3
 partlyFromCaptions: false
 links: [{"name": "Mike Chambers", "linkedin": "https://linkedin.com/in/mikegchambers"}]
@@ -39,5 +39,5 @@ He calls 2025 "the year of agents" and 2026 "the year of harnesses". His formula
    - Runs on Trainium 3 chips.
 
 
-## Tools and products named
+## Mentioned in the talk
 Amazon Bedrock AgentCore (managed harness, Memory, Gateway, Policy, Optimization) · CloudWatch Omni · `agentcore` CLI · Strands Agents SDK (Py/TS/Rust) · Strands /harness · Strands Box (sandbox) · Strands Decider 2B · Amazon Ergo · Trainium 3 · OpenClaw.

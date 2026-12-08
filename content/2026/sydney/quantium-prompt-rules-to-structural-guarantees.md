@@ -10,8 +10,8 @@ summary: "Prompts define behaviour but cannot enforce it. Quantium's Checkout AI
 topics: ["evals", "code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jiggy-kakkad/"
-slides: "/2026/sydney/slides/day2-1520-quantium-prompt-rules-to-struc.jpg"
-slideCount: 2
+slides: "/2026/sydney/slides/quantium-prompt-rules-to-structural-guarantees/"
+slideCount: 1
 partlyFromCaptions: true
 links: [{"name": "Jiggy Kakkad", "linkedin": "https://www.linkedin.com/in/jiggy/"}, {"name": "Tinus Willemse", "linkedin": "https://www.linkedin.com/in/marthinuswillemse/"}]
 ---

@@ -10,7 +10,7 @@ summary: "Changing a prompt or model is easy; knowing whether you made the syste
 topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/yulia-kuchina/"
-slides: "/2026/sydney/slides/day1-1550-yulia-kuchina-change-llm-syste.jpg"
+slides: "/2026/sydney/slides/yulia-kuchina-change-llm-system-without-guessing/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Yulia Kuchina", "linkedin": "https://www.linkedin.com/in/yulia-kuchina/"}]

@@ -10,7 +10,7 @@ summary: "Monolithic vs multi-agent isn't a matter of taste: \"let the constrain
 topics: ["people"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/hamish-songsmith/"
-slides: "/2026/sydney/slides/day1-1630-hamish-songsmith-right-sizing-.jpg"
+slides: "/2026/sydney/slides/hamish-songsmith-right-sizing-ai-architectures/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Hamish Songsmith", "linkedin": "https://www.linkedin.com/in/hsongsmith"}]

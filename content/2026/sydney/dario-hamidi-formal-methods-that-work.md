@@ -10,7 +10,7 @@ summary: "Agents write more code than anyone can read, so you must verify behavi
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/dario-hamidi/"
-slides: "/2026/sydney/slides/day1-1410-dario-hamidi-formal-methods-th.jpg"
+slides: "/2026/sydney/slides/dario-hamidi-formal-methods-that-work/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Dario Hamidi", "linkedin": "https://www.linkedin.com/in/dariohamidi"}]
@@ -34,7 +34,7 @@ Agents write more code than anyone can read, so you must verify behaviour instea
    - The old system never billed checkpoints.
 6. **Statecharts, not plain state machines.** A plain `settlePayment` machine is 7 states / 9 transitions; add retries and "pause while network is down" and it becomes 28 states / 75 transitions. Hierarchical statecharts (1980s, Harel) avoid that blow-up. The code is the diagram, so they can't drift. Statecharts orchestrate control flow (Postgres, BigQuery, k8s pods); they don't hold data. XState code is about twice as long as plain TS, but agents write it happily. SCXML ("HTML for your control flow") is a 2015 standard.
 7. **Recipe he gave:** pick the lifecycle that scares you; model it as XState with all IO behind ports; fake the world with fault-injecting fakes and a seeded simulator; turn invariants into property tests; run in shadow against the old code and switch when every difference is explained. Adopt one machine at a time, unlike TLA+ or Lean. The same simulator UI wired to production gives a live view with diagrams derived from the code.
-8. **Q&A (raw captions):**
+8. **Q&A:**
    - He uses no formal-verification tools ("statecharts are better"). Get started with Stately's published skills (stately.ai, David Khourshid).
    - Specs cover only what the system needs, i.e. the messages it sends, not the whole API surface.
    - "Don't review the code. If you have to review the code, you're doing it wrong," given a simulation plus property tests.

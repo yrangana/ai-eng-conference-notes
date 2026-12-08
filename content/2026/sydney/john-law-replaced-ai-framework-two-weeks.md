@@ -10,7 +10,7 @@ summary: "Accesso outgrew the open-source AI framework (Java, never named) that 
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/john-law/"
-slides: "/2026/sydney/slides/day2-1240-john-law-replaced-ai-framework.jpg"
+slides: "/2026/sydney/slides/john-law-replaced-ai-framework-two-weeks/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "John Law", "linkedin": ""}]

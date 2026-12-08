@@ -10,7 +10,7 @@ summary: "Open-weights AI is the web-vs-Internet-Explorer fight again: who gets 
 topics: ["sovereignty", "routing"]
 highlight: true
 officialPage: "https://webdirections.org/ai-engineer/speakers/raffi-krikorian/"
-slides: "/2026/sydney/slides/day2-0905-raffi-krikorian-state-of-open-.jpg"
+slides: "/2026/sydney/slides/raffi-krikorian-state-of-open-source-ai/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Raffi Krikorian", "linkedin": "https://www.linkedin.com/in/rkrikorian/"}]

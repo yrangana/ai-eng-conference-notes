@@ -10,7 +10,7 @@ summary: "\"You are a software factory. You're just single-threaded.\" A solo ma
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/harlan-wilton/"
-slides: "/2026/sydney/slides/day2-1600-harlan-wilton-should-you-build.jpg"
+slides: "/2026/sydney/slides/harlan-wilton-should-you-build-software-factory/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Harlan Wilton", "linkedin": ""}]

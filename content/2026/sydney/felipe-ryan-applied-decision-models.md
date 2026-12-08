@@ -10,7 +10,7 @@ summary: "\"When software needs a decision, not text, use a System One model.\" 
 topics: ["routing"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/felipe-ryan/"
-slides: "/2026/sydney/slides/day1-1650-felipe-ryan-applied-decision-m.jpg"
+slides: "/2026/sydney/slides/felipe-ryan-applied-decision-models/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Felipe Ryan", "linkedin": "https://linkedin.com/in/feliperyan"}]
@@ -39,7 +39,7 @@ links: [{"name": "Felipe Ryan", "linkedin": "https://linkedin.com/in/feliperyan"
 5. **Less obvious fits:**
    - **Routing to a model:** "scoring the complexity of a prompt to choose which LLM", which he called common.
    - **Picking the tool or MCP server before the LLM sees any.**
-   - **LLM-as-judge:** "cheap enough for every run"; eval libraries already have hooks (captioned as "dbval").
+   - **LLM-as-judge:** "cheap enough for every run"; eval libraries already have hooks.
    - **RAG reranking:** score each chunk's relevance.
    - Calibrated event odds (e.g. churn before renewal), consensus-finding, chess (pick from the legal moves), and embodied AI.
 6. **Fine-tuning for your own rules** (his personal experiment, not the official Cloudflare path):

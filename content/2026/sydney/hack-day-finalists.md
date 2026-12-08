@@ -10,10 +10,10 @@ summary: ""
 topics: ["people"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/dr-sam-donegan/"
-slides: "/2026/sydney/slides/day1-1115-hack-day-finalists.jpg"
+slides: "/2026/sydney/slides/hack-day-finalists/"
 slideCount: 3
 partlyFromCaptions: false
-links: [{"name": "Dr Sam Donegan", "linkedin": "https://www.linkedin.com/in/samueldonegan/"}, {"name": "The finalist teams aren't on the speaker list. The Satchel team named on the slide was Sumneet Kaur, Adit Mishra, Muhammad Aayan, Shaon Diwakar, Shaurya V Sharma and Zafar Abdullaev.", "linkedin": ""}]
+links: [{"name": "Dr Sam Donegan", "linkedin": "https://www.linkedin.com/in/samueldonegan/"}]
 ---
 ## The three finalists
 1. **More Hacks Less Yachts (Brad), "Skip".** An always-on agent in the MLAI Slack that coordinates event volunteers. It runs on a Rust API with **MCP tools** over Postgres, and uses lexical plus semantic search to pick a volunteer "squad" and a squad leader. The core is open-sourced. His pitch was "talk to customers before building features".

@@ -10,7 +10,7 @@ summary: "Programming-language trade-offs were made for human authors. Now that 
 topics: ["evals", "code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/aaron-villalpando/"
-slides: "/2026/sydney/slides/day1-1035-aaron-villalpando-baml-program.jpg"
+slides: "/2026/sydney/slides/aaron-villalpando-baml-programming-language/"
 slideCount: 4
 partlyFromCaptions: false
 links: [{"name": "Aaron Villalpando", "linkedin": "https://www.linkedin.com/in/aaron-villalpando-99284576/"}]
@@ -40,7 +40,7 @@ Rust still has two problems for agents: **slow compiles**, which drive up CI bil
 
 
 
-## Cross-keynote theme so far (Day 1)
+## A theme across the Day 1 keynotes
 All four keynotes come back to **observability for agents**:
 - swyx: let agents see their own cost, logs and errors.
 - Drew: traces → spec → eval → implementation.

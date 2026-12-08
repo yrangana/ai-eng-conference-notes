@@ -10,7 +10,7 @@ summary: "Today's agent controls (login, input guardrails, reasoning guardrails,
 topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/daizen-ikehara/"
-slides: "/2026/sydney/slides/day2-1320-daizen-ikehara-fine-grained-au.jpg"
+slides: "/2026/sydney/slides/daizen-ikehara-fine-grained-authorization-agents/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Daizen Ikehara", "linkedin": "https://www.linkedin.com/in/daizenikehara/"}]

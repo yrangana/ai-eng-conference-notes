@@ -1,137 +1,176 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { EVENTS, TOPICS, eventTalks, slugOf, dayName, slideStyle } from '../../../data/site';
-
-export async function getStaticPaths() {
-  return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } }));
-}
+import TalkCard from '../../../components/TalkCard.astro';
+import PhotoWall from '../../../components/PhotoWall.astro';
+import { lucide } from '../../../data/icons';
+import fs from 'node:fs';
+import { EVENTS, TOPICS, eventTalks, eventBase, slugOf, slideStyle, slideSet, slideSrc, eventSchema, talkHref, headshotsOf, photoOf } from '../../../data/site';
+export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
 const { e } = Astro.props;
-const talks = await eventTalks(e.year, e.slug);
-const base = `/${e.year}/${e.slug}/`;
-const card = (t: (typeof talks)[number]) => ({
-  href: base + slugOf(t.id) + '/', style: slideStyle(t.data.slides, t.data.slideCount), ...t.data,
-});
-const all = talks.map(card);
-const highlights = all.filter((t) => t.highlight).sort((a, b) => Number(b.title.includes('Audits')) - Number(a.title.includes('Audits')));
-const [lead, ...rest] = highlights;
-const days = [...new Set(all.map((t) => t.day))];
-const topicKeys = Object.keys(TOPICS).filter((k) => all.some((t) => t.topics.includes(k)));
-const minutes = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
-const schedule = days.map((d) => {
-  const ts = all.filter((t) => t.day === d);
-  const slots = [...new Set(ts.map((t) => t.time))];
-  return { d, slots: slots.map((s, i) => ({ s, gap: i > 0 && minutes(s) - minutes(slots[i - 1]) >= 45, items: ts.filter((t) => t.time === s) })) };
-});
+const talks = await eventTalks(e);
+const b = eventBase(e);
+const bySlug = Object.fromEntries(talks.map((t) => [slugOf(t.id), t]));
+const extraFile = `content/${e.year}/${e.slug}-overview.json`;
+const extra = fs.existsSync(extraFile) ? JSON.parse(fs.readFileSync(extraFile, 'utf8')) : { quotes: [], agreed: [], disagreed: [], numbers: [] };
+const who = (slug: string) => bySlug[slug]?.data.speakers.split('(')[0].trim() ?? '';
+const face = (slug: string, name?: string) => { const t = bySlug[slug]; if (!t) return ''; const h = headshotsOf(e, t); return (name ? h.find((x) => x.name === name)?.src : h[0]?.src) ?? photoOf(e, t); };
+// featured: every talk, grouped by track; the browser shows one random talk per track on each visit
+const pools = e.tracks.map((tr) => ({ tr, ts: talks.filter((t) => t.data.room === tr.name) })).filter((x) => x.ts.length);
+const tracks = e.tracks.map((tr) => { const ts = talks.filter((t) => t.data.room === tr.name); return { ...tr, n: ts.length, cover: ts[0] }; }).filter((x) => x.n);
+const topics = Object.entries(TOPICS).map(([k, v]) => ({ k, ...v, n: talks.filter((t) => t.data.topics.includes(k)).length })).filter((x) => x.n);
 ---
-<Base title={`${e.name} notes`} description={e.intro} image={lead?.slides}>
+<Base title={`${e.name} notes`} description={`Notes on all ${talks.length} talks from ${e.name}.`} jsonld={[eventSchema(e, Astro.site!)]}>
+  <PhotoWall e={e} talks={talks} />
   <header class="band"><div class="wrap mast">
-    <div class="kick">{e.name} · {e.dates}</div>
-    <h1>What we heard at {e.name.replace(/ \d{4}$/, '')}</h1>
-    <p class="lede">{e.intro}</p>
+    <h1>{e.name}</h1>
+    <p class="lede">{e.dates}, {e.place}. {e.intro}</p>
   </div></header>
-  <nav class="band" aria-label="Sections"><div class="wrap tabs">
-    <a href="#highlights" data-tab="highlights">Highlights</a>
-    <a href="#topics" data-tab="topics">Topics</a>
-    <a href="#schedule" data-tab="schedule">Schedule</a>
-    <a href="#search" data-tab="search">Search</a>
-  </div></nav>
   <main class="band"><div class="wrap">
-    <section id="v-highlights">
-      <p class="intro">Ten talks worth your time if you only read a few.</p>
-      {lead && (
-        <a class="story lead" href={lead.href}>
-          <div class="pic" style={lead.style}></div>
-          <div><div class="where">{dayName(lead.day)} {lead.time} · {lead.room}</div><h3>{lead.title}</h3><div class="by">{lead.speakers}</div><p>{lead.summary}</p></div>
-        </a>
-      )}
-      <div class="grid">
-        {rest.map((t) => (
-          <a class="story" href={t.href}><div class="pic" style={t.style}></div><div class="where">{dayName(t.day)} {t.time} · {t.room}</div><h3>{t.title}</h3><div class="by">{t.speakers}</div><p>{t.summary}</p></a>
+    <nav class="waysin" aria-label="Ways to explore">
+      <a href={b + 'talks/'}><Fragment set:html={lucide('search', 22)} /><strong>Talks</strong><span>Search and filter all {talks.length}</span></a>
+      <a href={b + 'schedule/'}><Fragment set:html={lucide('calendar-clock', 22)} /><strong>Schedule</strong><span>Both days, slot by slot</span></a>
+      <a href={b + 'tracks/'}><Fragment set:html={lucide('columns-3', 22)} /><strong>Tracks</strong><span>{tracks.length} tracks, talk by talk</span></a>
+      <a href={b + 'topics/'}><Fragment set:html={lucide('tags', 22)} /><strong>Topics</strong><span>{topics.length} themes across rooms</span></a>
+      <a href={b + 'map/'}><Fragment set:html={lucide('waypoints', 22)} /><strong>Map</strong><span>How talks connect</span></a>
+    </nav>
+    <section id="featured">
+      <div class="sechead"><h2>One from each room</h2><button type="button" class="linkbtn" data-shuffle="featured">Show others</button></div>
+      <p class="secnote">A different talk from every track each time you visit.</p>
+      <div class="grid g3">
+        {pools.map(({ tr, ts }) => (
+          <div class="pool" data-pool={tr.slug}>{ts.map((t, i) => <div class="pick" hidden={i !== 0}><TalkCard e={e} t={t} /></div>)}</div>
         ))}
       </div>
     </section>
-    <section id="v-topics" hidden>
-      <div class="pills">
-        {topicKeys.map((k, i) => <button type="button" data-topic={k} aria-pressed={i === 0 ? 'true' : 'false'}>{TOPICS[k].name}<span>{all.filter((t) => t.topics.includes(k)).length}</span></button>)}
-      </div>
-      {topicKeys.map((k, i) => (
-        <div data-topic-panel={k} hidden={i !== 0}>
-          <p class="tdesc">{TOPICS[k].blurb}</p>
-          <div class="grid">
-            {all.filter((t) => t.topics.includes(k)).map((t) => (
-              <a class="story" href={t.href}><div class="pic" style={t.style}></div><div class="where">{dayName(t.day)} {t.time} · {t.room}</div><h3>{t.title}</h3><div class="by">{t.speakers}</div><p>{t.summary}</p></a>
-            ))}
-          </div>
-        </div>
-      ))}
-    </section>
-    <section id="v-schedule" hidden>
-      <div class="pills">
-        {schedule.map(({ d }, i) => <button type="button" data-day={d} aria-pressed={i === 0 ? 'true' : 'false'}>{d === 1 ? 'Monday 7 Dec' : 'Tuesday 8 Dec'}</button>)}
-      </div>
-      {schedule.map(({ d, slots }, i) => (
-        <div data-day-panel={d} hidden={i !== 0}>
-          {slots.map(({ s, gap, items }) => (
-            <>
-              {gap && <div class="brk">Break, back at {s}</div>}
-              <div class="slot"><div class="t">{s}</div><div class="rows">
-                {items.map((t) => (
-                  <a class="story row" href={t.href}><div class="pic" style={t.style}></div><div><div class="where">{t.room}</div><h3>{t.title}</h3><div class="by">{t.speakers}</div><p>{t.summary}</p></div></a>
-                ))}
-              </div></div>
-            </>
+
+    {extra.quotes.length > 0 && (
+      <section class="sec" id="quotes">
+        <div class="sechead"><h2>Heard in the room</h2><button type="button" class="linkbtn" data-shuffle="quotes">More quotes</button></div>
+        <p class="secnote">From the live captions, so the wording may differ slightly from what was said.</p>
+        <div class="quotes">
+          {extra.quotes.filter((q: any) => bySlug[q.talk]).map((q: any, i: number) => (
+            <a class="quote" href={talkHref(e, bySlug[q.talk])} hidden={i >= 6}>
+              <blockquote>{q.text}</blockquote>
+              <span class="qsrc">From <em>{bySlug[q.talk].data.title}</em>{bySlug[q.talk].data.links.length === 1 && `, ${who(q.talk)}`}</span>
+            </a>
           ))}
         </div>
-      ))}
+      </section>
+    )}
+
+    {extra.agreed.length > 0 && (
+      <section class="sec">
+        <div class="sechead"><h2>Where speakers agreed</h2></div>
+        <p class="secnote">Conclusions several talks reached on their own.</p>
+        <ol class="agreed">
+          {extra.agreed.map((g: any) => (
+            <li>
+              <p class="claim">{g.claim}</p>
+              <div class="who">{g.talks.filter((s: string) => bySlug[s]).map((s: string) => (
+                <a href={talkHref(e, bySlug[s])} title={bySlug[s].data.title}>{face(s) && <img src={face(s)} alt="" width="28" height="28" loading="lazy" />}{who(s).replace(/ &.*| and .*/, '')}</a>
+              ))}</div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {extra.disagreed.length > 0 && (
+      <section class="sec">
+        <div class="sechead"><h2>Where speakers disagreed</h2></div>
+        <p class="secnote">Positions summarised from the notes. Open each talk for the full context.</p>
+        <div class="disagreed">
+          {extra.disagreed.map((d: any) => (
+            <div class="vs">
+              <div class="vson">{d.on}{d.note && <span class="vsnote">{d.note}</span>}</div>
+              {[d.a, d.b].map((x: any) => (
+                <a class="vsside" href={talkHref(e, bySlug[x.talk])}>
+                  <span class="sidewho">{face(x.talk, x.who) && <img src={face(x.talk, x.who)} alt="" width="40" height="40" loading="lazy" />}<span><strong>{x.who ?? who(x.talk)}</strong><small>{bySlug[x.talk].data.title}</small></span></span>
+                  <p>{x.stance}</p>
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {extra.numbers.length > 0 && (
+      <section class="sec">
+        <div class="sechead"><h2>Numbers from the stage</h2></div>
+        <div class="numbers">
+          {extra.numbers.map((x: any) => (
+            <a href={talkHref(e, bySlug[x.talk])}><strong data-count={x.n}>{x.n}</strong><span>{x.what}</span><small>{who(x.talk)}</small></a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="sec">
+      <div class="sechead"><h2>Tracks</h2><a href={b + 'tracks/'}>See all</a></div>
+      <div class="tiles">
+        {tracks.map((tr) => (
+          <a class="tile" href={`${b}tracks/${tr.slug}/`}>
+            <div class="pic">{tr.cover?.data.slides && <img src={slideSrc(tr.cover.data.slides)} srcset={slideSet(tr.cover.data.slides)} sizes="(max-width: 600px) 100vw, 25vw" alt="" width="1280" height="720" loading="lazy" decoding="async" />}</div>
+            <h3>{tr.name} <span class="n">{tr.n}</span></h3><p>{tr.blurb}</p>
+          </a>
+        ))}
+      </div>
     </section>
-    <section id="v-search" hidden>
-      <div class="search"><input id="q" type="search" placeholder="Search talks, speakers, companies, tools" aria-label="Search talks" data-index={`${base}search.json`} /></div>
-      <p class="count" id="count">Type to search all {all.length} talks.</p>
-      <div class="grid" id="results"></div>
+    <section class="sec">
+      <div class="sechead"><h2>Topics</h2><a href={b + 'topics/'}>See all</a></div>
+      <div class="topics">
+        {topics.map((tp) => <a class="topic" href={`${b}topics/${tp.k}/`}><h3>{tp.name} <span class="n">{tp.n}</span></h3><p>{tp.blurb}</p></a>)}
+      </div>
     </section>
   </div></main>
 </Base>
 <script>
-  const views = ['highlights', 'topics', 'schedule', 'search'];
-  function show(name: string) {
-    if (!views.includes(name)) name = 'highlights';
-    for (const v of views) (document.getElementById('v-' + v) as HTMLElement).hidden = v !== name;
-    document.querySelectorAll<HTMLElement>('[data-tab]').forEach((a) => a.setAttribute('aria-current', a.dataset.tab === name ? 'page' : 'false'));
-    if (name === 'search') loadIndex();
+  function shuffleOverview() {
+    const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+    const featured = () => document.querySelectorAll<HTMLElement>('[data-pool]').forEach((pool) => {
+      const items = [...pool.querySelectorAll<HTMLElement>('.pick')];
+      const cur = items.findIndex((x) => !x.hidden);
+      let k = Math.floor(Math.random() * items.length);
+      if (items.length > 1 && k === cur) k = (k + 1) % items.length;
+      items.forEach((x, i) => (x.hidden = i !== k));
+    });
+    const quotes = () => {
+      const all = [...document.querySelectorAll<HTMLElement>('#quotes .quote')];
+      const shown = new Set(all.filter((x) => !x.hidden));
+      const pool = all.filter((x) => !shown.has(x)).sort(() => Math.random() - 0.5);
+      const next = (pool.length >= 6 ? pool : all.sort(() => Math.random() - 0.5)).slice(0, 6);
+      all.forEach((x) => (x.hidden = !next.includes(x)));
+    };
+    featured(); quotes();
+    document.querySelector('[data-shuffle="featured"]')?.addEventListener('click', featured);
+    document.querySelector('[data-shuffle="quotes"]')?.addEventListener('click', quotes);
   }
-  addEventListener('hashchange', () => show(location.hash.slice(1)));
-  show(location.hash.slice(1));
+  document.addEventListener('astro:page-load', shuffleOverview);
 
-  function pick(attr: string, panelAttr: string) {
-    document.querySelectorAll<HTMLButtonElement>(`[${attr}]`).forEach((b) => b.addEventListener('click', () => {
-      const key = b.getAttribute(attr);
-      document.querySelectorAll(`[${attr}]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      document.querySelectorAll<HTMLElement>(`[${panelAttr}]`).forEach((p) => (p.hidden = p.getAttribute(panelAttr) !== key));
-    }));
+  // count the stage numbers up once, when they scroll into view
+  function countUp() {
+    const els = [...document.querySelectorAll<HTMLElement>('[data-count]')];
+    if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const render = (final: string, t: number) => final.replace(/\d[\d,]*(\.\d+)?/g, (m) => {
+      const n = parseFloat(m.replace(/,/g, '')); const v = n * t;
+      const dec = (m.split('.')[1] || '').length;
+      const out = dec ? v.toFixed(dec) : String(Math.round(v));
+      return m.includes(',') ? Number(out).toLocaleString('en-AU') : out;
+    });
+    const run = (el: HTMLElement) => {
+      const final = el.dataset.count!, t0 = performance.now(), dur = 1400;
+      const step = (now: number) => {
+        const p = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = p < 1 ? render(final, ease) : final;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { io.unobserve(en.target); run(en.target as HTMLElement); }
+    }), { threshold: 0.6 });
+    els.forEach((el) => { el.textContent = render(el.dataset.count!, 0); io.observe(el); });
   }
-  pick('data-topic', 'data-topic-panel');
-  pick('data-day', 'data-day-panel');
-
-  type Item = { href: string; title: string; speakers: string; where: string; summary: string; style: string; text: string; head: string };
-  let index: Item[] | null = null;
-  const q = document.getElementById('q') as HTMLInputElement;
-  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-  async function loadIndex() {
-    if (index) return;
-    const r = await fetch(q.dataset.index!);
-    index = (await r.json()) as Item[];
-    run();
-  }
-  function run() {
-    const term = q.value.trim().toLowerCase();
-    const out = document.getElementById('results')!, count = document.getElementById('count')!;
-    if (!term || !index) { out.innerHTML = ''; return; }
-    const words = term.split(/\s+/);
-    const hits = index
-      .map((t) => { let s = 0; for (const w of words) { if (!t.text.includes(w)) return null; s += t.head.includes(w) ? 5 : 1; } return { t, s }; })
-      .filter((x): x is { t: Item; s: number } => !!x).sort((a, b) => b.s - a.s).map((x) => x.t);
-    count.textContent = `${hits.length} talk${hits.length === 1 ? '' : 's'} found`;
-    out.innerHTML = hits.map((t) => `<a class="story" href="${esc(t.href)}"><div class="pic" style="${esc(t.style)}"></div><div class="where">${esc(t.where)}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.speakers)}</div><p>${esc(t.summary)}</p></a>`).join('') || '<p class="empty">Nothing found. Try a shorter word.</p>';
-  }
-  q.addEventListener('input', () => (index ? run() : loadIndex()));
+  document.addEventListener('astro:page-load', countUp);
 </script>

@@ -10,7 +10,7 @@ summary: "On a 13-month state government greenfield project with zero hand-writt
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/lee-simpson/"
-slides: "/2026/sydney/slides/day1-1710-deloitte-test-strategy-assumes.jpg"
+slides: "/2026/sydney/slides/deloitte-test-strategy-assumes-humans/"
 slideCount: 4
 partlyFromCaptions: true
 links: [{"name": "Lee Simpson", "linkedin": "https://www.linkedin.com/in/lee-simpson/"}, {"name": "Ethan McDonnell", "linkedin": "https://www.linkedin.com/in/-ethan-mcdonnell-"}]

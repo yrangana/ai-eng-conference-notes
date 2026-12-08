@@ -10,7 +10,7 @@ summary: "Clinicians keep making the same edits to AI-written notes, and what th
 topics: ["evals"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/vlad-gavrilov/"
-slides: "/2026/sydney/slides/day2-1240-vlad-gavrilov-clinician-edits-.jpg"
+slides: "/2026/sydney/slides/vlad-gavrilov-clinician-edits-as-memory/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Vlad Gavrilov", "linkedin": "https://www.linkedin.com/in/vladislav-gavrilov-7aa9aab5/"}]

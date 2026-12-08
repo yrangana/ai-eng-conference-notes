@@ -10,7 +10,7 @@ summary: "Long markdown rule files get followed \"100% of the time, that works 6
 topics: ["code"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/dave-currie/"
-slides: "/2026/sydney/slides/day1-1610-dave-currie-ai-janitor.jpg"
+slides: "/2026/sydney/slides/dave-currie-ai-janitor/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Dave Currie", "linkedin": "https://www.linkedin.com/in/david-currie-52398617/"}]

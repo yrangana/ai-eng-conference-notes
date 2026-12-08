@@ -1,0 +1,282 @@
+{
+ "quotes": [
+  {
+   "talk": "sharat-madanapalli-rag-for-audits",
+   "text": "RAG is neither dead nor alive. It's Schrödinger's cat."
+  },
+  {
+   "talk": "harlan-wilton-should-you-build-software-factory",
+   "text": "You are a software factory. You're just single-threaded."
+  },
+  {
+   "talk": "andrew-murphy-five-stages-losing-our-craft",
+   "text": "You cannot use logic to get somebody out of a position that they didn't use logic to get into."
+  },
+  {
+   "talk": "lookahead-ai-year-work-hire-grow",
+   "text": "We've made code cheap to write, not cheap to check."
+  },
+  {
+   "talk": "nadia-makarevich-make-hallucinations-impossible",
+   "text": "The AI never touches the numbers."
+  },
+  {
+   "talk": "sean-spires-ship-ai-agents-faster",
+   "text": "Every company building AI agents is accidentally becoming an identity company."
+  },
+  {
+   "talk": "stephen-sennett-regulated-doesnt-mean-on-rails",
+   "text": "I am yet to see a compliance framework that says everybody must use VS Code."
+  },
+  {
+   "talk": "inga-pflaumer-management-is-dead",
+   "text": "If you are the smartest person in the room, you messed up."
+  },
+  {
+   "talk": "karla-burnett-deliberate-holes-only",
+   "text": "You can't defend something you can't attack."
+  },
+  {
+   "talk": "jeffrey-aven-query-before-mutation",
+   "text": "The model proposes. It never holds the key."
+  },
+  {
+   "talk": "igor-costa-dark-software-factory",
+   "text": "Not when we trust the agent, when we trust its no."
+  },
+  {
+   "talk": "general-inference-own-your-intelligence",
+   "text": "You can't innovate on what you can't change."
+  },
+  {
+   "talk": "ryan-ahern-exa-optimising-search-for-agents",
+   "text": "Don't make the model do trigonometry."
+  },
+  {
+   "talk": "drew-breunig-prompts-rot-keep-the-source",
+   "text": "Never write a source file from model knowledge."
+  },
+  {
+   "talk": "dean-soste-tools-before-autonomy",
+   "text": "Start with evidence, then tools, then the agent; automate only what proves useful."
+  },
+  {
+   "talk": "deloitte-test-strategy-assumes-humans",
+   "text": "Before you trust the next green build, ask the customer whether the right pizza arrived."
+  },
+  {
+   "talk": "ez-herrmann-ai-for-students",
+   "text": "Put the checks in the code, and put the judgment with the teacher."
+  },
+  {
+   "talk": "fawaz-ahmad-token-usage-new-lines-of-code",
+   "text": "Wall time tells you how long the agent ran. Attentive time tells you how much of a human it cost."
+  },
+  {
+   "talk": "khali-kalpa-young-extracting-tacit-knowledge",
+   "text": "Facts can go into memory. Taste and judgement have to be developed with people."
+  },
+  {
+   "talk": "lorikeet-eval-flywheel-high-stakes-agents",
+   "text": "Evals point you in the right direction, but they don't bring you certainty."
+  },
+  {
+   "talk": "yulia-kuchina-change-llm-system-without-guessing",
+   "text": "A beautiful eval framework on top of 20 documents is still 20 documents."
+  },
+  {
+   "talk": "james-peter-agents-went-rogue-at-2",
+   "text": "The agent behaved correctly, but the tool lied to it."
+  },
+  {
+   "talk": "rahul-trikha-flight-recorder",
+   "text": "If you don't store it, you can't use it."
+  },
+  {
+   "talk": "sudharsanam-narasimhan-model-wasnt-the-moat",
+   "text": "Scores showed what changed. Traces showed what to fix."
+  },
+  {
+   "talk": "anannya-roy-chowdhury-agents-broke-apis-mcp",
+   "text": "The cheapest failure is the one you prevent."
+  },
+  {
+   "talk": "adesh-gairola-autonomous-protection",
+   "text": "One tenant's near-miss protects every tenant."
+  },
+  {
+   "talk": "aj-fisher-verification-long-running-agentic-loops",
+   "text": "More retries don't settle decision authority."
+  },
+  {
+   "talk": "asha-soman-provenance-governed-memory",
+   "text": "The right architecture depends on the cost of getting memory wrong."
+  },
+  {
+   "talk": "vighnesh-deshpande-where-should-the-dice-roll",
+   "text": "Turning up the sampling doesn't make the ideas different."
+  },
+  {
+   "talk": "matt-taylor-lessons-from-amazons-ai-journey",
+   "text": "Start with the data. Invest in your people. Then redesign the work."
+  },
+  {
+   "talk": "sherif-mansour-contradictions-ai-products-teams",
+   "text": "Everything we build for humans, we build for agents."
+  },
+  {
+   "talk": "leadership-fireside-chat",
+   "text": "Are we paying for time or outcomes?"
+  },
+  {
+   "talk": "daniel-apps-sovereign-ai-across-the-stack",
+   "text": "Who actually controls the infrastructure I'm building on?"
+  },
+  {
+   "talk": "jon-shen-red-teaming-ai-agents",
+   "text": "Prompts are not foolproof."
+  }
+ ],
+ "agreed": [
+  {
+   "claim": "Keep your traces. They're the record of what you actually wanted.",
+   "talks": [
+    "drew-breunig-prompts-rot-keep-the-source",
+    "dean-soste-tools-before-autonomy",
+    "rahul-trikha-flight-recorder",
+    "raffi-krikorian-state-of-open-source-ai"
+   ]
+  },
+  {
+   "claim": "Let code decide and compute. Let the model draft and explain.",
+   "talks": [
+    "nadia-makarevich-make-hallucinations-impossible",
+    "quantium-prompt-rules-to-structural-guarantees",
+    "sharat-madanapalli-rag-for-audits",
+    "kevin-nguyen-llms-credit-decisioning",
+    "vighnesh-deshpande-where-should-the-dice-roll",
+    "gareth-williams-ontologies"
+   ]
+  },
+  {
+   "claim": "Most requests don't need the biggest model.",
+   "talks": [
+    "tanya-dixit-elephant-and-goldfish-token-costs",
+    "ben-yi-learning-to-route",
+    "felipe-ryan-applied-decision-models",
+    "charli-posner-classifiers-are-dead",
+    "mike-chambers-the-harness-is-the-agent"
+   ]
+  },
+  {
+   "claim": "Agent safety lives outside the prompt.",
+   "talks": [
+    "hamish-songsmith-right-sizing-ai-architectures",
+    "leigh-whiting-rest-to-agentic-trusted-apis",
+    "sean-spires-ship-ai-agents-faster",
+    "daizen-ikehara-fine-grained-authorization-agents",
+    "adesh-gairola-autonomous-protection",
+    "jeffrey-aven-query-before-mutation"
+   ]
+  },
+  {
+   "claim": "Check the judge before you trust it.",
+   "talks": [
+    "lorikeet-eval-flywheel-high-stakes-agents",
+    "yasith-fernando-define-good-together-evals",
+    "yulia-kuchina-change-llm-system-without-guessing",
+    "simon-harloff-building-security-agent"
+   ]
+  },
+  {
+   "claim": "Hosting in Australia isn't the same as sovereignty.",
+   "talks": [
+    "leo-borges-sovereignty-is-an-inference-problem",
+    "daniel-apps-sovereign-ai-across-the-stack",
+    "manik-surtani-who-keeps-it-open",
+    "general-inference-own-your-intelligence"
+   ]
+  },
+  {
+   "claim": "Agent-written code needs gates it can't talk its way past.",
+   "talks": [
+    "dave-currie-ai-janitor",
+    "deloitte-test-strategy-assumes-humans",
+    "aj-fisher-verification-long-running-agentic-loops",
+    "mark-johnson-software-factories-v-model",
+    "heidi-trust-is-engineered",
+    "zac-law-100-million-code-reviews"
+   ]
+  }
+ ],
+ "disagreed": [
+  {
+   "on": "Tokens",
+   "note": "Different settings: paid cloud APIs vs hardware you own.",
+   "a": {
+    "talk": "tanya-dixit-elephant-and-goldfish-token-costs",
+    "stance": "Tokens are the bill. Cut the inner search-and-read loop, and only ship a cut that holds up on a frozen test set."
+   },
+   "b": {
+    "talk": "mark-pesce-office-brain-night-shift",
+    "stance": "On hardware you already own there's no meter, so the question changes from \"how do I minimise tokens?\" to \"what would I run for 8 hours overnight?\""
+   }
+  },
+  {
+   "on": "Junior engineers",
+   "note": "Two panellists in the Day 1 Leadership fireside chat.",
+   "a": {
+    "talk": "leadership-fireside-chat",
+    "who": "Sudharsanam Narasimhan",
+    "stance": "Give juniors complex projects rather than small milestones. They'll build judgement sooner."
+   },
+   "b": {
+    "talk": "leadership-fireside-chat",
+    "who": "Hamish Songsmith",
+    "stance": "\"Software engineering as it currently looks is going to be dead in two to three years.\""
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "n": "800,000",
+   "what": "tool calls behind Canva's agent evals",
+   "talk": "dean-soste-tools-before-autonomy"
+  },
+  {
+   "n": "100 million",
+   "what": "code reviews in CodeRabbit's field report",
+   "talk": "zac-law-100-million-code-reviews"
+  },
+  {
+   "n": "100K+",
+   "what": "concurrent agents, and the failures were never the prompt",
+   "talk": "harry-nguyen-100k-concurrent-agents"
+  },
+  {
+   "n": "209",
+   "what": "ports in six days, in a language the model barely knew",
+   "talk": "burin-choomnuan-209-ports-six-days"
+  },
+  {
+   "n": "400×",
+   "what": "faster: a small learned router vs one big LLM prompt",
+   "talk": "ben-yi-learning-to-route"
+  },
+  {
+   "n": "32%",
+   "what": "of weekly PRs auto-approved at Heidi",
+   "talk": "heidi-trust-is-engineered"
+  },
+  {
+   "n": "2 of 39",
+   "what": "cost-cutting ideas survived testing",
+   "talk": "tanya-dixit-elephant-and-goldfish-token-costs"
+  },
+  {
+   "n": "US$3k",
+   "what": "laptop running late-2025 frontier-class models",
+   "talk": "mark-pesce-office-brain-night-shift"
+  }
+ ]
+}

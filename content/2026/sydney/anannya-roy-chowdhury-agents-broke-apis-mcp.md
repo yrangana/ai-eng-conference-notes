@@ -10,10 +10,10 @@ summary: "Agents fail differently from humans on APIs: a timeout, an expired tok
 topics: ["safety", "structure"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/anannya-roy-chowdhury/"
-slides: "/2026/sydney/slides/day1-1310-anannya-roy-chowdhury-agents-b.jpg"
+slides: "/2026/sydney/slides/anannya-roy-chowdhury-agents-broke-apis-mcp/"
 slideCount: 4
 partlyFromCaptions: false
-links: [{"name": "Anannya Roy Chowdhury", "linkedin": "https://www.linkedin.com/in/royanannya/"}, {"name": "*The start of the transcript is the tail of the previous talk, Jack Bear's \"Your website is a terrible API\"", "linkedin": ""}]
+links: [{"name": "Anannya Roy Chowdhury", "linkedin": "https://www.linkedin.com/in/royanannya/"}]
 ---
 ## Summary
 Agents fail differently from humans on APIs: a timeout, an expired token or a schema change doesn't just break a call, it triggers retries that bloat context and multiply cost. MCP helps by standardising the connection, but the real fix is a **"fail fast, fail free"** layer in the host that catches failures with cheap deterministic checks *before* the LLM is asked again. Her closing line: "assume everything will fail... design so it doesn't matter."

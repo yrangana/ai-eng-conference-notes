@@ -10,7 +10,7 @@ summary: "Agents use one page per site, have a token budget for it, and go to a 
 topics: ["safety", "structure"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/jack-bear/"
-slides: "/2026/sydney/slides/day1-1250-jack-bear-website-terrible-api.jpg"
+slides: "/2026/sydney/slides/jack-bear-website-terrible-api/"
 slideCount: 2
 partlyFromCaptions: false
 links: [{"name": "Jack Bear", "linkedin": "https://www.linkedin.com/in/jack-bear-726578226/"}]

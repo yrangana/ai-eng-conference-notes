@@ -10,7 +10,7 @@ summary: "Models are now good enough; what stalls agents between pilot and produ
 topics: ["safety"]
 highlight: false
 officialPage: "https://webdirections.org/ai-engineer/speakers/sean-spires/"
-slides: "/2026/sydney/slides/day1-1610-sean-spires-ship-ai-agents-fas.jpg"
+slides: "/2026/sydney/slides/sean-spires-ship-ai-agents-faster/"
 slideCount: 3
 partlyFromCaptions: true
 links: [{"name": "Sean Spires", "linkedin": ""}]
