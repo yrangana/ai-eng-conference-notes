@@ -1,0 +1,137 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { EVENTS, TOPICS, eventTalks, slugOf, dayName, slideStyle } from '../../../data/site';
+
+export async function getStaticPaths() {
+  return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } }));
+}
+const { e } = Astro.props;
+const talks = await eventTalks(e.year, e.slug);
+const base = `/${e.year}/${e.slug}/`;
+const card = (t: (typeof talks)[number]) => ({
+  href: base + slugOf(t.id) + '/', style: slideStyle(t.data.slides, t.data.slideCount), ...t.data,
+});
+const all = talks.map(card);
+const highlights = all.filter((t) => t.highlight).sort((a, b) => Number(b.title.includes('Audits')) - Number(a.title.includes('Audits')));
+const [lead, ...rest] = highlights;
+const days = [...new Set(all.map((t) => t.day))];
+const topicKeys = Object.keys(TOPICS).filter((k) => all.some((t) => t.topics.includes(k)));
+const minutes = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const schedule = days.map((d) => {
+  const ts = all.filter((t) => t.day === d);
+  const slots = [...new Set(ts.map((t) => t.time))];
+  return { d, slots: slots.map((s, i) => ({ s, gap: i > 0 && minutes(s) - minutes(slots[i - 1]) >= 45, items: ts.filter((t) => t.time === s) })) };
+});
+---
+<Base title={`${e.name} notes`} description={e.intro} image={lead?.slides}>
+  <header class="band"><div class="wrap mast">
+    <div class="kick">{e.name} · {e.dates}</div>
+    <h1>What we heard at {e.name.replace(/ \d{4}$/, '')}</h1>
+    <p class="lede">{e.intro}</p>
+  </div></header>
+  <nav class="band" aria-label="Sections"><div class="wrap tabs">
+    <a href="#highlights" data-tab="highlights">Highlights</a>
+    <a href="#topics" data-tab="topics">Topics</a>
+    <a href="#schedule" data-tab="schedule">Schedule</a>
+    <a href="#search" data-tab="search">Search</a>
+  </div></nav>
+  <main class="band"><div class="wrap">
+    <section id="v-highlights">
+      <p class="intro">Ten talks worth your time if you only read a few.</p>
+      {lead && (
+        <a class="story lead" href={lead.href}>
+          <div class="pic" style={lead.style}></div>
+          <div><div class="where">{dayName(lead.day)} {lead.time} · {lead.room}</div><h3>{lead.title}</h3><div class="by">{lead.speakers}</div><p>{lead.summary}</p></div>
+        </a>
+      )}
+      <div class="grid">
+        {rest.map((t) => (
+          <a class="story" href={t.href}><div class="pic" style={t.style}></div><div class="where">{dayName(t.day)} {t.time} · {t.room}</div><h3>{t.title}</h3><div class="by">{t.speakers}</div><p>{t.summary}</p></a>
+        ))}
+      </div>
+    </section>
+    <section id="v-topics" hidden>
+      <div class="pills">
+        {topicKeys.map((k, i) => <button type="button" data-topic={k} aria-pressed={i === 0 ? 'true' : 'false'}>{TOPICS[k].name}<span>{all.filter((t) => t.topics.includes(k)).length}</span></button>)}
+      </div>
+      {topicKeys.map((k, i) => (
+        <div data-topic-panel={k} hidden={i !== 0}>
+          <p class="tdesc">{TOPICS[k].blurb}</p>
+          <div class="grid">
+            {all.filter((t) => t.topics.includes(k)).map((t) => (
+              <a class="story" href={t.href}><div class="pic" style={t.style}></div><div class="where">{dayName(t.day)} {t.time} · {t.room}</div><h3>{t.title}</h3><div class="by">{t.speakers}</div><p>{t.summary}</p></a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+    <section id="v-schedule" hidden>
+      <div class="pills">
+        {schedule.map(({ d }, i) => <button type="button" data-day={d} aria-pressed={i === 0 ? 'true' : 'false'}>{d === 1 ? 'Monday 7 Dec' : 'Tuesday 8 Dec'}</button>)}
+      </div>
+      {schedule.map(({ d, slots }, i) => (
+        <div data-day-panel={d} hidden={i !== 0}>
+          {slots.map(({ s, gap, items }) => (
+            <>
+              {gap && <div class="brk">Break, back at {s}</div>}
+              <div class="slot"><div class="t">{s}</div><div class="rows">
+                {items.map((t) => (
+                  <a class="story row" href={t.href}><div class="pic" style={t.style}></div><div><div class="where">{t.room}</div><h3>{t.title}</h3><div class="by">{t.speakers}</div><p>{t.summary}</p></div></a>
+                ))}
+              </div></div>
+            </>
+          ))}
+        </div>
+      ))}
+    </section>
+    <section id="v-search" hidden>
+      <div class="search"><input id="q" type="search" placeholder="Search talks, speakers, companies, tools" aria-label="Search talks" data-index={`${base}search.json`} /></div>
+      <p class="count" id="count">Type to search all {all.length} talks.</p>
+      <div class="grid" id="results"></div>
+    </section>
+  </div></main>
+</Base>
+<script>
+  const views = ['highlights', 'topics', 'schedule', 'search'];
+  function show(name: string) {
+    if (!views.includes(name)) name = 'highlights';
+    for (const v of views) (document.getElementById('v-' + v) as HTMLElement).hidden = v !== name;
+    document.querySelectorAll<HTMLElement>('[data-tab]').forEach((a) => a.setAttribute('aria-current', a.dataset.tab === name ? 'page' : 'false'));
+    if (name === 'search') loadIndex();
+  }
+  addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+
+  function pick(attr: string, panelAttr: string) {
+    document.querySelectorAll<HTMLButtonElement>(`[${attr}]`).forEach((b) => b.addEventListener('click', () => {
+      const key = b.getAttribute(attr);
+      document.querySelectorAll(`[${attr}]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>(`[${panelAttr}]`).forEach((p) => (p.hidden = p.getAttribute(panelAttr) !== key));
+    }));
+  }
+  pick('data-topic', 'data-topic-panel');
+  pick('data-day', 'data-day-panel');
+
+  type Item = { href: string; title: string; speakers: string; where: string; summary: string; style: string; text: string; head: string };
+  let index: Item[] | null = null;
+  const q = document.getElementById('q') as HTMLInputElement;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  async function loadIndex() {
+    if (index) return;
+    const r = await fetch(q.dataset.index!);
+    index = (await r.json()) as Item[];
+    run();
+  }
+  function run() {
+    const term = q.value.trim().toLowerCase();
+    const out = document.getElementById('results')!, count = document.getElementById('count')!;
+    if (!term || !index) { out.innerHTML = ''; return; }
+    const words = term.split(/\s+/);
+    const hits = index
+      .map((t) => { let s = 0; for (const w of words) { if (!t.text.includes(w)) return null; s += t.head.includes(w) ? 5 : 1; } return { t, s }; })
+      .filter((x): x is { t: Item; s: number } => !!x).sort((a, b) => b.s - a.s).map((x) => x.t);
+    count.textContent = `${hits.length} talk${hits.length === 1 ? '' : 's'} found`;
+    out.innerHTML = hits.map((t) => `<a class="story" href="${esc(t.href)}"><div class="pic" style="${esc(t.style)}"></div><div class="where">${esc(t.where)}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.speakers)}</div><p>${esc(t.summary)}</p></a>`).join('') || '<p class="empty">Nothing found. Try a shorter word.</p>';
+  }
+  q.addEventListener('input', () => (index ? run() : loadIndex()));
+</script>

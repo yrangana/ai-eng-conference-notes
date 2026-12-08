@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { EVENTS, eventTalks, slideStyle } from '../data/site';
+const cards = await Promise.all(EVENTS.map(async (e) => {
+  const talks = await eventTalks(e.year, e.slug);
+  const cover = talks.find((t) => t.data.highlight && t.data.slides) ?? talks.find((t) => t.data.slides);
+  return { e, cover };
+}));
+---
+<Base title="Conference notes" description="Unofficial notes from AI engineering conferences: a summary of every talk, slides from the room and links to the speakers.">
+  <header class="band"><div class="wrap mast">
+    <div class="kick">Unofficial, open and correctable</div>
+    <h1>Conference notes</h1>
+    <p class="lede">Notes from AI engineering conferences, written up talk by talk. Each talk has a short summary, the main points, slides from the room and links to the speakers.</p>
+  </div></header>
+  <main class="band"><div class="wrap events">
+    {cards.map(({ e, cover }) => (
+      <a class="event" href={`/${e.year}/${e.slug}/`}>
+        <div class="pic" style={cover ? slideStyle(cover.data.slides, cover.data.slideCount) : ''}></div>
+        <div>
+          <div class="where">{e.dates} · {e.place}</div>
+          <h2>{e.name}</h2>
+          <p class="by">{e.talks} talks · {e.rooms} rooms</p>
+          <p class="lede" style="font-size:18px">{e.intro}</p>
+        </div>
+      </a>
+    ))}
+  </div></main>
+</Base>

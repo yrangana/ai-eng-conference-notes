@@ -1,0 +1,14 @@
+[
+  {
+    "year": "2026",
+    "slug": "sydney",
+    "name": "AI Engineer Sydney 2026",
+    "dates": "7 and 8 December 2026",
+    "place": "Sydney, Australia",
+    "talks": 90,
+    "rooms": 5,
+    "intro": "Notes from all 90 talks across two days and five rooms. Each one has a short summary, the main points, slides from the room and links to the speakers.",
+    "official": "https://webdirections.org/ai-engineer/",
+    "recordings": "https://conffab.com/"
+  }
+]

@@ -1,0 +1,24 @@
+name: Correction
+description: Something in the notes is wrong or misleading
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: talk
+    attributes:
+      label: Talk
+      description: Title or link of the talk page
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong
+      description: Quote the part that's wrong
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should say
+      description: And where that comes from, if you know (recording timestamp, slide, the speaker)

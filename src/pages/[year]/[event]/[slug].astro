@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { EVENTS, REPO, eventTalks, slugOf, dayName, slideStyle } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const e of EVENTS) {
+    const talks = await eventTalks(e.year, e.slug);
+    talks.forEach((t, i) => paths.push({
+      params: { year: e.year, event: e.slug, slug: slugOf(t.id) },
+      props: { t, e, prev: talks[i - 1] ?? null, next: talks[i + 1] ?? null },
+    }));
+  }
+  return paths;
+}
+const { t, e, prev, next } = Astro.props;
+const d = t.data;
+const { Content } = await render(t);
+const base = `/${e.year}/${e.slug}/`;
+const issue = `${REPO}/issues/new?template=correction.yml&title=${encodeURIComponent('Correction: ' + d.title)}`;
+const n = d.slideCount;
+---
+<Base title={`${d.title} · ${e.name}`} description={d.summary} image={d.slides || undefined}>
+  <main class="band"><article class="talk">
+    <a class="back" href={base}>← All {e.name} talks</a>
+    {n > 0 && (
+      <>
+        <div class="slides" id="sl">{Array.from({ length: n }, (_, i) => <div class="sld" role="img" aria-label={`Slide ${i + 1} from the talk`} style={slideStyle(d.slides, n, i)}></div>)}</div>
+        <div class="scap"><span id="sn">Slide 1 of {n}</span>{n > 1 && <span><button type="button" data-sl="-1" aria-label="Previous slide">‹</button> <button type="button" data-sl="1" aria-label="Next slide">›</button></span>}</div>
+      </>
+    )}
+    <div class="where">{dayName(d.day)} {d.time} · {d.room}</div>
+    <h1>{d.title}</h1>
+    <div class="by">{d.speakers}</div>
+    {d.officialPage && <p class="src"><a href={d.officialPage}>Official talk page on webdirections.org ↗</a></p>}
+    <div class="body"><Content /></div>
+    <div class="body"><h2>The speaker{d.links.length > 1 ? 's' : ''}</h2></div>
+    <div class="conn">
+      {d.links.map((p) => p.linkedin ? <a href={p.linkedin}>{p.name} on LinkedIn</a> : <span>{p.name}</span>)}
+    </div>
+    {d.partlyFromCaptions && <p class="note">The recording of this talk was cut short, so part of these notes comes from the live captions.</p>}
+    <p class="note">Something wrong here? <a href={issue}>Suggest a correction</a>.</p>
+    <nav class="pn" aria-label="More talks">
+      {prev ? <a href={base + slugOf(prev.id) + '/'}><small>← Previous</small><strong>{prev.data.title}</strong></a> : <span></span>}
+      {next ? <a class="n" href={base + slugOf(next.id) + '/'}><small>Next →</small><strong>{next.data.title}</strong></a> : <span></span>}
+    </nav>
+  </article></main>
+</Base>
+<script>
+  const sl = document.getElementById('sl');
+  if (sl) {
+    const n = sl.children.length, sn = document.getElementById('sn')!;
+    sl.addEventListener('scroll', () => { sn.textContent = `Slide ${Math.round(sl.scrollLeft / sl.clientWidth) + 1} of ${n}`; }, { passive: true });
+    document.querySelectorAll<HTMLButtonElement>('[data-sl]').forEach((b) => b.addEventListener('click', () => sl.scrollBy({ left: sl.clientWidth * Number(b.dataset.sl) })));
+  }
+</script>

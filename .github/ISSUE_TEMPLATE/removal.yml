@@ -1,0 +1,28 @@
+name: Removal request
+description: Remove notes, slides or links about a talk or person
+title: "Removal: "
+labels: ["removal"]
+body:
+  - type: markdown
+    attributes:
+      value: "Removals are done first and discussed later. You don't need to give a reason."
+  - type: input
+    id: talk
+    attributes:
+      label: Talk or person
+      description: Title or link of the talk page, or the person's name
+    validations:
+      required: true
+  - type: checkboxes
+    id: what
+    attributes:
+      label: What should be removed
+      options:
+        - label: The whole talk page
+        - label: The slide images
+        - label: A speaker link
+        - label: A specific part of the notes (say which below)
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
