@@ -9,7 +9,7 @@ const cards = await Promise.all(EVENTS.map(async (e) => ({ e, talks: await event
   <header class="band"><div class="wrap mast">
     <h1>Conference notes</h1>
     <p class="lede">Unofficial notes from AI engineering conferences, talk by talk.</p>
-    {only && <p class="autogo" id="autogo" data-to={only} aria-live="polite">Opening {EVENTS[0].name} in <span id="ag-n">4</span> seconds. <button type="button" class="linkbtn" id="ag-stay">Stay here</button></p>}
+    {only && <p class="autogo" id="autogo" data-to={only} aria-live="polite">Opening {EVENTS[0].name} in <span id="ag-n">4</span> <span id="ag-unit">seconds</span>. <button type="button" class="linkbtn" id="ag-stay">Stay here</button></p>}
   </div></header>
   <main class="home">
     {cards.map(({ e, talks }) => (
@@ -17,7 +17,15 @@ const cards = await Promise.all(EVENTS.map(async (e) => ({ e, talks: await event
         <a class="eventhead band" href={eventBase(e)}><div class="wrap">
           <h2>{e.name}</h2><p>{e.dates}, {e.place}. {talks.length} talks.</p><span class="btn">Read the notes</span>
         </div></a>
-        <PhotoWall e={e} talks={talks} max={24} />
+        <PhotoWall e={e} talks={talks} />
+        <nav class="band evlinks" aria-label={`Inside ${e.name}`}><div class="wrap">
+          <a href={eventBase(e) + 'summary/'}>Summary</a>
+          <a href={eventBase(e) + 'talks/'}>All {talks.length} talks</a>
+          <a href={eventBase(e) + 'schedule/'}>Schedule</a>
+          <a href={eventBase(e) + 'speakers/'}>Speakers</a>
+          <a href={eventBase(e) + 'story/'}>The 3-minute version</a>
+          <a href={eventBase(e) + 'replay/'}>Replay the day</a>
+        </div></nav>
       </section>
     ))}
   </main>
@@ -25,6 +33,7 @@ const cards = await Promise.all(EVENTS.map(async (e) => ({ e, talks: await event
 <script>
   import { navigate } from 'astro:transitions/client';
   let timer: number | undefined;
+  let ac: AbortController | undefined;
   document.addEventListener('astro:page-load', () => {
     clearInterval(timer);
     const box = document.getElementById('autogo');
@@ -33,10 +42,20 @@ const cards = await Promise.all(EVENTS.map(async (e) => ({ e, talks: await event
     const num = document.getElementById('ag-n')!;
     timer = window.setInterval(() => {
       n -= 1; num.textContent = String(n);
+      document.getElementById('ag-unit')!.textContent = n === 1 ? 'second' : 'seconds';
       if (n <= 0) { clearInterval(timer); navigate(box.dataset.to!); }
     }, 1000);
     const stay = () => { clearInterval(timer); sessionStorage.setItem('stayOnHome', '1'); box.remove(); };
     document.getElementById('ag-stay')!.addEventListener('click', stay);
+    // anyone who starts using the page (scrolls, clicks, types, taps) stays on it
+    ac?.abort(); ac = new AbortController();
+    // this only pauses the current visit; "Stay here" is what's remembered
+    const pause = (ev: Event) => {
+      if (ev instanceof KeyboardEvent && (ev.metaKey || ev.ctrlKey || ev.altKey || ev.key === 'Shift')) return;
+      if ((ev.target as Element | null)?.closest?.('#ag-stay')) return;
+      clearInterval(timer); box.remove(); ac?.abort();
+    };
+    for (const ev of ['wheel', 'pointerdown', 'keydown', 'touchstart']) window.addEventListener(ev, pause, { passive: true, signal: ac.signal });
   });
-  document.addEventListener('astro:before-swap', () => clearInterval(timer));
+  document.addEventListener('astro:before-swap', () => { clearInterval(timer); ac?.abort(); });
 </script>

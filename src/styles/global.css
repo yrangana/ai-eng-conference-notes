@@ -680,3 +680,10 @@ body:has(.stmode) > header,body:has(.stmode) > footer{display:none}
 .kd .kslide{display:flex;gap:10px;align-items:flex-start}
 .kd .kslide img{width:96px;height:54px;object-fit:cover;border-radius:2px;flex:none;background:#000}
 .kd .kslide small{display:block;overflow-wrap:anywhere}
+/* keep the photo wall from outgrowing its photos on very wide screens */
+.wall{max-width:2400px;margin-left:auto;margin-right:auto}
+/* --- home: links into the event under the photo wall --- */
+.evlinks{padding-top:16px;padding-bottom:4px}
+.evlinks .wrap{display:flex;flex-wrap:wrap;gap:8px 26px}
+.evlinks a{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}
+.evlinks a:hover{text-decoration-color:var(--red);color:var(--red)}

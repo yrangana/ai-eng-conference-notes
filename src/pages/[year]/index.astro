@@ -16,7 +16,7 @@ const cards = await Promise.all(EVENTS.filter((e) => e.year === year).map(async 
         <a class="eventhead band" href={eventBase(e)}><div class="wrap">
           <h2>{e.name}</h2><p>{e.dates}, {e.place}. {talks.length} talks.</p><span class="btn">Read the notes</span>
         </div></a>
-        <PhotoWall e={e} talks={talks} max={24} />
+        <PhotoWall e={e} talks={talks} />
       </section>
     ))}
   </main>

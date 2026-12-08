@@ -1,7 +1,7 @@
 ---
 import { type Event, type Talk, photoOf, stageShots, talkHref } from '../data/site';
 interface Props { e: Event; talks: Talk[]; max?: number }
-const { e, talks, max = 30 } = Astro.props;
+const { e, talks, max = 99 } = Astro.props;
 const stage = stageShots(e);
 const people = [...talks.filter((t) => t.data.highlight), ...talks.filter((t) => !t.data.highlight)]
   .map((t) => ({ t, src: photoOf(e, t) })).filter((x) => x.src).slice(0, max);
