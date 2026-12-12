@@ -5,7 +5,7 @@ import EventNav from '../../../components/EventNav.astro';
 import TalkCard from '../../../components/TalkCard.astro';
 import { ICONS, lucide } from '../../../data/icons';
 import { ideasOf } from '../../../data/graph';
-import { EVENTS, TOPICS, REPO, eventTalks, eventBase, talkHref, dayLong, slideStyle, slideSrc, track, format, readMins, photoOf, meta, headshotsOf, talkSchema, eventSchema, mdHref, ideaSlug } from '../../../data/site';
+import { EVENTS, TOPICS, REPO, eventTalks, eventBase, talkHref, dayLong, slideStyle, slideSrc, track, format, readMins, photoOf, meta, headshotsOf, talkSchema, eventSchema, mdHref, ideaSlug, personHref } from '../../../data/site';
 
 export async function getStaticPaths() {
   const paths = [];
@@ -33,6 +33,28 @@ const tid = t.id.replaceAll('/', '-');
 const photo = photoOf(e, t);
 const heads = headshotsOf(e, t);
 const site = Astro.site!;
+// each speaker's name links to their page across conferences
+const escHtml = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+let byline = escHtml(d.speakers);
+for (const p of d.links) {
+  const nm = escHtml(p.name);
+  if (byline.includes(nm)) byline = byline.replace(nm, `<a class="pname" href="${personHref(p.name)}">${nm}</a>`);
+}
+// the same speaker and the same topics at the other conference(s)
+const STOP = new Set('the a an and or of to in for on with is are it its that this by from as at be how what when your you their they not but into than then more most can use using about'.split(' '));
+const wordsOf = (x: string) => new Set(x.toLowerCase().match(/[a-z][a-z0-9-]{3,}/g)?.filter((w) => !STOP.has(w)) ?? []);
+const names = (x: typeof t) => (x.data.links ?? []).map((l) => l.name.toLowerCase());
+const mine = wordsOf(`${d.title} ${d.summary}`);
+const elsewhere = [];
+for (const o of EVENTS.filter((x) => x.slug !== e.slug)) {
+  const ot = await eventTalks(o);
+  const same = ot.filter((x) => names(x).some((nm) => names(t).includes(nm)))
+    .sort((a, b) => Number(/panel|fireside/i.test(a.data.title)) - Number(/panel|fireside/i.test(b.data.title))).slice(0, 2);
+  const score = (x: typeof t) => x.data.topics.filter((k) => d.topics.includes(k)).length * 3 + [...wordsOf(`${x.data.title} ${x.data.summary}`)].filter((w) => mine.has(w)).length;
+  const topical = ot.filter((x) => !same.includes(x)).map((x) => ({ x, s: score(x) })).filter((y) => y.s >= 4)
+    .sort((a, b) => b.s - a.s).slice(0, 3).map((y) => y.x);
+  if (same.length || topical.length) elsewhere.push({ o, short: o.name.replace(/^AI Engineer /, ''), same, topical });
+}
 const cover = d.slides ? `/${e.year}/${e.slug}/og/${t.id.split('/').pop()}.jpg` : undefined;
 const md = mdHref(e, t);
 const pageUrl = new URL(talkHref(e, t), site).href;
@@ -63,7 +85,7 @@ const ask = [
       <div class="sticky">
         {n > 0 && (
           <>
-            <div class="slides" id="sl" transition:name={`pic-${tid}`}>{Array.from({ length: n }, (_, i) => <button type="button" class="sld" data-i={i} data-full={slideSrc(d.slides, i, false)} aria-label={`Enlarge slide ${i + 1}`}><img src={slideSrc(d.slides, i, false)} alt={`Slide ${i + 1} from the talk`} width="1280" height="720" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></button>)}</div>
+            <div class="slides" id="sl" transition:name={`pic-${tid}`}>{Array.from({ length: n }, (_, i) => <button type="button" class="sld" data-i={i} data-full={slideSrc(d.slides, i, false)} aria-label={`Enlarge slide ${i + 1}`}><img src={slideSrc(d.slides, i, false)} alt={`Slide ${i + 1} from the talk`} width="1280" height="720" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding={i === 0 ? undefined : 'async'} /></button>)}</div>
             {n > 1 && <div class="thumbs">{Array.from({ length: n }, (_, i) => <button type="button" class="th" data-th={i} aria-label={`Show slide ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} ><img src={slideSrc(d.slides, i)} alt="" width="480" height="270" loading="lazy" decoding="async" /></button>)}</div>}
             <div class="scap"><span id="sn">{n} slide{n > 1 ? 's' : ''}. Click to enlarge.</span></div>
           </>
@@ -72,7 +94,7 @@ const ask = [
           {heads.length > 0
             ? <div class="faces">{heads.map((h) => <img class="face" src={h.src} alt={h.name} width="64" height="64" />)}</div>
             : photo && <img class="face cam" src={photo} alt="" width="60" height="80" />}
-          <div><div class="by">{d.speakers}</div>
+          <div><div class="by" set:html={byline}></div>
             <div class="conn">{d.links.map((p) => p.linkedin && <a href={p.linkedin}>{d.links.length > 1 ? `${p.name.split(' ')[0]} on LinkedIn` : 'LinkedIn'}</a>)}{d.officialPage && <a href={d.officialPage}>Official talk page</a>}</div>
           </div>
         </div>
@@ -125,6 +147,19 @@ const ask = [
       <div class="grid">{related.map((x) => <TalkCard e={e} t={x} />)}</div>
     </section>
   )}
+  {elsewhere.map(({ o, short, same, topical }) => (
+    <section class="wrap sec elsewhere">
+      <div class="sechead"><h2>At {short}</h2><a href={eventBase(o)}>Open {short}</a></div>
+      {same.length > 0 && <>
+        <h3 class="elseh">Same speaker</h3>
+        <div class="grid">{same.map((x) => <TalkCard e={o} t={x} />)}</div>
+      </>}
+      {topical.length > 0 && <>
+        <h3 class="elseh">On similar ground</h3>
+        <div class="grid">{topical.map((x) => <TalkCard e={o} t={x} />)}</div>
+      </>}
+    </section>
+  ))}
   </main>
 </Base>
 <script>

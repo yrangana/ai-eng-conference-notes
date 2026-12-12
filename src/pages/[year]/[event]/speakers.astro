@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import EventNav from '../../../components/EventNav.astro';
-import { EVENTS, eventTalks, speakersOf, slugOf, talkHref } from '../../../data/site';
+import { EVENTS, eventTalks, speakersOf, slugOf, talkHref, personHref } from '../../../data/site';
 export function getStaticPaths() { return EVENTS.map((e) => ({ params: { year: e.year, event: e.slug }, props: { e } })); }
 const { e } = Astro.props;
 const talks = await eventTalks(e);
@@ -25,9 +25,9 @@ const companies = Object.entries(people.reduce((m: Record<string, typeof people>
     <div class="people" data-pane="people">
       {people.map((p) => (
         <div class="person-card" data-q={`${p.name} ${p.employer} ${p.title}`.toLowerCase()}>
-          {p.photo && <img src={p.photo} alt="" width="72" height="72" loading="lazy" />}
+          {p.photo ? <img src={p.photo} alt="" width="72" height="72" loading="lazy" /> : <span class="initials" aria-hidden="true">{p.name.replace(/^Dr\s+/, '').split(/\s+/).map((w: string) => w[0]).slice(0, 2).join('')}</span>}
           <div>
-            <strong>{p.name}</strong>
+            <strong><a class="pname" href={personHref(p.name)}>{p.name}</a></strong>
             <span class="by">{[p.title, p.employer].filter(Boolean).join(', ')}</span>
             {p.talks.filter((s) => bySlug[s]).map((s) => <a href={talkHref(e, bySlug[s])}>{bySlug[s].data.title}</a>)}
             {p.linkedin && <a class="li" href={p.linkedin}>LinkedIn</a>}

@@ -1,0 +1,882 @@
+[
+ {
+  "slug": "aj-fisher",
+  "name": "AJ Fisher",
+  "title": "Technologist & Writer",
+  "employer": "ajfisher.me",
+  "photo": "/2026/melbourne/speakers/aj-fisher.jpg",
+  "linkedin": "",
+  "talks": [
+   "aj-fisher-faster-models-beat-smarter",
+   "panel-ai-case-studies",
+   "panel-engineering-reality-judgment"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/aj-fisher.php"
+ },
+ {
+  "slug": "abdul-karim",
+  "name": "Abdul Karim",
+  "title": "Applied AI Scientist",
+  "employer": "",
+  "photo": "/2026/melbourne/speakers/abdul-karim.jpg",
+  "linkedin": "",
+  "talks": [
+   "abdul-karim-application-layer-research-lab"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/abdul-karim.php"
+ },
+ {
+  "slug": "adam-hudson",
+  "name": "Adam Hudson",
+  "title": "Software Engineer",
+  "employer": "Notion",
+  "photo": "/2026/melbourne/speakers/adam-hudson.jpg",
+  "linkedin": "",
+  "talks": [
+   "adam-hudson-notion-sandboxed-workers"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/adam-hudson.php"
+ },
+ {
+  "slug": "adesh-gairola",
+  "name": "Adesh Gairola",
+  "title": "Co-founder & CTO",
+  "employer": "raxIT Labs",
+  "photo": "/2026/melbourne/speakers/adesh-gairola.jpg",
+  "linkedin": "",
+  "talks": [
+   "adesh-gairola-kill-the-god-agent"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/adesh-gairola.php"
+ },
+ {
+  "slug": "ally-macdonald",
+  "name": "Ally Macdonald",
+  "title": "Staff Builder",
+  "employer": "Stile Education",
+  "photo": "/2026/melbourne/speakers/ally-macdonald.jpg",
+  "linkedin": "",
+  "talks": [
+   "ally-macdonald-building-frameworks-systems"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/ally-macdonald.php"
+ },
+ {
+  "slug": "anannya-roy-chowdhury",
+  "name": "Anannya Roy Chowdhury",
+  "title": "GenAI Developer Advocate",
+  "employer": "AWS",
+  "photo": "/2026/melbourne/speakers/anannya-roy-chowdhury.jpg",
+  "linkedin": "",
+  "talks": [
+   "anannya-roy-chowdhury-multi-agent-hidden-cost"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/anannya-roy-chowdhury.php"
+ },
+ {
+  "slug": "ananya-roy",
+  "name": "Ananya Roy",
+  "title": "AI Architect",
+  "employer": "Databricks",
+  "photo": "/2026/melbourne/speakers/ananya-roy.jpg",
+  "linkedin": "",
+  "talks": [
+   "ananya-roy-agent-memory-breaks"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/ananya-roy.php"
+ },
+ {
+  "slug": "andrew-murphy",
+  "name": "Andrew Murphy",
+  "title": "CEO",
+  "employer": "Debugging Leadership",
+  "photo": "",
+  "linkedin": "",
+  "talks": [
+   "panel-governance-ethics",
+   "panel-culture-people"
+  ],
+  "page": ""
+ },
+ {
+  "slug": "andy-kelk",
+  "name": "Andy Kelk",
+  "title": "Fractional CTO",
+  "employer": "Self Employed",
+  "photo": "/2026/melbourne/speakers/andy-kelk.jpg",
+  "linkedin": "",
+  "talks": [
+   "andy-kelk-afraid-of-becoming-junior",
+   "panel-engineering-reality-judgment"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/andy-kelk.php"
+ },
+ {
+  "slug": "annie-vella",
+  "name": "Annie Vella",
+  "title": "Distinguished Engineer",
+  "employer": "Westpac New Zealand",
+  "photo": "/2026/melbourne/speakers/annie-vella.jpg",
+  "linkedin": "",
+  "talks": [
+   "annie-vella-craft-time-of-agents"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/annie-vella.php"
+ },
+ {
+  "slug": "aubrey-blanche",
+  "name": "Aubrey Blanche",
+  "title": "Founder",
+  "employer": "The Mathpath",
+  "photo": "/2026/melbourne/speakers/aubrey-blanche.jpg",
+  "linkedin": "",
+  "talks": [
+   "aubrey-blanche-fair-go-ai-governance",
+   "panel-governance-ethics"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/aubrey-blanche.php"
+ },
+ {
+  "slug": "avni-bhatt",
+  "name": "Avni Bhatt",
+  "title": "Sr Enterprise Architect",
+  "employer": "",
+  "photo": "/2026/melbourne/speakers/avni-bhatt.jpg",
+  "linkedin": "",
+  "talks": [
+   "avni-bhatt-small-model-beat-llm"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/avni-bhatt.php"
+ },
+ {
+  "slug": "balram-singh",
+  "name": "Balram Singh",
+  "title": "AI architect",
+  "employer": "Publicis Sapient",
+  "photo": "/2026/melbourne/speakers/balram-singh.jpg",
+  "linkedin": "",
+  "talks": [
+   "balram-singh-19cabs-ai-as-the-team",
+   "panel-ai-case-studies"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/balram-singh.php"
+ },
+ {
+  "slug": "ben-taylor",
+  "name": "Ben Taylor",
+  "title": "Product Engineering Team Lead",
+  "employer": "Stile Education",
+  "photo": "/2026/melbourne/speakers/ben-taylor.jpg",
+  "linkedin": "",
+  "talks": [
+   "ben-taylor-engineering-without-reading-code"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/ben-taylor.php"
+ },
+ {
+  "slug": "bojan-zivic",
+  "name": "Bojan Zivic",
+  "title": "Director - AI & Modernisation",
+  "employer": "V2ai",
+  "photo": "/2026/melbourne/speakers/bojan-zivic.jpg",
+  "linkedin": "",
+  "talks": [
+   "bojan-zivic-ai-control-plane"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/bojan-zivic.php"
+ },
+ {
+  "slug": "chris-rickard",
+  "name": "Chris Rickard",
+  "title": "Founder & CEO",
+  "employer": "Userdoc",
+  "photo": "/2026/melbourne/speakers/chris-rickard.jpg",
+  "linkedin": "",
+  "talks": [
+   "chris-rickard-legacy-agentic-discovery"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/chris-rickard.php"
+ },
+ {
+  "slug": "daizen-ikehara",
+  "name": "Daizen Ikehara",
+  "title": "Principal Developer Advocate",
+  "employer": "Auth0",
+  "photo": "/2026/melbourne/speakers/daizen-ikehara.jpg",
+  "linkedin": "",
+  "talks": [
+   "daizen-ikehara-defending-privileged-agent"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/daizen-ikehara.php"
+ },
+ {
+  "slug": "daniel-nadasi",
+  "name": "Daniel Nadasi",
+  "title": "Principal Engineer",
+  "employer": "Google",
+  "photo": "/2026/melbourne/speakers/daniel-nadasi.jpg",
+  "linkedin": "",
+  "talks": [
+   "daniel-nadasi-observing-agents-at-scale"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/daniel-nadasi.php"
+ },
+ {
+  "slug": "daniel-rodgers-pryor",
+  "name": "Daniel Rodgers-Pryor",
+  "title": "Head of Stile AI Labs",
+  "employer": "Stile Education",
+  "photo": "/2026/melbourne/speakers/daniel-rodgers-pryor.jpg",
+  "linkedin": "",
+  "talks": [
+   "daniel-rodgers-pryor-fully-automated-engineering"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/daniel-rodgers-pryor.php"
+ },
+ {
+  "slug": "danila-sashchenko",
+  "name": "Danila Sashchenko",
+  "title": "Security Engineer, previously Offensive Security Engineer",
+  "employer": "TikTok",
+  "photo": "/2026/melbourne/speakers/danila-sashchenko.jpg",
+  "linkedin": "",
+  "talks": [
+   "danila-sashchenko-agentic-sast-pipeline"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/danila-sashchenko.php"
+ },
+ {
+  "slug": "dave-hall",
+  "name": "Dave Hall",
+  "title": "Principal Consultant",
+  "employer": "Dave Hall Consulting",
+  "photo": "/2026/melbourne/speakers/dave-hall.jpg",
+  "linkedin": "",
+  "talks": [
+   "dave-hall-not-everything-needs-llm",
+   "panel-engineering-reality-judgment"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/dave-hall.php"
+ },
+ {
+  "slug": "dave-slutzkin",
+  "name": "Dave Slutzkin",
+  "title": "CEO",
+  "employer": "Cadence",
+  "photo": "/2026/melbourne/speakers/dave-slutzkin.jpg",
+  "linkedin": "",
+  "talks": [
+   "dave-slutzkin-coding-agent-logs"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/dave-slutzkin.php"
+ },
+ {
+  "slug": "david-lewis",
+  "name": "David Lewis",
+  "title": "Engineering Manager",
+  "employer": "Nine Entertainment",
+  "photo": "/2026/melbourne/speakers/david-lewis.jpg",
+  "linkedin": "",
+  "talks": [
+   "david-lewis-slop-standards-problem"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/david-lewis.php"
+ },
+ {
+  "slug": "dr-christian-dandre",
+  "name": "Dr Christian Dandre",
+  "title": "Founder and Principal Consultant",
+  "employer": "The Objective Company",
+  "photo": "/2026/melbourne/speakers/dr-christian-dandre.jpg",
+  "linkedin": "",
+  "talks": [
+   "christian-dandre-ai-survey-to-production",
+   "panel-culture-people"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/dr-christian-dandre.php"
+ },
+ {
+  "slug": "eric-grigson",
+  "name": "Eric Grigson",
+  "title": "Director of Developer Experience",
+  "employer": "Culture Amp",
+  "photo": "/2026/melbourne/speakers/eric-grigson.jpg",
+  "linkedin": "",
+  "talks": [
+   "eric-grigson-paul-hughes-culture-first-ai",
+   "panel-culture-people"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/eric-grigson.php"
+ },
+ {
+  "slug": "geoff-huntley",
+  "name": "Geoff Huntley",
+  "title": "Founder",
+  "employer": "Latent Patterns",
+  "photo": "/2026/melbourne/speakers/geoff-huntley.jpg",
+  "linkedin": "",
+  "talks": [
+   "geoff-huntley-everything-is-a-factory"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/geoff-huntley.php"
+ },
+ {
+  "slug": "george-cameron",
+  "name": "George Cameron",
+  "title": "Co-founder & CPO",
+  "employer": "Artificial Analysis",
+  "photo": "/2026/melbourne/speakers/george-cameron.jpg",
+  "linkedin": "",
+  "talks": [
+   "george-cameron-state-of-model-landscape"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/george-cameron.php"
+ },
+ {
+  "slug": "hamish-songsmith",
+  "name": "Hamish Songsmith",
+  "title": "Founder",
+  "employer": "ryora.ai",
+  "photo": "/2026/melbourne/speakers/hamish-songsmith.jpg",
+  "linkedin": "",
+  "talks": [
+   "hamish-songsmith-governance-agentic-era",
+   "panel-governance-ethics"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/hamish-songsmith.php"
+ },
+ {
+  "slug": "igor-costa",
+  "name": "Igor Costa",
+  "title": "CEO",
+  "employer": "Autohand AI",
+  "photo": "/2026/melbourne/speakers/igor-costa.jpg",
+  "linkedin": "",
+  "talks": [
+   "igor-costa-coding-agent-forgets"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/igor-costa.php"
+ },
+ {
+  "slug": "inga-pflaumer",
+  "name": "Inga Pflaumer",
+  "title": "Consulting CTO",
+  "employer": "",
+  "photo": "/2026/melbourne/speakers/inga-pflaumer.jpg",
+  "linkedin": "",
+  "talks": [
+   "inga-pflaumer-safe-ai-experimentation-founders",
+   "panel-ai-case-studies"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/inga-pflaumer.php"
+ },
+ {
+  "slug": "jack-mcnicol",
+  "name": "Jack McNicol",
+  "title": "Lead Agentic Engineer",
+  "employer": "SuperIT",
+  "photo": "/2026/melbourne/speakers/jack-mcnicol.jpg",
+  "linkedin": "",
+  "talks": [
+   "jack-mcnicol-agentic-self-healing"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/jack-mcnicol.php"
+ },
+ {
+  "slug": "jack-rudenko",
+  "name": "Jack Rudenko",
+  "title": "CTO",
+  "employer": "MadAppGang",
+  "photo": "/2026/melbourne/speakers/jack-rudenko.jpg",
+  "linkedin": "",
+  "talks": [
+   "jack-rudenko-multi-model-measure"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/jack-rudenko.php"
+ },
+ {
+  "slug": "jakub-riedl",
+  "name": "Jakub Riedl",
+  "title": "Technical Founder",
+  "employer": "ctx|",
+  "photo": "/2026/melbourne/speakers/jakub-riedl.jpg",
+  "linkedin": "",
+  "talks": [
+   "jakub-riedl-agents-md-learning-loop"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/jakub-riedl.php"
+ },
+ {
+  "slug": "janna-malikova",
+  "name": "Janna Malikova",
+  "title": "Software engineer",
+  "employer": "Tomato Elephant Studio",
+  "photo": "/2026/melbourne/speakers/janna-malikova.jpg",
+  "linkedin": "",
+  "talks": [
+   "janna-malikova-agentic-web-bots"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/janna-malikova.php"
+ },
+ {
+  "slug": "jason-cornwall",
+  "name": "Jason Cornwall",
+  "title": "Head of Engineering Enablement",
+  "employer": "SEEK",
+  "photo": "/2026/melbourne/speakers/jason-cornwall.jpg",
+  "linkedin": "",
+  "talks": [
+   "jason-cornwall-ai-coding-tools-constraints"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/jason-cornwall.php"
+ },
+ {
+  "slug": "jeffrey-aven",
+  "name": "Jeffrey Aven",
+  "title": "Maintainer",
+  "employer": "StackQL Studios",
+  "photo": "/2026/melbourne/speakers/jeffrey-aven.jpg",
+  "linkedin": "",
+  "talks": [
+   "jeffrey-aven-infrastructure-as-data"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/jeffrey-aven.php"
+ },
+ {
+  "slug": "jeremy-howard",
+  "name": "Jeremy Howard",
+  "title": "Founding CEO & Co-founder",
+  "employer": "Answer.AI & fast.ai",
+  "photo": "/2026/melbourne/speakers/jeremy-howard.jpg",
+  "linkedin": "",
+  "talks": [
+   "jeremy-howard-growing-on-purpose"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/jeremy-howard.php"
+ },
+ {
+  "slug": "jeremy-kelaher",
+  "name": "Jeremy Kelaher",
+  "title": "AI Enablement Architect",
+  "employer": "SBS",
+  "photo": "/2026/melbourne/speakers/jeremy-kelaher.jpg",
+  "linkedin": "",
+  "talks": [
+   "jeremy-kelaher-edge-ai-device-control"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/jeremy-kelaher.php"
+ },
+ {
+  "slug": "josh-gillies",
+  "name": "Josh Gillies",
+  "title": "Senior Software Engineer",
+  "employer": "Prefactor",
+  "photo": "/2026/melbourne/speakers/josh-gillies.jpg",
+  "linkedin": "",
+  "talks": [
+   "josh-gillies-death-of-documentation"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/josh-gillies.php"
+ },
+ {
+  "slug": "justin-barias",
+  "name": "Justin Barias",
+  "title": "Lead AI Engineer",
+  "employer": "Australian Government",
+  "photo": "/2026/melbourne/speakers/justin-barias.jpg",
+  "linkedin": "",
+  "talks": [
+   "justin-barias-stop-vibing-agents"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/justin-barias.php"
+ },
+ {
+  "slug": "krishna-kanth-mundada",
+  "name": "Krishna kanth Mundada",
+  "title": "Software Engineer",
+  "employer": "Versent",
+  "photo": "/2026/melbourne/speakers/krishna-kanth-mundada.jpg",
+  "linkedin": "",
+  "talks": [
+   "krishna-kanth-mundada-the-ai-tax",
+   "panel-engineering-reality-judgment"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/krishna-kanth-mundada.php"
+ },
+ {
+  "slug": "lovee-jain",
+  "name": "Lovee Jain",
+  "title": "Senior Software Engineer | Google Developer Expert | AWS Community Builder",
+  "employer": "",
+  "photo": "/2026/melbourne/speakers/lovee-jain.jpg",
+  "linkedin": "",
+  "talks": [
+   "lovee-jain-agents-distributed-systems"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/lovee-jain.php"
+ },
+ {
+  "slug": "mal-curtis",
+  "name": "Mal Curtis",
+  "title": "Principal Software Engineer",
+  "employer": "NVIDIA",
+  "photo": "/2026/melbourne/speakers/mal-curtis.jpg",
+  "linkedin": "",
+  "talks": [
+   "mal-curtis-llms-fall-for-stories"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/mal-curtis.php"
+ },
+ {
+  "slug": "mark-mcdonald",
+  "name": "Mark McDonald",
+  "title": "Gemini Developer Experience",
+  "employer": "Google DeepMind",
+  "photo": "/2026/melbourne/speakers/mark-mcdonald.jpg",
+  "linkedin": "",
+  "talks": [
+   "mark-mcdonald-sdks-agentic-era"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/mark-mcdonald.php"
+ },
+ {
+  "slug": "matthew-gillard",
+  "name": "Matthew Gillard",
+  "title": "Principal",
+  "employer": "V2 AI",
+  "photo": "/2026/melbourne/speakers/matthew-gillard.jpg",
+  "linkedin": "",
+  "talks": [
+   "matthew-gillard-cobol-knowledge-layer"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/matthew-gillard.php"
+ },
+ {
+  "slug": "mic-neale",
+  "name": "Mic Neale",
+  "title": "Principal Engineer",
+  "employer": "Block",
+  "photo": "/2026/melbourne/speakers/mic-neale.jpg",
+  "linkedin": "",
+  "talks": [
+   "mic-neale-mesh-llm-spare-compute"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/mic-neale.php"
+ },
+ {
+  "slug": "michael-hart",
+  "name": "Michael Hart",
+  "title": "Senior Principal Engineer",
+  "employer": "Cloudflare",
+  "photo": "/2026/melbourne/speakers/michael-hart.jpg",
+  "linkedin": "",
+  "talks": [
+   "michael-hart-flue-agent-harness"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/michael-hart.php"
+ },
+ {
+  "slug": "michael-zhang",
+  "name": "Michael Zhang",
+  "title": "Principal ML Engineer",
+  "employer": "MYOB",
+  "photo": "/2026/melbourne/speakers/michael-zhang.jpg",
+  "linkedin": "",
+  "talks": [
+   "michael-zhang-myob-zero-to-production"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/michael-zhang.php"
+ },
+ {
+  "slug": "mike-chambers",
+  "name": "Mike Chambers",
+  "title": "Senior Developer Advocate AI",
+  "employer": "AWS",
+  "photo": "/2026/melbourne/speakers/mike-chambers.jpg",
+  "linkedin": "",
+  "talks": [
+   "mike-chambers-agents-dont-like-apis"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/mike-chambers.php"
+ },
+ {
+  "slug": "moin-zaman",
+  "name": "Moin Zaman",
+  "title": "Co-founder",
+  "employer": "Smartnote",
+  "photo": "/2026/melbourne/speakers/moin-zaman.jpg",
+  "linkedin": "",
+  "talks": [
+   "moin-zaman-smartscrub-deidentification"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/moin-zaman.php"
+ },
+ {
+  "slug": "moss-ebeling",
+  "name": "Moss Ebeling",
+  "title": "Head of AI Engineering",
+  "employer": "Optiver Asia Pacific",
+  "photo": "/2026/melbourne/speakers/moss-ebeling.jpg",
+  "linkedin": "",
+  "talks": [
+   "moss-ebeling-close-your-agentic-loop"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/moss-ebeling.php"
+ },
+ {
+  "slug": "navan-tirupathi",
+  "name": "Navan Tirupathi",
+  "title": "CTO , Architecture and AI Expert",
+  "employer": "Arivminds",
+  "photo": "/2026/melbourne/speakers/navan-tirupathi.jpg",
+  "linkedin": "",
+  "talks": [
+   "navan-tirupathi-persistent-proactive-agents"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/navan-tirupathi.php"
+ },
+ {
+  "slug": "navin-keswani",
+  "name": "Navin Keswani",
+  "title": "CPTO",
+  "employer": "TANK",
+  "photo": "/2026/melbourne/speakers/navin-keswani.jpg",
+  "linkedin": "",
+  "talks": [
+   "navin-keswani-beat-burnout-flourishing",
+   "panel-culture-people"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/navin-keswani.php"
+ },
+ {
+  "slug": "nick-beaugeard",
+  "name": "Nick Beaugeard",
+  "title": "Managing Director",
+  "employer": "Released Pty Ltd",
+  "photo": "/2026/melbourne/speakers/nick-beaugeard.jpg",
+  "linkedin": "",
+  "talks": [
+   "nick-beaugeard-spec-driven-development"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/nick-beaugeard.php"
+ },
+ {
+  "slug": "nick-lothian",
+  "name": "Nick Lothian",
+  "title": "Staff Engineer",
+  "employer": "N/A",
+  "photo": "/2026/melbourne/speakers/nick-lothian.jpg",
+  "linkedin": "",
+  "talks": [
+   "nick-lothian-privacy-with-ai",
+   "panel-governance-ethics"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/nick-lothian.php"
+ },
+ {
+  "slug": "pas-apicella",
+  "name": "Pas Apicella",
+  "title": "Field CTO",
+  "employer": "Snyk APJ",
+  "photo": "/2026/melbourne/speakers/pas-apicella.jpg",
+  "linkedin": "",
+  "talks": [
+   "pas-apicella-ai-red-teaming-practice"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/pas-apicella.php"
+ },
+ {
+  "slug": "paul-hughes",
+  "name": "Paul Hughes",
+  "title": "Director of Engineering Enablement",
+  "employer": "Culture Amp",
+  "photo": "",
+  "linkedin": "",
+  "talks": [
+   "eric-grigson-paul-hughes-culture-first-ai",
+   "panel-culture-people"
+  ],
+  "page": ""
+ },
+ {
+  "slug": "prem-pillai",
+  "name": "Prem Pillai",
+  "title": "Sr. AI Engineer",
+  "employer": "Block Inc",
+  "photo": "/2026/melbourne/speakers/prem-pillai.jpg",
+  "linkedin": "",
+  "talks": [
+   "prem-pillai-constitutional-prompting"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/prem-pillai.php"
+ },
+ {
+  "slug": "ron-au",
+  "name": "Ron Au",
+  "title": "Senior Software Engineer",
+  "employer": "Canva (Leonardo.Ai)",
+  "photo": "/2026/melbourne/speakers/ron-au.jpg",
+  "linkedin": "",
+  "talks": [
+   "ron-au-multi-armed-bandits-evals"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/ron-au.php"
+ },
+ {
+  "slug": "sahil-bahl",
+  "name": "Sahil Bahl",
+  "title": "Senior ML Engineer",
+  "employer": "Canva",
+  "photo": "",
+  "linkedin": "",
+  "talks": [
+   "sergey-iakovlev-sahil-bahl-canva-support-langfuse"
+  ],
+  "page": ""
+ },
+ {
+  "slug": "sajjad-kamal",
+  "name": "Sajjad Kamal",
+  "title": "CEO",
+  "employer": "OnSet Health",
+  "photo": "/2026/melbourne/speakers/sajjad-kamal.jpg",
+  "linkedin": "",
+  "talks": [
+   "sajjad-kamal-inference-native-systems"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/sajjad-kamal.php"
+ },
+ {
+  "slug": "sarah-sachs",
+  "name": "Sarah Sachs",
+  "title": "Eng Lead, AI",
+  "employer": "Notion",
+  "photo": "/2026/melbourne/speakers/sarah-sachs.jpg",
+  "linkedin": "",
+  "talks": [
+   "sarah-sachs-token-town-compute-strategy"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/sarah-sachs.php"
+ },
+ {
+  "slug": "sergey-iakovlev",
+  "name": "Sergey Iakovlev",
+  "title": "Lead ML Engineer",
+  "employer": "Canva",
+  "photo": "",
+  "linkedin": "",
+  "talks": [
+   "sergey-iakovlev-sahil-bahl-canva-support-langfuse"
+  ],
+  "page": ""
+ },
+ {
+  "slug": "shivay-lamba",
+  "name": "Shivay Lamba",
+  "title": "Senior AI/ML Engineer",
+  "employer": "Qualcomm",
+  "photo": "/2026/melbourne/speakers/shivay-lamba.jpg",
+  "linkedin": "",
+  "talks": [
+   "shivay-lamba-edge-model-compression"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/shivay-lamba.php"
+ },
+ {
+  "slug": "simon-knox",
+  "name": "Simon Knox",
+  "title": "Computer Programmer",
+  "employer": "apartments.com.au",
+  "photo": "/2026/melbourne/speakers/simon-knox.jpg",
+  "linkedin": "",
+  "talks": [
+   "simon-knox-ai-after-apocalypse"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/simon-knox.php"
+ },
+ {
+  "slug": "stephen-sennett",
+  "name": "Stephen Sennett",
+  "title": "AWS Community Hero & Lead Consultant at V2 AI",
+  "employer": "",
+  "photo": "/2026/melbourne/speakers/stephen-sennett.jpg",
+  "linkedin": "",
+  "talks": [
+   "stephen-sennett-matching-models-to-tasks"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/stephen-sennett.php"
+ },
+ {
+  "slug": "tanya-dixit",
+  "name": "Tanya Dixit",
+  "title": "Forward Deployed Engineer",
+  "employer": "Google",
+  "photo": "/2026/melbourne/speakers/tanya-dixit.jpg",
+  "linkedin": "",
+  "talks": [
+   "tanya-dixit-evaluation-precedes-evolution"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/tanya-dixit.php"
+ },
+ {
+  "slug": "theo-adis",
+  "name": "Theo Adis",
+  "title": "AI Systems Architect | Financial Operating Systems",
+  "employer": "Accelerate Funding Group",
+  "photo": "/2026/melbourne/speakers/theo-adis.jpg",
+  "linkedin": "",
+  "talks": [
+   "theo-adis-regulatory-ai-evidence-by-design",
+   "panel-ai-case-studies"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/theo-adis.php"
+ },
+ {
+  "slug": "theodoros-galanos",
+  "name": "Theodoros Galanos",
+  "title": "Generative AI Leader",
+  "employer": "Aurecon",
+  "photo": "/2026/melbourne/speakers/theodoros-galanos.jpg",
+  "linkedin": "",
+  "talks": [
+   "theodoros-galanos-ai-cant-engineer-aecbench"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/theodoros-galanos.php"
+ },
+ {
+  "slug": "vamsi-ramakrishnan",
+  "name": "Vamsi Ramakrishnan",
+  "title": "AI Lead Engineer, APAC",
+  "employer": "Google Cloud",
+  "photo": "/2026/melbourne/speakers/vamsi-ramakrishnan.jpg",
+  "linkedin": "",
+  "talks": [
+   "vamsi-ramakrishnan-rust-sdk-gemini-live"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/vamsi-ramakrishnan.php"
+ },
+ {
+  "slug": "yicheng-guo",
+  "name": "Yicheng Guo",
+  "title": "Senior Machine Learning Engineer",
+  "employer": "REA Group",
+  "photo": "/2026/melbourne/speakers/yicheng-guo.jpg",
+  "linkedin": "",
+  "talks": [
+   "yicheng-guo-rea-hallucination-evals"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/yicheng-guo.php"
+ },
+ {
+  "slug": "zixuan-li",
+  "name": "Zixuan Li",
+  "title": "Head of Z.ai",
+  "employer": "",
+  "photo": "/2026/melbourne/speakers/zixuan-li.jpg",
+  "linkedin": "",
+  "talks": [
+   "zixuan-li-long-horizon-tasks"
+  ],
+  "page": "https://webdirections.org/ai-engineer-melbourne-26/speakers/zixuan-li.php"
+ }
+]

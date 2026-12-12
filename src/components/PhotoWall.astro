@@ -26,7 +26,7 @@ while (si < stage.length) tiles.push({ kind: 'stage', ...stage[si++] });
 <div class="wallbox" data-wall>
   <div class="wall" aria-label={`Photos from ${e.name}`}>
     {tiles.map((x, i) => x.kind === 'stage'
-      ? <figure class="wide"><img src={x.src} alt={x.alt} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" /></figure>
+      ? <figure class="wide"><img src={x.src} alt={x.alt} loading={i < 6 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" /></figure>
       : <a class="person" href={talkHref(e, x.t)} data-name={nameOf(x.t)} data-title={x.t.data.title} data-take={takeaway(x.t)}>
           <img src={x.src} alt={`${nameOf(x.t)} speaking`} loading={i < 10 ? 'eager' : 'lazy'} decoding="async" />
           <span>{nameOf(x.t)}</span>

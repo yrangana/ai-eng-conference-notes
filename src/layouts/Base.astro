@@ -105,7 +105,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     document.addEventListener('astro:page-load', bindTheme);
 
     type Item = { href: string; title: string; who: string; where: string; head: string; text: string; slug: string; slides?: string };
-    type Hit = { href: string; html: string };
+    type Hit = { href: string; html: string; g: string };
     let items: Item[] | null = null;
     let slideHits: { it: Item; t: string; text: string; k: number }[] | null = null;
     async function load(d: HTMLElement) {
@@ -129,23 +129,28 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       const q = document.getElementById('kq') as HTMLInputElement, list = document.getElementById('kr')!, n = document.getElementById('kn')!;
       let sel = 0, shown: Hit[] = [], nTalks = 0;
       const draw = () => {
-        list.innerHTML = shown.map((h, i) => (i === nTalks && i > 0 ? '<li class="kgh" role="presentation">On the slides</li>' : i === 0 && nTalks === 0 ? '<li class="kgh" role="presentation">On the slides</li>' : '') + `<li role="option" aria-selected="${i === sel}">${h.html}</li>`).join('');
+        list.innerHTML = shown.map((h, i) => (i === 0 || shown[i - 1].g !== h.g ? `<li class="kgh" role="presentation">${esc(h.g)}</li>` : '') + `<li role="option" aria-selected="${i === sel}">${h.html}</li>`).join('');
         n.textContent = q.value.trim() ? `${nTalks} talk${nTalks === 1 ? '' : 's'}${shown.length > nTalks ? `, ${shown.length - nTalks} slide${shown.length - nTalks === 1 ? '' : 's'}` : ''}` : '';
         list.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
       };
       const run = async () => {
         const all = await load(d);
         const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+        // group results by conference: the one being browsed comes first
+        const here = location.pathname.split('/').slice(0, 3).join('/') + '/';
+        const evOf = (it: Item) => it.where.split(',')[0];
+        const rank = (it: Item) => (it.href.startsWith(here) ? 0 : 1);
         const talks = !words.length ? [] : all
           .filter((it) => words.every((w) => it.text.includes(w)))
           .map((it) => ({ it, s: words.filter((w) => it.head.includes(w)).length }))
-          .sort((a, b) => b.s - a.s).map((x) => x.it).slice(0, 30);
+          .sort((a, b) => b.s - a.s).slice(0, 40)
+          .sort((a, b) => rank(a.it) - rank(b.it) || evOf(a.it).localeCompare(evOf(b.it)) || b.s - a.s).map((x) => x.it);
         const snip = (t: string) => { const i = t.toLowerCase().indexOf(words[0]); const a = Math.max(0, i - 50); return (a ? '…' : '') + t.slice(a, i + 90) + '…'; };
         const slides = !words.length ? [] : (slideHits ?? []).filter((x) => words.every((w) => x.text.toLowerCase().includes(w))).slice(0, 8);
         nTalks = talks.length;
         shown = [
-          ...talks.map((it) => ({ href: it.href, html: `<a href="${it.href}"><strong>${esc(it.title)}</strong><span>${esc(it.who)}</span><small>${esc(it.where)}</small></a>` })),
-          ...slides.map((x) => ({ href: x.it.href, html: `<a class="kslide" href="${x.it.href}">${x.k >= 0 && x.it.slides ? `<img src="${x.it.slides}${x.k}-s.webp" alt="" width="96" height="54" loading="lazy">` : ''}<span><strong>${esc(x.it.title)}</strong><small>Slide at ${x.t}: ${esc(snip(x.text))}</small></span></a>` })),
+          ...talks.map((it) => ({ href: it.href, g: evOf(it).replace(/^AI Engineer /, ''), html: `<a href="${it.href}"><strong>${esc(it.title)}</strong><span>${esc(it.who)}</span><small>${esc(it.where.split(', ').slice(1).join(', '))}</small></a>` })),
+          ...slides.map((x) => ({ href: x.it.href, g: 'On the slides', html: `<a class="kslide" href="${x.it.href}">${x.k >= 0 && x.it.slides ? `<img src="${x.it.slides}${x.k}-s.webp" alt="" width="96" height="54" loading="lazy">` : ''}<span><strong>${esc(x.it.title)}</strong><small>Slide at ${x.t}: ${esc(snip(x.text))}</small></span></a>` })),
         ];
         sel = 0; draw();
       };

@@ -1,5 +1,5 @@
 ---
-import { type Event, eventBase } from '../data/site';
+import { type Event, EVENTS, eventBase } from '../data/site';
 import { lucide } from '../data/icons';
 interface Props { e: Event; current: string }
 const { e, current } = Astro.props;
@@ -15,8 +15,18 @@ const main = [
   ['speakers', 'Speakers', b + 'speakers/'],
   ['ideas', 'Ideas', b + 'ideas/'],
 ] as const;
+// the same section at another conference (a single talk or quote maps to that conference's overview)
+const here = Astro.url.pathname.startsWith(b) ? Astro.url.pathname.slice(b.length) : '';
+const suffix = ['talk', 'quote'].includes(current) ? '' : current === 'idea' ? 'ideas/' : here;
+const others = [...EVENTS].sort((x, y) => y.start.localeCompare(x.start));
+const short = (x: Event) => x.name.replace(/^AI Engineer /, '');
 ---
 <nav class="band evnav" aria-label={`${e.name} sections`}><div class="wrap tabs">
+  {others.length > 1 && (
+    <label class="evswitch"><span class="sr-only">Conference</span>
+      <select data-evswitch>{others.map((x) => <option value={eventBase(x) + suffix} selected={x.slug === e.slug}>{short(x)}</option>)}</select>
+    </label>
+  )}
   {main.map(([k, label, href]) => <a href={href} aria-current={cur === k ? 'page' : undefined}>{label}</a>)}
   <a href={b + 'saved/'} class="savedtab" aria-current={cur === 'saved' ? 'page' : undefined} aria-label="Saved talks">
     <Fragment set:html={lucide('bookmark', 16)} /><span class="savedlabel">Saved</span><span class="savedn" data-savedn></span>
@@ -25,6 +35,10 @@ const main = [
 <script>
   // on narrow screens the tab row scrolls sideways: bring the current section into view
   document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLSelectElement>('[data-evswitch]').forEach((sel) => {
+      if (sel.dataset.bound) return; sel.dataset.bound = '1';
+      sel.addEventListener('change', () => location.assign(sel.value));
+    });
     const row = document.querySelector<HTMLElement>('.evnav .tabs');
     const cur = row?.querySelector<HTMLElement>(':scope > [aria-current]');
     requestAnimationFrame(() => setTimeout(() => { if (row && cur && row.scrollWidth > row.clientWidth) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }, 0));

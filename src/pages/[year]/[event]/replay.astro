@@ -79,14 +79,21 @@ const { e } = Astro.props;
       }).join('') : `<p class="empty">Nothing on at ${fmt(now)}. ${status === 'Day over' ? 'Try the other day.' : 'Use the next button to jump to the next talk.'}</p>`;
       const idle = rooms.filter((r) => !on.some((t) => t.track === r.slug)).map((r) => ({ r, t: todays.find((t) => t.track === r.slug && toMin(t.time) > now) })).filter((x) => x.t);
       $('rp-next-list').innerHTML = idle.length ? `<h2 class="rph">Up next</h2><ul class="rpup">${idle.map(({ r, t }) => `<li><span>${esc(r.name)}</span><span>${t.time}</span><a href="${t.href}">${esc(t.title)}</a></li>`).join('')}</ul>` : '';
-      history.replaceState(history.state, '', `?day=${day}&t=${fmt(now).replace(':', '')}`);
+      syncUrl();
     };
+    // update the address only once the replay is still, so sharing a moment works
+    // without every tick of playback counting as a new page view
+    let urlT = 0;
+    function syncUrl() {
+      clearTimeout(urlT);
+      urlT = window.setTimeout(() => { if (!timer) history.replaceState(history.state, '', `?day=${day}&t=${fmt(+range.value).replace(':', '')}`); }, 700);
+    }
 
     const setDay = (d: number, t?: number) => {
       day = d; root.querySelectorAll('[data-day]').forEach((x) => x.setAttribute('aria-selected', String(+(x as HTMLElement).dataset.day! === d)));
       buildDay(); range.value = String(t ?? Math.min(...todays.map((x) => toMin(x.time))) + 5); draw();
     };
-    const stop = () => { clearInterval(timer); timer = 0; play.innerHTML = ICON_PLAY; play.setAttribute('aria-label', 'Play'); };
+    const stop = () => { clearInterval(timer); timer = 0; play.innerHTML = ICON_PLAY; play.setAttribute('aria-label', 'Play'); syncUrl(); };
     const jump = (dir: 1 | -1) => {
       stop(); const now = +range.value;
       const starts = [...new Set(todays.map((t) => toMin(t.time)))].sort((a, b) => a - b);

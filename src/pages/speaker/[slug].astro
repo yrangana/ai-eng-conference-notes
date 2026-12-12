@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import TalkCard from '../../components/TalkCard.astro';
+import { EVENTS, eventTalks, eventBase, speakersOf, slugOf, personSlug } from '../../data/site';
+
+export async function getStaticPaths() {
+  type Entry = { name: string; title: string; employer: string; photo: string; linkedin: string; page: string; seen: { e: (typeof EVENTS)[number]; talks: any[] }[] };
+  const people = new Map<string, Entry>();
+  const newestFirst = [...EVENTS].sort((a, b) => b.start.localeCompare(a.start));
+  for (const e of newestFirst) {
+    const talks = await eventTalks(e);
+    const bySlug = Object.fromEntries(talks.map((t) => [slugOf(t.id), t]));
+    for (const p of speakersOf(e)) {
+      const mine = p.talks.map((s: string) => bySlug[s]).filter(Boolean);
+      if (!mine.length) continue;
+      const k = personSlug(p.name);
+      const page = (p as any).page || mine.find((t) => t.data.officialPage)?.data.officialPage || '';
+      const cur = people.get(k);
+      if (!cur) people.set(k, { name: p.name, title: p.title, employer: p.employer, photo: p.photo, linkedin: p.linkedin, page, seen: [{ e, talks: mine }] });
+      else {
+        // the newest conference's role and photo win; fill any gaps from the older one
+        cur.linkedin ||= p.linkedin; cur.photo ||= p.photo; cur.page ||= page;
+        cur.seen.push({ e, talks: mine });
+      }
+    }
+  }
+  return [...people.entries()].map(([slug, person]) => ({ params: { slug }, props: { person } }));
+}
+const { person } = Astro.props;
+const { seen } = person;
+const total = seen.reduce((n, s) => n + s.talks.length, 0);
+const both = seen.length > 1;
+const initials = person.name.replace(/^Dr\s+/, '').split(/\s+/).map((w: string) => w[0]).slice(0, 2).join('');
+const role = [person.title, person.employer].filter(Boolean).join(', ');
+const where = seen.map((s) => s.e.name.replace(/^AI Engineer /, '').replace(/ 2026$/, ''));
+const site = Astro.site!;
+const url = new URL(`/speaker/${Astro.params.slug}/`, site).href;
+const jsonld = [{
+  '@type': 'Person', '@id': url + '#person', name: person.name, url,
+  ...(person.title && { jobTitle: person.title }),
+  ...(person.employer && { worksFor: { '@type': 'Organization', name: person.employer } }),
+  sameAs: [person.linkedin, person.page].filter(Boolean),
+}];
+---
+<Base title={`${person.name} · Conference notes`} description={`${person.name}${role ? ` (${role})` : ''}: ${total} talk${total > 1 ? 's' : ''} at ${where.join(' and ')}, with notes and slides.`} jsonld={jsonld}>
+  <header class="band"><div class="wrap spkhead">
+    {person.photo ? <img class="spkphoto" src={person.photo} alt="" width="144" height="144" /> : <span class="spkphoto initials" aria-hidden="true">{initials}</span>}
+    <div>
+      <h1>{person.name}</h1>
+      {role && <p class="lede sm">{role}</p>}
+      <p class="spkmeta">{both ? `Spoke at both ${where.join(' and ')}` : `${total} talk${total > 1 ? 's' : ''} at ${where[0]}`}</p>
+      <p class="spklinks">
+        {person.linkedin && <a class="btn ghost" href={person.linkedin}>LinkedIn</a>}
+        {person.page && <a class="btn ghost" href={person.page}>Official speaker page</a>}
+      </p>
+    </div>
+  </div></header>
+  <main class="band"><div class="wrap">
+    {seen.map((s) => (
+      <section class="sec spksec">
+        <div class="sechead"><h2>At {s.e.name.replace(/^AI Engineer /, '')}</h2><a href={`${eventBase(s.e)}speakers/`}>All speakers</a></div>
+        <div class="grid">{s.talks.map((t) => <TalkCard e={s.e} t={t} />)}</div>
+      </section>
+    ))}
+  </div></main>
+</Base>

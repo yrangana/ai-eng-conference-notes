@@ -710,3 +710,92 @@ body:has(.stmode) > header,body:has(.stmode) > footer{display:none}
 .wall .person.lit::after{opacity:1}
 .wall .person.lit img{filter:brightness(1.12) saturate(1.05)}
 @media (prefers-reduced-motion: reduce){.wall .person::after{transition:none}}
+/* schedule: one column per parallel room; a talk sits in its room's column even when it is alone in the slot */
+.slotgrid.cols{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+.slotgrid.cols>.cell{display:grid;min-width:0}
+@media(min-width:1101px){.slotgrid.cols>.cell{grid-column:var(--col,auto)}}
+@media(max-width:1100px){.slotgrid.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.slotgrid.cols{grid-template-columns:minmax(0,1fr)}}
+/* four rooms: 4 across on wide screens, 2 x 2 below, so no card is left alone on a row */
+@media(min-width:1101px){.grid.g3.even4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:601px) and (max-width:1100px){.grid.g3.even4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* speakers without an official photo keep the same layout, with their initials */
+.person-card .initials{width:72px;height:72px;border-radius:3px;background:var(--soft);color:var(--mut);display:grid;place-items:center;font-family:Newsreader,Georgia,serif;font-size:24px}
+/* --- main page: conference cards and the topic comparison --- */
+.hm-mast{padding-bottom:28px}
+.hm-search{display:flex;align-items:center;gap:12px;width:100%;max-width:720px;margin-top:22px;height:56px;padding:0 18px;border:1px solid var(--ink);border-radius:3px;background:var(--bg);color:var(--mut);font:inherit;font-size:17px;cursor:text;text-align:left}
+.hm-search span{flex:1}.hm-search kbd{font-size:12px;border:1px solid var(--line);border-radius:3px;padding:2px 6px;color:var(--mut)}
+.hm-search:hover{border-color:var(--red)}.hm-search:hover svg{color:var(--red)}
+.hm-events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:28px;padding:30px 0 10px}
+.hm-card{border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.hm-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;background:#000;height:150px}
+.hm-strip img{width:100%;height:150px;object-fit:cover;display:block}
+.hm-strip img.wide{grid-column:span 3}
+.hm-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hm-body h2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:30px;line-height:1.1}
+.hm-body h2 a{color:var(--ink);text-decoration:none}.hm-body h2 a:hover{color:var(--red)}
+.hm-meta{margin:0;color:var(--mut);font-size:15px}
+.hm-take{margin:4px 0 0;font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.45;max-width:60ch}
+.hm-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:auto;padding-top:12px}
+.hm-links a:not(.btn){color:var(--ink);font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}
+.hm-links a:not(.btn):hover{color:var(--red);text-decoration-color:var(--red)}
+.hm-compare{padding:34px 0 40px}
+.hm-table{border-top:1px solid var(--ink)}
+.hm-row{display:grid;grid-template-columns:200px repeat(var(--n,2),minmax(0,1fr));gap:24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.hm-head{font-size:13px;font-weight:700;color:var(--mut);padding:10px 0}
+.hm-topic{font-family:Newsreader,Georgia,serif;font-size:20px}
+.hm-row a{display:grid;gap:4px;color:var(--ink);text-decoration:none}
+.hm-row a strong{font-weight:500;font-size:16px;line-height:1.4}
+.hm-row a small{color:var(--mut);font-size:13px}
+.hm-row a:hover strong{color:var(--red)}
+.hm-row em{color:var(--mut);font-size:14px}
+@media(max-width:800px){
+  .hm-strip{grid-template-columns:repeat(5,minmax(0,1fr));height:110px}.hm-strip img{height:110px}.hm-strip img:nth-child(n+7){display:none}.hm-strip img.wide{grid-column:span 2}
+  .hm-head{display:none}
+  .hm-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hm-row [role=cell]::before{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:2px}
+  .hm-row [role=cell]::before{content:attr(data-when)}
+}
+/* keep the strip to a single row of photos */
+.hm-strip{grid-template-rows:150px;grid-auto-rows:0;overflow:hidden;row-gap:0}
+@media(max-width:800px){.hm-strip{grid-template-rows:110px}}
+.elseh{font-size:16px;margin:18px 0 10px;color:var(--mut);font-weight:600}.elsewhere .elseh:first-of-type{margin-top:0}
+/* conference switch at the start of the section tabs */
+.evswitch{flex:none;display:flex;align-items:center;position:relative;padding-right:22px;border-right:1px solid var(--line)}
+.evswitch select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:3px;padding:7px 32px 7px 12px;cursor:pointer}
+.evswitch select:hover{border-color:var(--ink)}
+.evswitch select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.evswitch{padding-right:14px}.evswitch select{font-size:14px;padding:6px 28px 6px 10px}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* 3-minute version on short, wide windows: scale type by height so each card fits */
+@media (max-height:700px) and (min-width:700px){
+  .stcard{padding:8px 24px 16px}
+  .stin{gap:10px}
+  .stmode h1{font-size:clamp(32px,9vh,64px)}.stmode h2{font-size:clamp(26px,6.5vh,44px)}
+  .stlede{font-size:clamp(17px,3.6vh,24px)}
+  .st-quote blockquote{font-size:clamp(24px,6.5vh,44px)}
+  .stnums{gap:10px 24px}.stnums strong{font-size:clamp(28px,7vh,48px)}
+  .stin > img{max-height:30vh}
+  .stwho img{width:40px;height:40px}
+}
+@media (max-height:480px) and (min-width:700px){
+  .stin > img{display:none}
+  .stbars{padding-top:6px}.sttop{padding:4px 16px}
+}
+/* speaker page */
+.spkhead{display:flex;gap:28px;align-items:center;padding-block:40px 28px}
+.spkphoto{width:144px;height:144px;border-radius:3px;object-fit:cover;flex:none;background:var(--soft)}
+.spkphoto.initials{display:grid;place-items:center;font-family:Newsreader,Georgia,serif;font-size:48px;color:var(--mut)}
+.spkhead h1{margin:0 0 4px;font-size:clamp(30px,5vw,48px);line-height:1.08}
+.spkmeta{margin:10px 0 0;color:var(--mut);font-size:15px}
+.spklinks{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.spksec{margin-top:8px}
+@media(max-width:600px){.spkhead{flex-direction:column;align-items:flex-start;gap:16px;padding-block:28px 20px}.spkphoto{width:104px;height:104px}}
+a.pname{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line)}
+a.pname:hover{text-decoration-color:currentColor}
+.person-card strong a.pname{text-decoration:none}
+.person-card strong a.pname:hover{text-decoration:underline}
+.spksec + .spksec{margin-top:52px}
+.spksec{padding-bottom:8px}
+/* the main page has its own big search box, so the header one is redundant there (the button stays in the page so ⌘K still works) */
+body:has(.hm-search) #kbtn{display:none}

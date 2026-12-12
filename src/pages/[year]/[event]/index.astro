@@ -40,7 +40,7 @@ const topics = Object.entries(TOPICS).map(([k, v]) => ({ k, ...v, n: talks.filte
     <section id="featured">
       <div class="sechead"><h2>One from each room</h2><button type="button" class="linkbtn" data-shuffle="featured">Show others</button></div>
       <p class="secnote">A different talk from every track each time you visit.</p>
-            <div class="grid g3">
+            <div class={`grid g3${pools.length % 4 === 0 ? ' even4' : ''}`}>
         {pools.map(({ tr, ts }) => (
           <div class="pool" data-pool={tr.slug}>{ts.map((t, i) => <div class={`pick${i === 0 ? ' first' : ''}`}><TalkCard e={e} t={t} /></div>)}</div>
         ))}
@@ -50,7 +50,7 @@ const topics = Object.entries(TOPICS).map(([k, v]) => ({ k, ...v, n: talks.filte
     {(extra.paths ?? []).length > 0 && (
       <section class="sec">
         <div class="sechead"><h2>Where to start</h2><a href={b + 'summary/'}>All themes</a></div>
-        <p class="secnote">Five talks on one subject, in a sensible order.</p>
+        <p class="secnote">A few talks on one subject, in a sensible order.</p>
         <div class="pathcards">{extra.paths.map((p: any) => (
           <a href={`${b}topics/${({ evals: 'evals', cost: 'routing', facts: 'structure', security: 'safety', code: 'code', open: 'sovereignty', people: 'people' } as Record<string, string>)[p.slug]}/#start`}><strong>{p.title}</strong><span>{p.why}</span><small>{p.talks.length} talks</small></a>
         ))}</div>

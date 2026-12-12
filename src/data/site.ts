@@ -128,3 +128,7 @@ export const extraOf = (e: Event) => readJson(`content/${e.year}/${e.slug}-overv
 export const ideaSlug = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 
+
+/** One URL per person across conferences: accents, titles and punctuation do not matter. */
+export const personSlug = (name: string) => name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/^dr\.?\s+/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const personHref = (name: string) => `/speaker/${personSlug(name)}/`;

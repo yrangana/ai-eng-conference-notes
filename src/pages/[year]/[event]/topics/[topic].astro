@@ -24,7 +24,7 @@ const others = Object.entries(TOPICS).filter(([x]) => x !== k);
   <main class="band"><div class="wrap">
     {path && (
       <section id="start">
-        <div class="sechead"><h2>Start with these five</h2></div>
+        <div class="sechead"><h2>Start with these {path.talks.length}</h2></div>
         <p class="secnote">{path.why} In a sensible order.</p>
         <ol class="pathlist">{path.talks.map((s: string) => { const t = bySlug[s]; return t && (
           <li><a href={talkHref(e, t)}>

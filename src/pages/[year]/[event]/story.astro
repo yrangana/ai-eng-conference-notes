@@ -28,7 +28,7 @@ const cards: Card[] = [
     <div class="sttop"><a href={b}>{e.name}</a><span><button type="button" id="st-pause" aria-label="Pause">Pause</button><a href={b} aria-label="Close story">Close</a></span></div>
     {cards.map((c, i) => (
       <section class={`stcard st-${c.kind}`} hidden={i !== 0} aria-roledescription="slide" aria-label={`${i + 1} of ${cards.length}`}>
-        {c.kind === 'title' && <div class="stin"><p class="stkick">{e.dates}, {e.place}</p><h1>{e.name}</h1><p class="stlede">90 talks, in three minutes.</p><p class="sthint">Tap the right side for next. Left to go back.</p></div>}
+        {c.kind === 'title' && <div class="stin"><p class="stkick">{e.dates}, {e.place}</p><h1>{e.name}</h1><p class="stlede">{talks.length} talks, in three minutes.</p><p class="sthint">Tap the right side for next. Left to go back.</p></div>}
         {c.kind === 'theme' && <div class="stin">
           <p class="stkick">Theme {c.n} of 7</p><h2>{c.title}</h2><p class="stlede">{c.short}</p>
           {bySlug[c.slug]?.data.slides && <img src={slideSrc(bySlug[c.slug].data.slides, 0, false)} alt="" loading="lazy" />}
@@ -38,7 +38,7 @@ const cards: Card[] = [
           <a class="stwho" href={talkHref(e, bySlug[c.slug])}>{face(c.slug) && <img src={face(c.slug)} alt="" />}<span><strong>{who(c.slug)}</strong><small>{bySlug[c.slug].data.title}</small></span></a></div>}
         {c.kind === 'numbers' && <div class="stin"><p class="stkick">Numbers from the stage</p><div class="stnums">{c.items.map((n: any) => <div><strong>{n.n}</strong><span>{n.what}</span></div>)}</div></div>}
         {c.kind === 'end' && <div class="stin"><h2>That's the gist.</h2><p class="stlede">Every talk has its own notes, slides and speaker links.</p>
-          <div class="stlinks"><a class="btn" href={`${b}summary/`}>Read the summary</a><a class="btn ghost" href={`${b}talks/`}>Browse all 90 talks</a></div></div>}
+          <div class="stlinks"><a class="btn" href={`${b}summary/`}>Read the summary</a><a class="btn ghost" href={`${b}talks/`}>Browse all {talks.length} talks</a></div></div>}
       </section>
     ))}
     <button type="button" class="stnav stprev" aria-label="Previous"></button>

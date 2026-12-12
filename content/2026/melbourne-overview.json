@@ -1,0 +1,631 @@
+{
+ "quotes": [
+  {
+   "talk": "geoff-huntley-everything-is-a-factory",
+   "text": "Removing waste from your systems and processes is a bigger accelerator than AI itself."
+  },
+  {
+   "talk": "anannya-roy-chowdhury-multi-agent-hidden-cost",
+   "text": "The cheapest LLM call is the one you never make."
+  },
+  {
+   "talk": "matthew-gillard-cobol-knowledge-layer",
+   "text": "The model isn't the bottleneck. Context is."
+  },
+  {
+   "talk": "avni-bhatt-small-model-beat-llm",
+   "text": "Three cups of tea a day? Just use the big model."
+  },
+  {
+   "talk": "sarah-sachs-token-town-compute-strategy",
+   "text": "You should be ready to walk at all times."
+  },
+  {
+   "talk": "balram-singh-19cabs-ai-as-the-team",
+   "text": "Most companies add AI as a feature. I used AI as the team."
+  },
+  {
+   "talk": "panel-ai-case-studies",
+   "text": "You can't replace five seniors with five juniors with AI."
+  },
+  {
+   "talk": "theo-adis-regulatory-ai-evidence-by-design",
+   "text": "Speed is easy. Proving control is hard."
+  },
+  {
+   "talk": "andy-kelk-afraid-of-becoming-junior",
+   "text": "Your most cautious engineers are your early warning system."
+  },
+  {
+   "talk": "sergey-iakovlev-sahil-bahl-canva-support-langfuse",
+   "text": "Traces became the language we speak."
+  },
+  {
+   "talk": "michael-zhang-myob-zero-to-production",
+   "text": "When in doubt, ask the user, not the model."
+  },
+  {
+   "talk": "josh-gillies-death-of-documentation",
+   "text": "We stop writing what the code does. We write why it exists."
+  },
+  {
+   "talk": "chris-rickard-legacy-agentic-discovery",
+   "text": "An existing code base is a crime scene."
+  },
+  {
+   "talk": "moin-zaman-smartscrub-deidentification",
+   "text": "Placeholders are not just strings. They are contracts."
+  },
+  {
+   "talk": "inga-pflaumer-safe-ai-experimentation-founders",
+   "text": "It is not about lowering standards. It's about raising the floor."
+  },
+  {
+   "talk": "bojan-zivic-ai-control-plane",
+   "text": "Give your agents the window, not the keys. Let policy, not the model, hold the line."
+  },
+  {
+   "talk": "prem-pillai-constitutional-prompting",
+   "text": "You can debug a spec; you cannot debug vibes."
+  },
+  {
+   "talk": "jack-rudenko-multi-model-measure",
+   "text": "Consensus is cheap. The value is in disagreement."
+  },
+  {
+   "talk": "george-cameron-state-of-model-landscape",
+   "text": "They're not the model, they're the model and the harness."
+  },
+  {
+   "talk": "annie-vella-craft-time-of-agents",
+   "text": "We feel more productive, but the very things that made the work feel like a craft are starting to erode."
+  },
+  {
+   "talk": "eric-grigson-paul-hughes-culture-first-ai",
+   "text": "AI is an intensifier."
+  },
+  {
+   "talk": "aj-fisher-faster-models-beat-smarter",
+   "text": "It's not just how smart is the model, but how fast is your loop?"
+  },
+  {
+   "talk": "mike-chambers-agents-dont-like-apis",
+   "text": "The tools that we provide it are essentially the agent's UI."
+  },
+  {
+   "talk": "nick-beaugeard-spec-driven-development",
+   "text": "AI changed who writes the code. It doesn't change who owns the decisions."
+  },
+  {
+   "talk": "jason-cornwall-ai-coding-tools-constraints",
+   "text": "Every system has exactly one constraint."
+  },
+  {
+   "talk": "abdul-karim-application-layer-research-lab",
+   "text": "Stop owning the components. Own the measurement layer around them."
+  },
+  {
+   "talk": "vamsi-ramakrishnan-rust-sdk-gemini-live",
+   "text": "The latency budget IS the architecture"
+  },
+  {
+   "talk": "theodoros-galanos-ai-cant-engineer-aecbench",
+   "text": "A number earns trust only when its bindings survive review."
+  },
+  {
+   "talk": "daniel-rodgers-pryor-fully-automated-engineering",
+   "text": "Claude reads the docs even if your colleagues don't."
+  }
+ ],
+ "agreed": [
+  {
+   "claim": "Keep agent safety in policy and permissions outside the model, not in the prompt.",
+   "talks": [
+    "adesh-gairola-kill-the-god-agent",
+    "mal-curtis-llms-fall-for-stories",
+    "bojan-zivic-ai-control-plane",
+    "daizen-ikehara-defending-privileged-agent",
+    "jeffrey-aven-infrastructure-as-data"
+   ]
+  },
+  {
+   "claim": "Most work doesn't need a frontier model. Route the easy cases to something smaller, or to plain code.",
+   "talks": [
+    "stephen-sennett-matching-models-to-tasks",
+    "avni-bhatt-small-model-beat-llm",
+    "dave-hall-not-everything-needs-llm",
+    "sarah-sachs-token-town-compute-strategy",
+    "anannya-roy-chowdhury-multi-agent-hidden-cost"
+   ]
+  },
+  {
+   "claim": "Coding agents get better from tighter feedback loops, not better prompts.",
+   "talks": [
+    "moss-ebeling-close-your-agentic-loop",
+    "aj-fisher-faster-models-beat-smarter",
+    "jakub-riedl-agents-md-learning-loop",
+    "jack-mcnicol-agentic-self-healing",
+    "daniel-rodgers-pryor-fully-automated-engineering"
+   ]
+  },
+  {
+   "claim": "Code is now cheap to write. Reviewing and verifying it is the new bottleneck.",
+   "talks": [
+    "david-lewis-slop-standards-problem",
+    "annie-vella-craft-time-of-agents",
+    "krishna-kanth-mundada-the-ai-tax",
+    "andy-kelk-afraid-of-becoming-junior",
+    "daniel-rodgers-pryor-fully-automated-engineering"
+   ]
+  },
+  {
+   "claim": "Start evals with cheap deterministic checks, and don't trust an LLM judge until it is checked against people.",
+   "talks": [
+    "tanya-dixit-evaluation-precedes-evolution",
+    "justin-barias-stop-vibing-agents",
+    "yicheng-guo-rea-hallucination-evals",
+    "sergey-iakovlev-sahil-bahl-canva-support-langfuse",
+    "jack-rudenko-multi-model-measure"
+   ]
+  },
+  {
+   "claim": "Get the context and the source of truth right before scaling AI.",
+   "talks": [
+    "geoff-huntley-everything-is-a-factory",
+    "matthew-gillard-cobol-knowledge-layer",
+    "balram-singh-19cabs-ai-as-the-team",
+    "nick-beaugeard-spec-driven-development",
+    "josh-gillies-death-of-documentation"
+   ]
+  },
+  {
+   "claim": "AI doesn't turn a junior into a senior, so keep hiring and teaching juniors.",
+   "talks": [
+    "panel-ai-case-studies",
+    "panel-engineering-reality-judgment",
+    "krishna-kanth-mundada-the-ai-tax"
+   ]
+  }
+ ],
+ "disagreed": [
+  {
+   "on": "Writing documentation",
+   "note": "Different kinds of docs: prose that describes what code does, versus written practices that agents enforce as rules.",
+   "a": {
+    "talk": "josh-gillies-death-of-documentation",
+    "stance": "Static docs go stale and mislead agents. Generate docs from code and specs on demand, and only write down the why, as ADRs."
+   },
+   "b": {
+    "talk": "daniel-rodgers-pryor-fully-automated-engineering",
+    "stance": "Documentation became a linting rule: critic agents enforce it, so people at Stile now write docs and keep them up to date."
+   }
+  },
+  {
+   "on": "How much coding agents speed up delivery",
+   "note": "Different settings: a large organisation where coding is a small slice of the work, versus a team that rebuilt its process around cloud agents.",
+   "a": {
+    "talk": "jason-cornwall-ai-coding-tools-constraints",
+    "stance": "Coding is about 15% of engineering time, so SEEK saw only a modest uplift until it fixed other constraints like build waits."
+   },
+   "b": {
+    "talk": "daniel-rodgers-pryor-fully-automated-engineering",
+    "stance": "With agents running on CI triggers, Stile shipped about 3 to 4 times as many PRs at roughly flat headcount."
+   }
+  },
+  {
+   "on": "Mandating AI",
+   "note": "Culture Amp mandated only after the gap between pioneers and everyone else started breaking team collaboration.",
+   "a": {
+    "talk": "eric-grigson-paul-hughes-culture-first-ai",
+    "stance": "Culture Amp now asks all engineers to adopt agentic engineering, to raise the floor."
+   },
+   "b": {
+    "talk": "andy-kelk-afraid-of-becoming-junior",
+    "stance": "Choose experimentation over mandates, protect peer learning, and listen to your most cautious engineers."
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "n": "82%",
+   "what": "cheaper per game, with the same agents",
+   "talk": "anannya-roy-chowdhury-multi-agent-hidden-cost"
+  },
+  {
+   "n": "75%",
+   "what": "of Notion AI traffic handled by its Auto model",
+   "talk": "sarah-sachs-token-town-compute-strategy"
+  },
+  {
+   "n": "~300x",
+   "what": "fewer tokens for the same question after redesigning the tools",
+   "talk": "mike-chambers-agents-dont-like-apis"
+  },
+  {
+   "n": "89.1% vs 65.0%",
+   "what": "Claude Code session success with planning versus one-shot",
+   "talk": "dave-slutzkin-coding-agent-logs"
+  },
+  {
+   "n": "96.6% vs 28.2%",
+   "what": "correct-SDK rate for Gemini 3.1 Pro with an agent skill versus without",
+   "talk": "mark-mcdonald-sdks-agentic-era"
+  },
+  {
+   "n": "+242%",
+   "what": "production incidents per PR against the pre-AI baseline (Faros AI)",
+   "talk": "krishna-kanth-mundada-the-ai-tax"
+  },
+  {
+   "n": "~US$212 vs ~US$30,000",
+   "what": "a year to route 100,000 tickets: BERT plus small LLMs versus all-Opus",
+   "talk": "dave-hall-not-everything-needs-llm"
+  },
+  {
+   "n": "$1.25",
+   "what": "and ten minutes per textbook chapter draft, versus about $500k and 5 weeks before",
+   "talk": "daniel-rodgers-pryor-fully-automated-engineering"
+  }
+ ],
+ "summary": {
+  "intro": "Across two days the focus sat less on which model to use and more on the system built around it. Speakers agreed that safety belongs in policy and permissions outside the model, that most work can go to smaller models or plain code, and that coding agents improve through feedback loops rather than better prompts. With code now cheap to write, review and verification became the bottleneck, which put evals, traces and clear sources of truth at the centre. Leadership talks turned the same lens on people: protecting learning, juniors and wellbeing as the work shifts from writing code to judging it.",
+  "themes": [
+   {
+    "title": "Evals are the measurement layer",
+    "points": [
+     [
+      "Own the measurement layer around the components, not the components.",
+      "abdul-karim-application-layer-research-lab"
+     ],
+     [
+      "Self-improving agents optimise whatever the rubric says, so make it precise first.",
+      "tanya-dixit-evaluation-precedes-evolution"
+     ],
+     [
+      "Start with deterministic code graders and use LLM judges sparingly.",
+      "justin-barias-stop-vibing-agents"
+     ],
+     [
+      "Rules, human labels and an aligned LLM judge took user-reported hallucinations to zero.",
+      "yicheng-guo-rea-hallucination-evals"
+     ],
+     [
+      "Use many narrow judges, calibrated against humans and watched for trends.",
+      "sergey-iakovlev-sahil-bahl-canva-support-langfuse"
+     ],
+     [
+      "Judges favour their own model family, so test the work instead of asking a model.",
+      "jack-rudenko-multi-model-measure"
+     ],
+     [
+      "Stop running costly evals once you are confident which option wins.",
+      "ron-au-multi-armed-bandits-evals"
+     ],
+     [
+      "Trace every failure to the part of the task world that broke, verifiers included.",
+      "theodoros-galanos-ai-cant-engineer-aecbench"
+     ]
+    ],
+    "short": "Own the evals around the model, and check judges before trusting them.",
+    "topic": "evals"
+   },
+   {
+    "title": "Context and structure come first",
+    "points": [
+     [
+      "Remove waste and set single sources of truth before scaling AI.",
+      "geoff-huntley-everything-is-a-factory"
+     ],
+     [
+      "Documenting 2,000+ COBOL jobs worked once the context was built first.",
+      "matthew-gillard-cobol-knowledge-layer"
+     ],
+     [
+      "The spec is the source of truth and the code is a build artifact.",
+      "nick-beaugeard-spec-driven-development"
+     ],
+     [
+      "Generate docs from code and specs; humans record the why in ADRs.",
+      "josh-gillies-death-of-documentation"
+     ],
+     [
+      "Write prompts as policy, with a workflow and a typed output contract.",
+      "prem-pillai-constitutional-prompting"
+     ],
+     [
+      "Capture sources, decisions and human review as the workflow runs.",
+      "theo-adis-regulatory-ai-evidence-by-design"
+     ],
+     [
+      "Deterministic steps like consent checks run as state machines and regex, not an LLM.",
+      "vamsi-ramakrishnan-rust-sdk-gemini-live"
+     ]
+    ],
+    "short": "Fix the sources of truth, then let the model work from them.",
+    "topic": "structure"
+   },
+   {
+    "title": "Right-size the model, and the call",
+    "points": [
+     [
+      "Try mid-range models first and retry on frontier only when needed.",
+      "stephen-sennett-matching-models-to-tasks"
+     ],
+     [
+      "A fine-tuned small model with a locked schema beat a frontier LLM on cost, speed and consistency.",
+      "avni-bhatt-small-model-beat-llm"
+     ],
+     [
+      "A BERT classifier routes tickets for a fraction of an all-Opus setup.",
+      "dave-hall-not-everything-needs-llm"
+     ],
+     [
+      "Notion's Auto model picks a model per task and stays free to switch providers.",
+      "sarah-sachs-token-town-compute-strategy"
+     ],
+     [
+      "Routing obvious moves to code made a two-agent game 82% cheaper.",
+      "anannya-roy-chowdhury-multi-agent-hidden-cost"
+     ],
+     [
+      "Outcome-shaped tools answered in about 50 tokens instead of 15,000.",
+      "mike-chambers-agents-dont-like-apis"
+     ],
+     [
+      "A fast model in a tight test loop can finish before a smarter, slower one.",
+      "aj-fisher-faster-models-beat-smarter"
+     ]
+    ],
+    "short": "Send most work to smaller models or plain code, and shrink what each call costs.",
+    "topic": "routing"
+   },
+   {
+    "title": "Safety lives outside the model",
+    "points": [
+     [
+      "Scope, Sign, Stop: deterministic policy gates that cannot be prompt-injected.",
+      "adesh-gairola-kill-the-god-agent"
+     ],
+     [
+      "Injection works because the model continues a story, so defend in rails outside it.",
+      "mal-curtis-llms-fall-for-stories"
+     ],
+     [
+      "Grant fine-grained permissions at runtime and strip them after each task.",
+      "daizen-ikehara-defending-privileged-agent"
+     ],
+     [
+      "A policy on each tool call turned a real prompt injection into a denied call.",
+      "bojan-zivic-ai-control-plane"
+     ],
+     [
+      "Policy gates replace review cycles for agents changing infrastructure.",
+      "jeffrey-aven-infrastructure-as-data"
+     ],
+     [
+      "MYOB started read-only and wrapped its assistant in eight security layers.",
+      "michael-zhang-myob-zero-to-production"
+     ],
+     [
+      "Developers' own coding agents are now a supply-chain risk.",
+      "pas-apicella-ai-red-teaming-practice"
+     ],
+     [
+      "The risk in general AI tools sits in how each person uses them, session by session.",
+      "hamish-songsmith-governance-agentic-era"
+     ]
+    ],
+    "short": "Put permissions and policy gates around agents, because prompts can be rewritten.",
+    "topic": "safety"
+   },
+   {
+    "title": "Coding agents need feedback, not just prompts",
+    "points": [
+     [
+      "The biggest results come from better feedback, not better prompts.",
+      "moss-ebeling-close-your-agentic-loop"
+     ],
+     [
+      "Planned sessions succeeded far more often than one-shot ones.",
+      "dave-slutzkin-coding-agent-logs"
+     ],
+     [
+      "Build a learning loop instead of perfecting AGENTS.md.",
+      "jakub-riedl-agents-md-learning-loop"
+     ],
+     [
+      "Self-healing only works on a healthy codebase with strict back-pressure.",
+      "jack-mcnicol-agentic-self-healing"
+     ],
+     [
+      "Slop is cheap to produce but expensive to verify, so set explicit standards.",
+      "david-lewis-slop-standards-problem"
+     ],
+     [
+      "Cloud agents on CI triggers raised PR throughput 3 to 4 times and made humans the bottleneck.",
+      "daniel-rodgers-pryor-fully-automated-engineering"
+     ],
+     [
+      "Build the system that checks what non-engineers ship, rather than reading every line.",
+      "ben-taylor-engineering-without-reading-code"
+     ],
+     [
+      "Fixing the merge queue cut 90th-percentile merge time from 16 hours to under 3 minutes.",
+      "ally-macdonald-building-frameworks-systems"
+     ]
+    ],
+    "short": "Close the loop with tests and checks, and plan before the agent codes.",
+    "topic": "code"
+   },
+   {
+    "title": "Open, local and edge models",
+    "points": [
+     [
+      "Open weights stay about 3 to 9 months behind proprietary models.",
+      "george-cameron-state-of-model-landscape"
+     ],
+     [
+      "Open-weight Kimi K2.6 matched GPT-5.2 on Notion's own evals.",
+      "sarah-sachs-token-town-compute-strategy"
+     ],
+     [
+      "Learn one local runner, run small models first and escalate to the cloud.",
+      "simon-knox-ai-after-apocalypse"
+     ],
+     [
+      "Pool idle devices into one local, OpenAI-compatible API.",
+      "mic-neale-mesh-llm-spare-compute"
+     ],
+     [
+      "Quantization is the biggest single win for edge models.",
+      "shivay-lamba-edge-model-compression"
+     ],
+     [
+      "On the edge, memory and prefill limit you more than token speed.",
+      "jeremy-kelaher-edge-ai-device-control"
+     ],
+     [
+      "Open-weight models run locally are a practical privacy option.",
+      "nick-lothian-privacy-with-ai"
+     ],
+     [
+      "The case for more Australian models, not a single government one.",
+      "panel-governance-ethics"
+     ]
+    ],
+    "short": "Open weights trail closely, and small local models are a real fallback.",
+    "topic": "sovereignty"
+   },
+   {
+    "title": "People, craft and teams",
+    "points": [
+     [
+      "Work is shifting from creating code to verifying it, and flow is suffering.",
+      "annie-vella-craft-time-of-agents"
+     ],
+     [
+      "Engineers resisting AI often fear becoming junior again.",
+      "andy-kelk-afraid-of-becoming-junior"
+     ],
+     [
+      "Use AI to learn and practise, not just to have work done for you.",
+      "jeremy-howard-growing-on-purpose"
+     ],
+     [
+      "AI accelerates whatever trajectory you're on, burnout included.",
+      "navin-keswani-beat-burnout-flourishing"
+     ],
+     [
+      "AI's hidden costs come as a speed tax, a skill tax and a scale tax.",
+      "krishna-kanth-mundada-the-ai-tax"
+     ],
+     [
+      "Coding is about 15% of the work, so find the real constraint.",
+      "jason-cornwall-ai-coding-tools-constraints"
+     ],
+     [
+      "You don't have seniors tomorrow unless you have juniors today.",
+      "panel-engineering-reality-judgment"
+     ],
+     [
+      "AI is an intensifier, and a strong engineering culture kept PR sizes in check.",
+      "eric-grigson-paul-hughes-culture-first-ai"
+     ]
+    ],
+    "short": "The work is moving from writing code to judgement, and people need room to adapt.",
+    "topic": "people"
+   }
+  ]
+ },
+ "paths": [
+  {
+   "slug": "evals",
+   "title": "New to evals",
+   "why": "From owning the measurement layer to judges you can trust.",
+   "talks": [
+    "abdul-karim-application-layer-research-lab",
+    "justin-barias-stop-vibing-agents",
+    "tanya-dixit-evaluation-precedes-evolution",
+    "yicheng-guo-rea-hallucination-evals",
+    "sergey-iakovlev-sahil-bahl-canva-support-langfuse",
+    "jack-rudenko-multi-model-measure"
+   ]
+  },
+  {
+   "slug": "code",
+   "title": "Running coding agents in a team",
+   "why": "What the logs show, how to close the loop, and what changes when agents ship most of the code.",
+   "talks": [
+    "dave-slutzkin-coding-agent-logs",
+    "moss-ebeling-close-your-agentic-loop",
+    "jakub-riedl-agents-md-learning-loop",
+    "jack-mcnicol-agentic-self-healing",
+    "david-lewis-slop-standards-problem",
+    "daniel-rodgers-pryor-fully-automated-engineering"
+   ]
+  },
+  {
+   "slug": "people",
+   "title": "Leading through the change",
+   "why": "What AI is doing to engineers' work, and how leaders can respond.",
+   "talks": [
+    "annie-vella-craft-time-of-agents",
+    "andy-kelk-afraid-of-becoming-junior",
+    "jason-cornwall-ai-coding-tools-constraints",
+    "krishna-kanth-mundada-the-ai-tax",
+    "eric-grigson-paul-hughes-culture-first-ai",
+    "navin-keswani-beat-burnout-flourishing"
+   ]
+  },
+  {
+   "slug": "security",
+   "title": "Agent security in practice",
+   "why": "Why prompts can't hold the line, and the permissions and gates that can.",
+   "talks": [
+    "mal-curtis-llms-fall-for-stories",
+    "adesh-gairola-kill-the-god-agent",
+    "daizen-ikehara-defending-privileged-agent",
+    "bojan-zivic-ai-control-plane",
+    "michael-zhang-myob-zero-to-production",
+    "pas-apicella-ai-red-teaming-practice"
+   ]
+  },
+  {
+   "slug": "cost",
+   "title": "Spending fewer tokens",
+   "why": "Routing, smaller models and better tools that cut cost without losing quality.",
+   "talks": [
+    "stephen-sennett-matching-models-to-tasks",
+    "sarah-sachs-token-town-compute-strategy",
+    "anannya-roy-chowdhury-multi-agent-hidden-cost",
+    "mike-chambers-agents-dont-like-apis",
+    "dave-hall-not-everything-needs-llm",
+    "avni-bhatt-small-model-beat-llm"
+   ]
+  },
+  {
+   "slug": "open",
+   "title": "Open, local and edge models",
+   "why": "Where open models stand, and running them on hardware you control.",
+   "talks": [
+    "george-cameron-state-of-model-landscape",
+    "simon-knox-ai-after-apocalypse",
+    "mic-neale-mesh-llm-spare-compute",
+    "shivay-lamba-edge-model-compression",
+    "jeremy-kelaher-edge-ai-device-control"
+   ]
+  },
+  {
+   "slug": "facts",
+   "title": "Legacy code and sources of truth",
+   "why": "Getting the context right before asking agents to understand or change old systems.",
+   "talks": [
+    "geoff-huntley-everything-is-a-factory",
+    "matthew-gillard-cobol-knowledge-layer",
+    "chris-rickard-legacy-agentic-discovery",
+    "josh-gillies-death-of-documentation",
+    "nick-beaugeard-spec-driven-development"
+   ]
+  }
+ ]
+}

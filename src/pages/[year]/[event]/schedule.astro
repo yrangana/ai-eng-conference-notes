@@ -11,7 +11,9 @@ const mins = (s: string) => { const [h, m] = s.split(':').map(Number); return h 
 const days = e.days.map((d) => {
   const ts = talks.filter((t) => t.data.day === d.day);
   const slots = [...new Set(ts.map((t) => t.data.time))];
-  return { ...d, slots: slots.map((s, i) => ({ s, gap: i > 0 && mins(s) - mins(slots[i - 1]) >= 45, items: ts.filter((t) => t.data.time === s) })) };
+  // parallel rooms that day, in track order; a lone talk keeps its room's column
+  const rooms = e.tracks.map((x) => x.name).filter((r) => r !== 'Keynote' && ts.some((t) => t.data.room === r));
+  return { ...d, rooms, slots: slots.map((s, i) => ({ s, gap: i > 0 && mins(s) - mins(slots[i - 1]) >= 45, items: ts.filter((t) => t.data.time === s) })) };
 });
 ---
 <Base title={`Schedule · ${e.name}`} description={`${e.name} schedule.`}>
@@ -26,7 +28,7 @@ const days = e.days.map((d) => {
         {d.slots.map(({ s, gap, items }) => (
           <>
             {gap && <div class="brk">Break</div>}
-            <div class="slot"><div class="t">{s}</div><div class={`slotgrid n${items.length}`}>{items.map((t) => <TalkCard e={e} t={t} variant="mini" />)}</div></div>
+            <div class="slot"><div class="t">{s}</div><div class={`slotgrid ${items.every((t) => t.data.room === 'Keynote') ? 'n1' : 'cols'}`} style={`--cols:${Math.max(1, d.rooms.length)}`}>{items.map((t) => t.data.room === 'Keynote' ? <TalkCard e={e} t={t} variant="mini" /> : <div class="cell" style={`--col:${d.rooms.indexOf(t.data.room) + 1}`}><TalkCard e={e} t={t} variant="mini" /></div>)}</div></div>
           </>
         ))}
       </section>
