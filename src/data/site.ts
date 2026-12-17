@@ -92,7 +92,7 @@ export function talkSchema(e: Event, t: Talk, site: URL, image?: string) {
     {
       '@type': 'Article', '@id': url + '#notes', headline: d.title, description: d.summary, url,
       inLanguage: 'en', isAccessibleForFree: true, ...(image ? { image: abs(image, site) } : {}),
-      datePublished: x.published, dateModified: x.updated ?? x.published,
+      datePublished: `${x.published}T00:00:00Z`, dateModified: `${x.updated ?? x.published}T00:00:00Z`,
       author: { '@type': 'Person', name: 'yrangana', url: 'https://github.com/yrangana' },
       license: 'https://creativecommons.org/licenses/by/4.0/', ...(d.officialPage ? { isBasedOn: d.officialPage } : {}),
       about: {
