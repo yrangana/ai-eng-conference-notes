@@ -77,7 +77,9 @@ export function eventSchema(e: Event, site: URL) {
   const x = e as any;
   return {
     '@type': 'Event', '@id': abs(eventBase(e) + '#event', site), name: e.name,
+    description: `Unofficial notes on the talks from ${e.name}, ${e.place}.`, image: abs('/og-default.jpg', site),
     startDate: x.start, endDate: x.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
     location: { '@type': 'Place', name: e.place, address: e.place },
     organizer: { '@type': 'Organization', name: x.organizer, url: x.official }, url: x.official,
   };
