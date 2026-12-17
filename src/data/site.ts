@@ -87,11 +87,12 @@ export function eventSchema(e: Event, site: URL) {
 export function talkSchema(e: Event, t: Talk, site: URL, image?: string) {
   const d = t.data, x = e as any, url = abs(talkHref(e, t), site);
   const start = `${dayDate(e, d.day)}T${d.time}:00${x.tz}`;
-  const people = d.links.map((p) => ({ '@type': 'Person', name: p.name, ...(p.linkedin ? { sameAs: [p.linkedin] } : {}) }));
+  const people = d.links.map((p) => ({ '@type': 'Person', '@id': abs(personHref(p.name), site) + '#person', name: p.name, ...(p.linkedin ? { sameAs: [p.linkedin] } : {}) }));
   return [
     {
       '@type': 'Article', '@id': url + '#notes', headline: d.title, description: d.summary, url,
       inLanguage: 'en', isAccessibleForFree: true, ...(image ? { image: abs(image, site) } : {}),
+      datePublished: x.published, dateModified: x.updated ?? x.published,
       author: { '@type': 'Person', name: 'yrangana', url: 'https://github.com/yrangana' },
       license: 'https://creativecommons.org/licenses/by/4.0/', ...(d.officialPage ? { isBasedOn: d.officialPage } : {}),
       about: {

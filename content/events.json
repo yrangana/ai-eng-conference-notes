@@ -73,7 +73,9 @@
   "start": "2026-12-07",
   "end": "2026-12-08",
   "tz": "+11:00",
-  "organizer": "Web Directions"
+  "organizer": "Web Directions",
+  "published": "2026-12-08",
+  "updated": "2026-12-09"
  },
  {
   "year": "2026",
@@ -139,6 +141,8 @@
   "start": "2026-06-03",
   "end": "2026-06-04",
   "tz": "+10:00",
-  "organizer": "Web Directions"
+  "organizer": "Web Directions",
+  "published": "2026-12-13",
+  "updated": "2026-12-13"
  }
 ]

@@ -39,7 +39,10 @@ const jsonld = [{
   '@type': 'Person', '@id': url + '#person', name: person.name, url,
   ...(person.title && { jobTitle: person.title }),
   ...(person.employer && { worksFor: { '@type': 'Organization', name: person.employer } }),
+  ...(person.photo && { image: new URL(person.photo, site).href }),
   sameAs: [person.linkedin, person.page].filter(Boolean),
+  // the notes on each of their talks, so the person and the talks link up
+  subjectOf: seen.flatMap((s) => s.talks.map((t) => ({ '@id': new URL(`${eventBase(s.e)}${slugOf(t.id)}/`, site).href + '#notes' }))),
 }];
 ---
 <Base title={`${person.name} · Conference notes`} description={`${person.name}${role ? ` (${role})` : ''}: ${total} talk${total > 1 ? 's' : ''} at ${where.join(' and ')}, with notes and slides.`} jsonld={jsonld}>

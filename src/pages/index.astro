@@ -22,7 +22,7 @@ const monthOf = (e: any) => new Date(`${e.start}T00:00:00Z`).toLocaleString('en-
 const city = (e: any) => e.name.replace(/^AI Engineer /, '').replace(/ \d{4}$/, '');
 const topicRows = Object.entries(TOPICS).filter(([k]) => chrono.some((c) => c.themes[k]));
 ---
-<Base title="Conference notes" description="Unofficial notes from AI engineering conferences, talk by talk.">
+<Base title={`AI Engineer ${cards.map((c) => city(c.e)).join(' and ')} ${[...new Set(cards.map((c) => (c.e as any).year))].join(' and ')}: talk notes and slides`} description={`Unofficial notes and slides from all ${total} talks at ${chrono.map((c) => c.e.name).join(' and ')}, talk by talk.`}>
   <header class="band"><div class="wrap mast hm-mast">
     <h1>Conference notes</h1>
     <p class="lede">Unofficial notes from AI engineering conferences, talk by talk.</p>
