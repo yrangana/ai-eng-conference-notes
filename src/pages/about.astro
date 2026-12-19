@@ -1,19 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import { REPO, EVENTS, eventBase } from '../data/site';
+import { REPO, EVENTS, eventBase, MAINTAINER } from '../data/site';
 ---
-<Base title="About · Conference notes" description="What these notes are, how they're made, and how to correct them.">
+<Base title="About · Conference notes" description="What these notes are, who maintains them, how they're made, and how to correct or add to them.">
   <header class="band"><div class="wrap mast"><h1>About</h1></div></header>
   <main class="band"><div class="wrap"><div class="body about">
     <h2>What this is</h2>
-    <p>Unofficial notes from AI engineering conferences, one page per talk: a summary, the main points, a few slides and links to the speakers. They're not endorsed by the organisers or the speakers.</p>
+    <p>Unofficial, independent notes from AI engineering conferences, one page per talk: a summary, the main points, a few slides and links to the speakers. They're not endorsed by the organisers or the speakers.</p>
+    <h2>Who maintains it</h2>
+    <p>Site built and maintained by <a href={MAINTAINER.url} rel="author">{MAINTAINER.name}</a>. The talks belong to their speakers; this site only summarises them. Others can add and correct notes too: see the <a href="/contributors/">contributors</a> page.</p>
     <h2>How it's made</h2>
     <p>An AI agent followed the conference's live captions and slide feed (the organiser's AgentPass) and wrote up each talk. Speech-to-text gets names and numbers wrong sometimes. Each talk's official page on Web Directions has its abstract.</p>
     <h2>Corrections and removals</h2>
     <p>If something's wrong, or you'd like your talk, slides or photo taken down, <a href={`${REPO}/issues/new/choose`}>open an issue</a>. Removals happen first, questions later.</p>
-    <h2>Licence</h2>
-    <p>Notes are <a href={`${REPO}/blob/main/LICENSE-CONTENT.md`}>CC BY 4.0</a> and the code is <a href={`${REPO}/blob/main/LICENSE`}>MIT</a>. Slides and photos belong to their speakers and organisers and aren't covered by these licences.</p>
+    <h2>Licences</h2>
+    <p>The notes are licensed <a href={`${REPO}/blob/main/LICENSE-CONTENT.md`}>CC BY 4.0</a>: you can share and adapt them, including commercially, as long as you credit this site. The code is licensed <a href={`${REPO}/blob/main/LICENSE`}>MIT</a>. Slides and photos belong to their speakers and organisers and aren't covered by either licence.</p>
     <h2>Thanks</h2>
-    <p>To every speaker, and to <a href="https://webdirections.org/ai-engineer/">Web Directions</a> for running {EVENTS.map((e, i) => <>{i > 0 && ', '}<a href={eventBase(e)}>{e.name}</a></>)} and publishing open conference data. Made by <a href="https://github.com/yrangana">@yrangana</a>; <a href={REPO}>source on GitHub</a>.</p>
+    <p>To every speaker, and to <a href="https://webdirections.org/ai-engineer/">Web Directions</a> for running {EVENTS.map((e, i) => <>{i > 0 && ', '}<a href={eventBase(e)}>{e.name}</a></>)} and publishing open conference data. <a href={REPO}>Source on GitHub</a>.</p>
   </div></div></main>
 </Base>

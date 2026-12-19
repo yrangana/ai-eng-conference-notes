@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { REPO, EVENTS, eventBase } from '../data/site';
+import { REPO, EVENTS, eventBase, MAINTAINER, NOTES_LICENSE } from '../data/site';
 const indexes = EVENTS.map((e) => eventBase(e) + 'search.json');
 import { ClientRouter } from 'astro:transitions';
 interface Props { title: string; description: string; image?: string; type?: 'website' | 'article'; jsonld?: object[]; md?: string }
@@ -9,7 +9,8 @@ const site = Astro.site!;
 const ogImage = new URL(image ?? '/og-default.jpg', site);
 const graph = [
   { '@type': 'WebSite', '@id': new URL('/#site', site).href, name: 'Conference notes', url: site.href,
-    description: 'Unofficial notes from AI engineering conferences, talk by talk.',
+    description: 'Unofficial, independent notes from AI engineering conferences, talk by talk.',
+    creator: MAINTAINER, maintainer: { '@id': MAINTAINER['@id'] }, license: NOTES_LICENSE,
     potentialAction: { '@type': 'SearchAction', target: new URL('/2026/sydney/talks/?q={query}', site).href.replace('%7Bquery%7D', '{query}'), 'query-input': 'required name=query' } },
   ...jsonld,
 ];
@@ -93,8 +94,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </dialog>
   <slot />
   <footer class="band"><div class="wrap">
-    <p>Unofficial notes, written with AI help from captions and slides. Not endorsed by the organisers or speakers.</p>
-    <p><a href="/about/">About these notes</a>. <a href={`${REPO}/issues/new/choose`}>Report a mistake or ask for removal</a>. Notes <a href={`${REPO}/blob/main/LICENSE-CONTENT.md`}>CC BY 4.0</a>, code <a href={`${REPO}/blob/main/LICENSE`}>MIT</a>. Slides belong to their owners.</p>
+    <p>Unofficial, independent notes, written with AI help from captions and slides. Not endorsed by the organisers or speakers.</p>
+    <p>Site built and maintained by <a href="https://yasirurangana.com" rel="author">Yasiru Rangana</a>.</p>
+    <p><a href="/about/">About these notes</a>. <a href="/contributors/">Contributors</a>. <a href={`${REPO}/issues/new/choose`}>Report a mistake or ask for removal</a>.</p>
+    <p>The notes are licensed <a href={`${REPO}/blob/main/LICENSE-CONTENT.md`}>CC BY 4.0</a> and the code <a href={`${REPO}/blob/main/LICENSE`}>MIT</a>. Slides and photos belong to their owners.</p>
   </div></footer>
   <script>
     function bindTheme() {

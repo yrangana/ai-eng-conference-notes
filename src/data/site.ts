@@ -3,6 +3,12 @@ import events from '../../content/events.json';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export const REPO = 'https://github.com/yrangana/ai-eng-conference-notes';
+/** Who built and maintains the site. Not the author of any talk: speakers are separate Person entities. */
+export const MAINTAINER = {
+  '@type': 'Person', '@id': 'https://yasirurangana.com/#person', name: 'Yasiru Rangana', url: 'https://yasirurangana.com',
+  sameAs: ['https://github.com/yrangana', 'https://www.linkedin.com/in/yasirur/'],
+};
+export const NOTES_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
 export const EVENTS = events;
 export type Event = (typeof events)[number];
 export type Talk = CollectionEntry<'talks'>;
@@ -93,8 +99,9 @@ export function talkSchema(e: Event, t: Talk, site: URL, image?: string) {
       '@type': 'Article', '@id': url + '#notes', headline: d.title, description: d.summary, url,
       inLanguage: 'en', isAccessibleForFree: true, ...(image ? { image: abs(image, site) } : {}),
       datePublished: `${x.published}T00:00:00Z`, dateModified: `${x.updated ?? x.published}T00:00:00Z`,
-      author: { '@type': 'Person', name: 'yrangana', url: 'https://github.com/yrangana' },
-      license: 'https://creativecommons.org/licenses/by/4.0/', ...(d.officialPage ? { isBasedOn: d.officialPage } : {}),
+      // the site's maintainer keeps these notes; the talk itself belongs to its speakers (performer below)
+      isPartOf: { '@id': abs('/#site', site) }, maintainer: { '@id': MAINTAINER['@id'] },
+      license: NOTES_LICENSE, ...(d.officialPage ? { isBasedOn: d.officialPage } : {}),
       about: {
         '@type': 'Event', name: d.title, startDate: start, duration: `PT${d.duration}M`, location: { '@type': 'Place', name: `${d.room}, ${e.place}` },
         performer: people, superEvent: { '@id': abs(eventBase(e) + '#event', site) }, ...(d.officialPage ? { url: d.officialPage } : {}),

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { REPO } from '../data/site';
+import people from '../../content/contributors.json';
+---
+<Base title="Contributors · Conference notes" description="The people who build, correct and add to these conference notes, and how to join them.">
+  <header class="band"><div class="wrap mast"><h1>Contributors</h1></div></header>
+  <main class="band"><div class="wrap"><div class="body about">
+    <p>These notes are open for anyone to correct or add to. Thanks to everyone who has helped.</p>
+    <ul>
+      {people.map((p: any) => (
+        <li>
+          {p.url ? <a href={p.url}>{p.name}</a> : p.name}
+          {p.role && <>: {p.role}</>}
+          {p.github && <> (<a href={`https://github.com/${p.github}`}>@{p.github}</a>)</>}
+        </li>
+      ))}
+    </ul>
+    <h2>How to contribute</h2>
+    <p>Fix a mistake, fill a gap or add an event by opening a pull request on <a href={REPO}>GitHub</a>. The <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>contributing guide</a> explains how. Add yourself to <code>content/contributors.json</code> in the same pull request to be listed here.</p>
+    <p>By contributing you agree that your notes are shared under <a href={`${REPO}/blob/main/LICENSE-CONTENT.md`}>CC BY 4.0</a> and your code under <a href={`${REPO}/blob/main/LICENSE`}>MIT</a>.</p>
+  </div></div></main>
+</Base>

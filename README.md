@@ -61,11 +61,17 @@ The site deploys automatically to Cloudflare Pages when changes are merged to `m
 The built site and everything it needs is in this repo, so a fork builds as it is. To publish your own copy, change these:
 
 - `site` in `astro.config.mjs`, so canonical links and the sitemap use your address
-- `REPO` and the author in `src/data/site.ts`
+- `REPO` and `MAINTAINER` in `src/data/site.ts`, and `content/contributors.json`
 - the `google-site-verification` tag in `src/layouts/Base.astro` (remove it or use your own)
 
 The scripts that turn the raw captures into notes and images, and the raw captures themselves, aren't in this repo. You can edit notes and add events by hand, as described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Licence
+## Licences
 
-Code is [MIT](LICENSE). Notes are [CC BY 4.0](LICENSE-CONTENT.md). Slide images belong to their owners and aren't covered by either licence; see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- **Code:** [MIT](LICENSE).
+- **Notes:** [CC BY 4.0](LICENSE-CONTENT.md). Share and adapt them, including commercially, with credit.
+- **Slides and photos:** they belong to their owners and aren't covered by either licence. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+
+## Maintainer and contributors
+
+Site built and maintained by [Yasiru Rangana](https://yasirurangana.com). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Contributors are listed on the [contributors page](https://ai-eng-conference-notes.pages.dev/contributors/).
